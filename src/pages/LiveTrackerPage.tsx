@@ -84,15 +84,17 @@ export function LiveTrackerPage() {
         </form>
       </div>
 
-      <Group label="Market" items={['SPY', 'QQQ']} active={symbol} onPick={setSymbol} />
-      <Group label="Positions" items={data.paperTrades.trades.map((trade) => trade.ticker)} active={symbol} onPick={setSymbol} />
-      <Group label="Top Scan Picks" items={leaders} active={symbol} onPick={setSymbol} />
-      <Group
-        label="Crypto"
-        items={data.crypto.watchlist.map((quote) => cryptoTvSymbol(quote.symbol))}
-        active={symbol}
-        onPick={setSymbol}
-      />
+      <div className="divide-y divide-[var(--border)] border-y border-[var(--border)] py-1">
+        <Group label="Market" items={['SPY', 'QQQ']} active={symbol} onPick={setSymbol} />
+        <Group label="Positions" items={data.paperTrades.trades.map((trade) => trade.ticker)} active={symbol} onPick={setSymbol} />
+        <Group label="Top Scan Picks" items={leaders} active={symbol} onPick={setSymbol} />
+        <Group
+          label="Crypto"
+          items={data.crypto.watchlist.map((quote) => cryptoTvSymbol(quote.symbol))}
+          active={symbol}
+          onPick={setSymbol}
+        />
+      </div>
 
       <SymbolInfo symbol={resolved} />
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1.6fr)_minmax(280px,0.7fr)]">
@@ -115,22 +117,33 @@ function Group({
   onPick: (value: string) => void
 }) {
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      <span className="text-xs uppercase tracking-wide text-[var(--muted)]">{label}</span>
-      {items.map((item) => (
-        <button
-          key={item}
-          type="button"
-          onClick={() => onPick(item)}
-          className={`halo rounded-full border border-transparent px-2.5 py-1 text-xs ${
-            displayTicker(active) === displayTicker(item) || active === item
-              ? 'is-selected bg-[var(--accent-soft)] text-[var(--accent-text)]'
-              : 'bg-[var(--card)] text-[var(--muted)]'
-          }`}
-        >
-          {displayTicker(item)}
-        </button>
-      ))}
+    <div className="grid grid-cols-1 items-start gap-x-5 gap-y-2 py-3 sm:grid-cols-[148px_minmax(0,1fr)]">
+      <div className="flex items-center gap-2 pt-1.5">
+        <span className="h-1 w-1 shrink-0 rounded-full bg-slate-400 dark:bg-zinc-500" aria-hidden="true" />
+        <span className="pointer-events-none select-none text-[10px] font-medium uppercase tracking-[0.16em] text-slate-500 dark:text-zinc-400">
+          {label}
+        </span>
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        {items.map((item) => {
+          const selected = displayTicker(active) === displayTicker(item) || active === item
+          return (
+            <button
+              key={item}
+              type="button"
+              onClick={() => onPick(item)}
+              aria-pressed={selected}
+              className={`halo num rounded-full border px-2.5 py-1 text-xs font-semibold tabular-nums ${
+                selected
+                  ? 'is-selected border-white/70 bg-[var(--accent-soft)] text-[var(--text)]'
+                  : 'border-[var(--border)] bg-transparent text-[var(--text)] hover:border-white/50'
+              }`}
+            >
+              {displayTicker(item)}
+            </button>
+          )
+        })}
+      </div>
     </div>
   )
 }
