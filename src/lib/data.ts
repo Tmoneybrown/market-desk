@@ -1,4 +1,5 @@
 import type { DeskData } from '../types'
+import { displayTicker } from './symbols'
 
 async function loadJson<T>(filename: string): Promise<T> {
   const response = await fetch(`${import.meta.env.BASE_URL}data/${filename}`)
@@ -21,6 +22,6 @@ export async function loadDeskData(): Promise<DeskData> {
 }
 
 export function findScan(scan: DeskData['scan'], ticker: string) {
-  const needle = ticker.trim().toUpperCase()
+  const needle = displayTicker(ticker)
   return scan.results.find((row) => row.ticker.toUpperCase() === needle)
 }
