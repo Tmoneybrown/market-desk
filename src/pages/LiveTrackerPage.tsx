@@ -26,7 +26,10 @@ export function LiveTrackerPage() {
 
   const leaders = useMemo(() => {
     if (!data) return []
-    return [...data.scan.results].sort((a, b) => b.score - a.score).slice(0, 10).map((row) => row.ticker)
+    return [...data.scan.results]
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 10)
+      .map((row) => row.ticker)
   }, [data])
 
   if (!data) return null

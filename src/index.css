@@ -3,37 +3,39 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --canvas: #f4f7fb;
+  --canvas: #f6f5f2;
   --card: #ffffff;
-  --card-2: #eef3f9;
-  --border: #d7e0ea;
-  --text: #0f172a;
-  --muted: #5b6b80;
+  --card-2: #eeede8;
+  --border: rgba(15, 23, 42, 0.08);
+  --text: #12151c;
+  --muted: #6b7280;
   --cyan: #0e7490;
   --emerald: #047857;
   --rose: #be123c;
   --amber: #b45309;
-  --accent-soft: #cffafe;
+  --accent-soft: #e8f6f8;
   --accent-text: #155e75;
-  --rail: #ffffff;
-  --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+  --rail: #fbfaf7;
+  --shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+  --glow: rgba(14, 116, 144, 0.18);
 }
 
 .dark {
-  --canvas: #0b0f17;
-  --card: #121826;
-  --card-2: #182033;
-  --border: #243044;
-  --text: #e8eef7;
-  --muted: #8b9bb4;
-  --cyan: #22d3ee;
-  --emerald: #34d399;
+  --canvas: #07090d;
+  --card: #0d1118;
+  --card-2: #141a24;
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #eef2f7;
+  --muted: #8b95a8;
+  --cyan: #67e8f9;
+  --emerald: #6ee7b7;
   --rose: #fb7185;
   --amber: #fbbf24;
-  --accent-soft: rgba(34, 211, 238, 0.16);
+  --accent-soft: rgba(103, 232, 249, 0.12);
   --accent-text: #a5f3fc;
-  --rail: #0b0f17;
-  --shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  --rail: #07090d;
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --glow: rgba(103, 232, 249, 0.16);
 }
 
 html,
@@ -47,23 +49,38 @@ body {
   background: var(--canvas);
   color: var(--text);
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
-  letter-spacing: 0;
+  letter-spacing: -0.011em;
+  font-feature-settings: "ss01" on, "cv11" on;
 }
 
 .num {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
 }
 
 .card {
-  background: var(--card);
+  background: color-mix(in srgb, var(--card) 88%, transparent);
   border: 1px solid var(--border);
-  border-radius: 16px;
-  box-shadow: var(--shadow);
+  border-radius: 18px;
+}
+
+.panel {
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--card) 78%, transparent);
+}
+
+.hairline {
+  border-color: var(--border);
 }
 
 .halo {
-  transition: box-shadow 150ms ease, border-color 150ms ease, background-color 150ms ease;
+  transition:
+    box-shadow 160ms ease,
+    border-color 160ms ease,
+    background-color 160ms ease,
+    transform 160ms ease;
 }
 
 .halo:hover,
@@ -97,6 +114,43 @@ html:not(.dark) .halo[aria-selected='true'] {
     0 0 0 1px rgba(15, 23, 42, 0.22),
     0 0 0 3px #ffffff,
     0 0 18px rgba(15, 23, 42, 0.18);
+}
+
+.drawer-backdrop {
+  animation: fade-in 180ms ease;
+}
+
+.drawer-panel {
+  animation: drawer-in 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(28px);
+    opacity: 0.72;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer-backdrop,
+  .drawer-panel,
+  .halo {
+    animation: none;
+    transition: none;
+  }
 }
 
 .tradingview-widget-container,
