@@ -1,0 +1,1833 @@
+{
+  "title": "Tits Gang Laws of the Strategy",
+  "built": "2026-12-22 (CT)",
+  "note": "Educational material from the Tits Gang lessons, not financial advice. Thresholds marked (proposed) were not stated verbatim in the lessons.",
+  "tiers": [
+    {
+      "tier": 1,
+      "name": "Non-Negotiable Laws",
+      "description": "Hard gatekeepers. Breaking any one of these kills or pauses the trade."
+    },
+    {
+      "tier": 2,
+      "name": "Chart Structure & Trend Laws",
+      "description": "Read the structure: moving averages, fibs, Hull, Ichimoku, stage and relative strength."
+    },
+    {
+      "tier": 3,
+      "name": "Momentum & Indicator Confirmation Laws",
+      "description": "Indicators are confluence layers, never the reason by themselves."
+    },
+    {
+      "tier": 4,
+      "name": "Setup Playbooks",
+      "description": "The concrete setups: trigger, stop, and target for each."
+    },
+    {
+      "tier": 5,
+      "name": "Risk, Entry & Exit Laws",
+      "description": "Stops, reward-to-risk, scaling, and invalidation."
+    },
+    {
+      "tier": 6,
+      "name": "Indicator Cheat Sheet",
+      "description": "All 12 TradingView scripts with exact defaults."
+    }
+  ],
+  "laws": [
+    {
+      "tier": 1,
+      "category": "Location",
+      "title": "Support and resistance come first",
+      "rule": "Start every trade with support and resistance. Support is where you buy and resistance is where you exit. Long at a defined support; never buy into resistance.",
+      "exact_numbers": "Buy support, sell resistance. Skip longs that sit within about 2% below major resistance (proposed).",
+      "why_it_matters": "S/R gives you both the entry and the exit, so it sets the risk and the reward before any indicator does.",
+      "dealbreaker": true,
+      "source_lessons": [
+        {
+          "id": "V-14",
+          "title": "Support & Resistance / Fibs Lesson",
+          "url": "https://youtu.be/LBzsih5sYFw?si=2S12vCXtv2KHgeuf",
+          "cite": "#14 @05:50"
+        },
+        {
+          "id": "V-16",
+          "title": "Profit Targets Discussion",
+          "url": "https://youtu.be/kGZOixK14EY",
+          "cite": "#16 @00:01"
+        }
+      ],
+      "proposed": [
+        "2% resistance buffer is proposed"
+      ],
+      "number": 1,
+      "id": "L01",
+      "tier_name": "Non-Negotiable Laws"
+    },
+    {
+      "tier": 1,
+      "category": "Location",
+      "title": "No Man's Land is off limits",
+      "rule": "Don't trade the middle of the range between support and resistance. Only long at support or short at resistance. Let price come to you, even if that means sitting out a day or two. The only exception is a deliberate momentum trade, and then you cut fast if it doesn't move right away.",
+      "exact_numbers": "Long at support, short at resistance. Momentum trades in the middle get cut at about -1% to -5% if they stall.",
+      "why_it_matters": "In the middle of the range your stop is far and your target is close, so the reward-to-risk is poor.",
+      "dealbreaker": true,
+      "source_lessons": [
+        {
+          "id": "V-04",
+          "title": "Lesson 2: Rookie Mistakes",
+          "url": "https://www.youtube.com/live/bB3zCdKGaws?si=Rj5Znq63c9DggvMb",
+          "cite": "#4 @49:16-1:09:34, 1:28:36, 1:15:23"
+        }
+      ],
+      "proposed": [],
+      "number": 2,
+      "id": "L02",
+      "tier_name": "Non-Negotiable Laws"
+    },
+    {
+      "tier": 1,
+      "category": "Reward",
+      "title": "Reward must be at least 3x the risk",
+      "rule": "Measure from your entry to the stop and from your entry to the next resistance. If the reward is less than 3 times the risk, pass or wait for a better price.",
+      "exact_numbers": "Minimum 3:1 reward-to-risk. Lesson examples aim for about 3:1 to 4:1.",
+      "why_it_matters": "With 3:1 you can be wrong more often than right and still come out ahead.",
+      "dealbreaker": true,
+      "source_lessons": [
+        {
+          "id": "V-14",
+          "title": "Support & Resistance / Fibs Lesson",
+          "url": "https://youtu.be/LBzsih5sYFw?si=2S12vCXtv2KHgeuf",
+          "cite": "#14 @22:57, 56:37"
+        }
+      ],
+      "proposed": [],
+      "number": 3,
+      "id": "L03",
+      "tier_name": "Non-Negotiable Laws"
+    },
+    {
+      "tier": 1,
+      "category": "Trend",
+      "title": "Trade with the trend",
+      "rule": "Don't long a stock that is in a downtrend and don't short one that is in an uptrend, unless you are deliberately trading a reversal at macro support with strong reversal confluence. Look for trends to continue.",
+      "exact_numbers": "Uptrend = higher highs + higher lows. Downtrend = lower highs + lower lows.",
+      "why_it_matters": "Fighting the trend turns small mistakes into big losses. Reversal trades need extra confirmation.",
+      "dealbreaker": true,
+      "source_lessons": [
+        {
+          "id": "V-04",
+          "title": "Lesson 2: Rookie Mistakes",
+          "url": "https://www.youtube.com/live/bB3zCdKGaws?si=Rj5Znq63c9DggvMb",
+          "cite": "#4 @1:32:24"
+        },
+        {
+          "id": "V-05",
+          "title": "Lesson 5: Exponential Moving Averages (EMA Lesson)",
+          "url": "https://youtu.be/MO9fxKokdAk?si=SMv2N25ycrzxKMpr",
+          "cite": "#5 @00:00-01:27"
+        },
+        {
+          "id": "V-06",
+          "title": "Lesson 14: Rick & Morty Lips (ADX/DMI)",
+          "url": "https://www.youtube.com/watch?v=DuCrzn52SPY",
+          "cite": ""
+        }
+      ],
+      "proposed": [],
+      "number": 4,
+      "id": "L04",
+      "tier_name": "Non-Negotiable Laws"
+    },
+    {
+      "tier": 1,
+      "category": "Trend",
+      "title": "Body closes define structure, not wicks",
+      "rule": "Judge trend highs and lows, pivots for divergence, and breakouts by candle body closes. A wick through a level is not a break. A breakout or a fib break needs a candle body that opens and closes beyond the level on that timeframe.",
+      "exact_numbers": "Body close beyond the level = confirmed. Wick only = not confirmed.",
+      "why_it_matters": "Wicks are often stop hunts. Using bodies keeps you from reacting to fake breaks.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-05",
+          "title": "Lesson 5: Exponential Moving Averages (EMA Lesson)",
+          "url": "https://youtu.be/MO9fxKokdAk?si=SMv2N25ycrzxKMpr",
+          "cite": "#5 @15:46-18:41"
+        },
+        {
+          "id": "V-14",
+          "title": "Support & Resistance / Fibs Lesson",
+          "url": "https://youtu.be/LBzsih5sYFw?si=2S12vCXtv2KHgeuf",
+          "cite": "#14 @18:37"
+        },
+        {
+          "id": "V-13",
+          "title": "Candlestick Patterns Review (17:05)",
+          "url": "https://youtu.be/V-BIp7oPQys?t=1025",
+          "cite": "#13 @43:26, 1:12:53"
+        }
+      ],
+      "proposed": [],
+      "number": 5,
+      "id": "L05",
+      "tier_name": "Non-Negotiable Laws"
+    },
+    {
+      "tier": 1,
+      "category": "Regime",
+      "title": "Respect the Weekly 200 SMA regime",
+      "rule": "Check where price sits against the Weekly 200 SMA. A weekly candle that closes below the Weekly 200 is a major bearish warning. Below it, treat longs as 'wait' or reversal-only until price reclaims it. A daily 200 MA that lines up with a golden pocket is strong support confluence.",
+      "exact_numbers": "Weekly close below the Weekly 200 SMA = major bearish warning.",
+      "why_it_matters": "In the BTC example, breaking below the weekly 200 led to a drop of about 31%, while wicks that held it led to strong bounces.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-15",
+          "title": "Ichimoku Clouds Review",
+          "url": "https://youtu.be/59p5WiBV-T8?si=PYWowJ7QHPpMRQFj",
+          "cite": "#15 @00:01-00:59"
+        },
+        {
+          "id": "V-04",
+          "title": "Lesson 2: Rookie Mistakes",
+          "url": "https://www.youtube.com/live/bB3zCdKGaws?si=Rj5Znq63c9DggvMb",
+          "cite": "#4 @1:33:48"
+        }
+      ],
+      "proposed": [],
+      "number": 6,
+      "id": "L06",
+      "tier_name": "Non-Negotiable Laws"
+    },
+    {
+      "tier": 1,
+      "category": "Timing",
+      "title": "Wait for the actual trigger",
+      "rule": "Don't anticipate. Wait for the setup's real trigger: a body close beyond the level, the retest holding, the MACD cross, or a second confirmation. The smart trader waits for a pivot and a second confirmation before entering. Don't chase into resistance; if you missed the bottom, use the 236 to 382 continuation trade.",
+      "exact_numbers": "Confirmation = body close or the named signal. No signal yet = wait.",
+      "why_it_matters": "Anticipating puts you in early, often right before the stop-hunt wick.",
+      "dealbreaker": true,
+      "source_lessons": [
+        {
+          "id": "V-16",
+          "title": "Profit Targets Discussion",
+          "url": "https://youtu.be/kGZOixK14EY",
+          "cite": "#16 @10:38"
+        },
+        {
+          "id": "V-14",
+          "title": "Support & Resistance / Fibs Lesson",
+          "url": "https://youtu.be/LBzsih5sYFw?si=2S12vCXtv2KHgeuf",
+          "cite": "#14 @16:41, 18:37, 1:01:51"
+        }
+      ],
+      "proposed": [],
+      "number": 7,
+      "id": "L07",
+      "tier_name": "Non-Negotiable Laws"
+    },
+    {
+      "tier": 1,
+      "category": "Risk",
+      "title": "Hard stop discipline",
+      "rule": "Every trade has a stop placed before entry, beyond the level or structure that proves you wrong. Know your entry, stop, targets and position size before you get in. Once the trade works, move the stop to breakeven or into profit. If the stop is hit, you're out.",
+      "exact_numbers": "Stops of 5% minimum to 10% maximum. A 12% stop is too much.",
+      "why_it_matters": "The stop caps the loss. 'It is only scary when we enter the trade if we have no plan.'",
+      "dealbreaker": true,
+      "source_lessons": [
+        {
+          "id": "V-04",
+          "title": "Lesson 2: Rookie Mistakes",
+          "url": "https://www.youtube.com/live/bB3zCdKGaws?si=Rj5Znq63c9DggvMb",
+          "cite": "#4 @08:12"
+        },
+        {
+          "id": "V-14",
+          "title": "Support & Resistance / Fibs Lesson",
+          "url": "https://youtu.be/LBzsih5sYFw?si=2S12vCXtv2KHgeuf",
+          "cite": "#14 @22:57, 24:21"
+        }
+      ],
+      "proposed": [],
+      "number": 8,
+      "id": "L08",
+      "tier_name": "Non-Negotiable Laws"
+    },
+    {
+      "tier": 1,
+      "category": "Confluence",
+      "title": "Confluence beats any single indicator",
+      "rule": "Build the thesis from price action first (trend and S/R), then add indicators as layers of confluence: fibs, RSI divergence or wedges, moving averages, harmonics, patterns, VWAP, DMI/ADX. No single indicator is a reason to trade.",
+      "exact_numbers": "Screener scoring: 3 or more confluence signals = candidate, 5 or more = high confluence (proposed scoring).",
+      "why_it_matters": "\"Everyone knows I'm against one indicator.\"",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-05",
+          "title": "Lesson 5: Exponential Moving Averages (EMA Lesson)",
+          "url": "https://youtu.be/MO9fxKokdAk?si=SMv2N25ycrzxKMpr",
+          "cite": "#5 @33:27"
+        },
+        {
+          "id": "V-04",
+          "title": "Lesson 2: Rookie Mistakes",
+          "url": "https://www.youtube.com/live/bB3zCdKGaws?si=Rj5Znq63c9DggvMb",
+          "cite": "#4 @1:33:48"
+        }
+      ],
+      "proposed": [
+        "3 / 5 confluence scoring thresholds are proposed by the screener"
+      ],
+      "number": 9,
+      "id": "L09",
+      "tier_name": "Non-Negotiable Laws"
+    },
+    {
+      "tier": 1,
+      "category": "Timeframe",
+      "title": "Macro sets the levels, micro times the entry",
+      "rule": "Weekly and daily support, resistance and fibs carry more weight than 1-minute levels. Use the macro chart to find the key levels and a smaller timeframe to execute. Signals on smaller timeframes are less reliable, so demand more confluence there.",
+      "exact_numbers": "Macro = weekly (preferred) and daily. Day trading = 1-minute execution.",
+      "why_it_matters": "A macro level is where bigger players act. Small-timeframe noise is easier to misread.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-09",
+          "title": "Open Interest / Max Pain on SPY + Macro vs Micro",
+          "url": "https://youtu.be/3Q2NIy_LKDs",
+          "cite": "#9 @40:12-48:16"
+        },
+        {
+          "id": "V-14",
+          "title": "Support & Resistance / Fibs Lesson",
+          "url": "https://youtu.be/LBzsih5sYFw?si=2S12vCXtv2KHgeuf",
+          "cite": "#14 @33:03"
+        },
+        {
+          "id": "V-13",
+          "title": "Candlestick Patterns Review (17:05)",
+          "url": "https://youtu.be/V-BIp7oPQys?t=1025",
+          "cite": "#13 @1:10:03"
+        }
+      ],
+      "proposed": [],
+      "number": 10,
+      "id": "L10",
+      "tier_name": "Non-Negotiable Laws"
+    },
+    {
+      "tier": 2,
+      "category": "Moving averages",
+      "title": "EMA 8 / 21 / 48 / 200",
+      "rule": "Jackie's EMA set is 8 (red), 21 (orange), 48 (blue) and 200 (yellow). In an uptrend, price tests and bounces off the 8 and 21. Losing the 8 and 21 leads to a test of the 48, and holding the 48 can form the higher low. The 200 keeps you aligned with the macro trend. EMAs react faster than SMAs, which suits intraday and daily charts; Jackie doesn't use EMAs on the weekly.",
+      "exact_numbers": "8 / 21 / 48 / 200 EMAs.",
+      "why_it_matters": "The EMA ladder shows where a pullback is likely to hold and when the trend is weakening.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-05",
+          "title": "Lesson 5: Exponential Moving Averages (EMA Lesson)",
+          "url": "https://youtu.be/MO9fxKokdAk?si=SMv2N25ycrzxKMpr",
+          "cite": "#5 @04:19-11:29, 51:43"
+        }
+      ],
+      "proposed": [],
+      "number": 11,
+      "id": "L11",
+      "tier_name": "Chart Structure & Trend Laws"
+    },
+    {
+      "tier": 2,
+      "category": "Moving averages",
+      "title": "Read the 8 and 21 EMA slopes",
+      "rule": "Funds widely use the 21 EMA to judge trend continuation: watch its slope and whether price is above or below it. In a downtrend it acts as lower-high resistance. The 8 EMA is very reactive: breaking below it while it slopes down tends to lead to sharp drops, and reclaiming it while it slopes up tends to lead to bullish swings. After a breakdown, bounces often retest the 48 EMA as a lower high.",
+      "exact_numbers": "Bullish EMA stack: price above a rising 21 EMA, plus a reclaim of a rising 8 EMA.",
+      "why_it_matters": "Slope plus position tells you if a pullback is a buy or the start of a breakdown.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-05",
+          "title": "Lesson 5: Exponential Moving Averages (EMA Lesson)",
+          "url": "https://youtu.be/MO9fxKokdAk?si=SMv2N25ycrzxKMpr",
+          "cite": "#5 @12:53-14:20, 32:00"
+        }
+      ],
+      "proposed": [],
+      "number": 12,
+      "id": "L12",
+      "tier_name": "Chart Structure & Trend Laws"
+    },
+    {
+      "tier": 2,
+      "category": "Moving averages",
+      "title": "50 / 200 SMA crosses",
+      "rule": "The 50/200 SMA cross is the most powerful cross: a golden cross (50 over 200) is bullish and a death cross (50 under 200) is bearish. Jackie gives little weight to the 13/48 cross.",
+      "exact_numbers": "Golden cross = 50 SMA above 200 SMA.",
+      "why_it_matters": "It confirms the bigger trend behind a swing setup.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-05",
+          "title": "Lesson 5: Exponential Moving Averages (EMA Lesson)",
+          "url": "https://youtu.be/MO9fxKokdAk?si=SMv2N25ycrzxKMpr",
+          "cite": "#5 @30:04"
+        }
+      ],
+      "proposed": [],
+      "number": 13,
+      "id": "L13",
+      "tier_name": "Chart Structure & Trend Laws"
+    },
+    {
+      "tier": 2,
+      "category": "Fibonacci",
+      "title": "Draw fibs left to right on log scale",
+      "rule": "Always draw the fib left to right, use log scale, and turn on 'Fibs based on log scale'. For a macro fib on the weekly, use the highest high and lowest low that enclose the move; for the current trend, use the most recent swing high and low. Every fib level is support or resistance.",
+      "exact_numbers": "Levels: 0.236, 0.382, 0.5, 0.618-0.65 (golden pocket), 0.786, 0.886, 1. Auto lookbacks: Sky Daddy 185 bars; TG goat micro 50 / current 200 / macro 1000 bars (log on).",
+      "why_it_matters": "Log scale spaces the levels correctly on big percentage moves.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-14",
+          "title": "Support & Resistance / Fibs Lesson",
+          "url": "https://youtu.be/LBzsih5sYFw?si=2S12vCXtv2KHgeuf",
+          "cite": "#14 @07:45-11:33"
+        },
+        {
+          "id": "V-16",
+          "title": "Profit Targets Discussion",
+          "url": "https://youtu.be/kGZOixK14EY",
+          "cite": "#16 @55:46-57:57"
+        }
+      ],
+      "proposed": [],
+      "number": 14,
+      "id": "L14",
+      "tier_name": "Chart Structure & Trend Laws"
+    },
+    {
+      "tier": 2,
+      "category": "Fibonacci",
+      "title": "The 236 break rule",
+      "rule": "The 236 is the first and hardest level to break. A break plus a candle that opens and closes beyond it (same timeframe) gives about an 80% chance of reaching the 382. From the 382 to the 0.5 is about 60%. A rejection at the 236 means the prevailing move is strong and likely to continue.",
+      "exact_numbers": "236 break + body close: ~80% odds to 382. 382 to 0.5: ~60%.",
+      "why_it_matters": "It turns a breakout into a measurable continuation trade with a clear first target.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-14",
+          "title": "Support & Resistance / Fibs Lesson",
+          "url": "https://youtu.be/LBzsih5sYFw?si=2S12vCXtv2KHgeuf",
+          "cite": "#14 @18:37-22:57, 33:03"
+        },
+        {
+          "id": "V-16",
+          "title": "Profit Targets Discussion",
+          "url": "https://youtu.be/kGZOixK14EY",
+          "cite": "#16 @1:04:09, 1:27:23"
+        },
+        {
+          "id": "V-05",
+          "title": "Lesson 5: Exponential Moving Averages (EMA Lesson)",
+          "url": "https://youtu.be/MO9fxKokdAk?si=SMv2N25ycrzxKMpr",
+          "cite": "#5 @38:24, 44:38"
+        }
+      ],
+      "proposed": [],
+      "number": 15,
+      "id": "L15",
+      "tier_name": "Chart Structure & Trend Laws"
+    },
+    {
+      "tier": 2,
+      "category": "Fibonacci",
+      "title": "Golden pocket and the 382 rejection",
+      "rule": "The golden pocket is 'the single most important level for any pivot on any chart', and it is strongest when it lines up with the daily 200 MA or prior support. Jackie cares least about the 786. Breaking the 886 gives good odds of a new higher high or lower low (a break of trend or structure). In a strong trend, a retrace that rejects at the 382 means the trend is very strong.",
+      "exact_numbers": "Golden pocket = 0.618-0.65. Trend-break level = 0.886.",
+      "why_it_matters": "The golden pocket is the highest-quality pullback zone in a trend.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-14",
+          "title": "Support & Resistance / Fibs Lesson",
+          "url": "https://youtu.be/LBzsih5sYFw?si=2S12vCXtv2KHgeuf",
+          "cite": "#14 @1:21:07"
+        },
+        {
+          "id": "V-04",
+          "title": "Lesson 2: Rookie Mistakes",
+          "url": "https://www.youtube.com/live/bB3zCdKGaws?si=Rj5Znq63c9DggvMb",
+          "cite": "#4 @1:33:48"
+        },
+        {
+          "id": "V-05",
+          "title": "Lesson 5: Exponential Moving Averages (EMA Lesson)",
+          "url": "https://youtu.be/MO9fxKokdAk?si=SMv2N25ycrzxKMpr",
+          "cite": "#5 @40:13-41:41"
+        }
+      ],
+      "proposed": [],
+      "number": 16,
+      "id": "L16",
+      "tier_name": "Chart Structure & Trend Laws"
+    },
+    {
+      "tier": 2,
+      "category": "Fibonacci",
+      "title": "Extensions at all-time highs",
+      "rule": "At all-time highs, use trend-based fib extensions (low to high to higher low). Useful extension levels are 1.618, 2.618 and 3.618. For extensions, PT1 is often the 0.5 / golden pocket area.",
+      "exact_numbers": "Extensions: 1.618, 2.618, 3.618.",
+      "why_it_matters": "Above the old highs there are no prior resistance levels, so extensions supply the targets.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-04",
+          "title": "Lesson 2: Rookie Mistakes",
+          "url": "https://www.youtube.com/live/bB3zCdKGaws?si=Rj5Znq63c9DggvMb",
+          "cite": "#4 @1:30:29"
+        },
+        {
+          "id": "V-14",
+          "title": "Support & Resistance / Fibs Lesson",
+          "url": "https://youtu.be/LBzsih5sYFw?si=2S12vCXtv2KHgeuf",
+          "cite": "#14 @1:19:07"
+        },
+        {
+          "id": "V-16",
+          "title": "Profit Targets Discussion",
+          "url": "https://youtu.be/kGZOixK14EY",
+          "cite": "#16 @1:06:43-1:10:30"
+        }
+      ],
+      "proposed": [],
+      "number": 17,
+      "id": "L17",
+      "tier_name": "Chart Structure & Trend Laws"
+    },
+    {
+      "tier": 2,
+      "category": "Hull",
+      "title": "Hull 55 color and flip",
+      "rule": "The Hull Suite is a long-term moving-average ribbon. Green and sloping up with price above it is bullish; red with price below it is bearish. A flip in color with price on that side is a trend signal.",
+      "exact_numbers": "HMA length 55.",
+      "why_it_matters": "One glance tells you which side of the longer trend price is on.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-05",
+          "title": "Lesson 5: Exponential Moving Averages (EMA Lesson)",
+          "url": "https://youtu.be/MO9fxKokdAk?si=SMv2N25ycrzxKMpr",
+          "cite": "#5 @43:10, 50:18"
+        },
+        {
+          "id": "V-01",
+          "title": "TD Sequential / Hull Suite (30:36)",
+          "url": "https://youtu.be/vQJ1oAYjRPI?t=1836",
+          "cite": "#1 @30:48"
+        },
+        {
+          "id": "V-25",
+          "title": "TG All-in-One '🐐' Indicator Rundown (9/18/26)",
+          "url": "https://www.youtube.com/watch?v=TDJ_ZBU54gw",
+          "cite": "#25 @11:56"
+        }
+      ],
+      "proposed": [],
+      "number": 18,
+      "id": "L18",
+      "tier_name": "Chart Structure & Trend Laws"
+    },
+    {
+      "tier": 2,
+      "category": "Ichimoku",
+      "title": "Weekly Ichimoku cloud",
+      "rule": "On the weekly, a cloud ahead that flips red while price is inside or below it is bearish; a widening red cloud adds resistance layers. A cloud that flips green while price holds inside or above it is bullish; price then breaks above the cloud and the conversion/base lines, and you stay in while the cloud ahead stays green and thick. A thick cloud is a big obstacle, so wait for it to thin. Conversion crossing above base is a golden cross; below is a death cross.",
+      "exact_numbers": "Standard settings 9 / 26 / 52, cloud displaced 26.",
+      "why_it_matters": "The weekly cloud is a slow regime filter that shows trend and support/resistance together.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-15",
+          "title": "Ichimoku Clouds Review",
+          "url": "https://youtu.be/59p5WiBV-T8?si=PYWowJ7QHPpMRQFj",
+          "cite": "#15 @02:04-14:36"
+        },
+        {
+          "id": "V-13",
+          "title": "Candlestick Patterns Review (17:05)",
+          "url": "https://youtu.be/V-BIp7oPQys?t=1025",
+          "cite": "#13 @11:37"
+        }
+      ],
+      "proposed": [],
+      "number": 19,
+      "id": "L19",
+      "tier_name": "Chart Structure & Trend Laws"
+    },
+    {
+      "tier": 2,
+      "category": "Stage & RS",
+      "title": "Stage 2 uptrend",
+      "rule": "Prefer stocks in a Stage 2 uptrend: price above a rising 50 SMA, and the 50 SMA above the 200 SMA, with higher highs and higher lows.",
+      "exact_numbers": "Strong Bull = price > 50 SMA > 200 SMA.",
+      "why_it_matters": "Stage 2 is where momentum breakouts and pullback buys work best.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-22",
+          "title": "SkyDaddy's Deepvue Session (11/13/26)",
+          "url": "https://youtu.be/0sQy9uUqwwY",
+          "cite": "#22 @25:49"
+        },
+        {
+          "id": "V-25",
+          "title": "TG All-in-One '🐐' Indicator Rundown (9/18/26)",
+          "url": "https://www.youtube.com/watch?v=TDJ_ZBU54gw",
+          "cite": ""
+        }
+      ],
+      "proposed": [],
+      "number": 20,
+      "id": "L20",
+      "tier_name": "Chart Structure & Trend Laws"
+    },
+    {
+      "tier": 2,
+      "category": "Stage & RS",
+      "title": "Tight ranges and VCP",
+      "rule": "Look for tight ranges (for example 3 weeks tight, low 'measured volatility') and volatility contraction patterns: volume declining while price stays near the highs.",
+      "exact_numbers": "About 3 weeks tight; declining volume near highs.",
+      "why_it_matters": "A contraction shows sellers are drying up before a breakout.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-22",
+          "title": "SkyDaddy's Deepvue Session (11/13/26)",
+          "url": "https://youtu.be/0sQy9uUqwwY",
+          "cite": "#22 @26:47-29:22"
+        }
+      ],
+      "proposed": [],
+      "number": 21,
+      "id": "L21",
+      "tier_name": "Chart Structure & Trend Laws"
+    },
+    {
+      "tier": 2,
+      "category": "Stage & RS",
+      "title": "Relative strength and breadth",
+      "rule": "Work top-down: start with the sectors and industries showing relative strength, then look inside them for setups. Use market breadth (new highs vs new lows, advancers vs decliners) as context. Trade leaders in strong sectors even when SPY chops.",
+      "exact_numbers": "Relative strength vs the market and sector over the week/month.",
+      "why_it_matters": "Leaders in strong groups move first and furthest.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-22",
+          "title": "SkyDaddy's Deepvue Session (11/13/26)",
+          "url": "https://youtu.be/0sQy9uUqwwY",
+          "cite": "#22 @10:25-15:20"
+        },
+        {
+          "id": "V-25",
+          "title": "TG All-in-One '🐐' Indicator Rundown (9/18/26)",
+          "url": "https://www.youtube.com/watch?v=TDJ_ZBU54gw",
+          "cite": "#25 @40:49"
+        }
+      ],
+      "proposed": [],
+      "number": 22,
+      "id": "L22",
+      "tier_name": "Chart Structure & Trend Laws"
+    },
+    {
+      "tier": 2,
+      "category": "Patterns",
+      "title": "Patterns and candles count most at S/R",
+      "rule": "At support and resistance, patterns have the best reliability, then reversal candles, divergences, MACD crosses, EMAs, fib time zones, and DMI/ADX. A doji followed by a bullish engulfing at the bottom of a trend, with RSI bullish divergence, is 'basically a bat signal'. Wait for the confirmation candle.",
+      "exact_numbers": "Inside bar: body close above its high (long) or below its low (short); stop on the opposite side.",
+      "why_it_matters": "A reversal pattern at a level is the strongest entry confirmation in the lessons.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-14",
+          "title": "Support & Resistance / Fibs Lesson",
+          "url": "https://youtu.be/LBzsih5sYFw?si=2S12vCXtv2KHgeuf",
+          "cite": "#14 @45:56-47:57"
+        },
+        {
+          "id": "V-13",
+          "title": "Candlestick Patterns Review (17:05)",
+          "url": "https://youtu.be/V-BIp7oPQys?t=1025",
+          "cite": "#13 @36:19, 41:32-47:39"
+        }
+      ],
+      "proposed": [],
+      "number": 23,
+      "id": "L23",
+      "tier_name": "Chart Structure & Trend Laws"
+    },
+    {
+      "tier": 2,
+      "category": "VWAP",
+      "title": "VWAP as support, resistance and target",
+      "rule": "VWAP is the volume-weighted average price since an anchor. Above VWAP is bullish, below is bearish. The deviation bands act as S/R and targets: a 1-deviation move is good, a 2-deviation move is great, and beyond +2 is runner area. Take partial profits because VWAP moves. Always say which anchor you mean.",
+      "exact_numbers": "Bands +/-1, +/-2, +/-3 SD; about 95% of trading happens within +/-2 SD. Intraday 'range discovery' takes roughly the first hour.",
+      "why_it_matters": "VWAP shows where volume-weighted fair value is and where price is stretched.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-17",
+          "title": "VWAP Discussion Part 1",
+          "url": "https://youtu.be/i4tB4LjoqkU",
+          "cite": "#17 @06:11-13:03, 19:49-21:48"
+        },
+        {
+          "id": "V-18",
+          "title": "VWAP Discussion Part 2",
+          "url": "https://youtube.com/live/uq3Iu9FXsig",
+          "cite": ""
+        },
+        {
+          "id": "V-16",
+          "title": "Profit Targets Discussion",
+          "url": "https://youtu.be/kGZOixK14EY",
+          "cite": "#16 @1:17:37-1:21:29"
+        }
+      ],
+      "proposed": [],
+      "number": 24,
+      "id": "L24",
+      "tier_name": "Chart Structure & Trend Laws"
+    },
+    {
+      "tier": 3,
+      "category": "RSI",
+      "title": "RSI control zones",
+      "rule": "On the TG RSI, the bull control zone is 65-80, the bear control zone is 20-35, and 50 is the center line. The zones act as support and resistance on the RSI itself. RSI above 50 is the bullish half; a break into the bull zone cancels prior bearish divergences. RSI above 80 is stretched.",
+      "exact_numbers": "RSI 14. Bull zone 65-80. Bear zone 20-35. Center 50. Overbought above 80, oversold below 20.",
+      "why_it_matters": "The zones show who controls the tape and where RSI tends to stall or bounce.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-08",
+          "title": "Jackie SPY Strategy (KMACD / KST / RSI)",
+          "url": "https://youtu.be/vbg9DTWK7gk?si=KOqHKsVrlqyTcywV",
+          "cite": "#8 @03:49"
+        },
+        {
+          "id": "V-16",
+          "title": "Profit Targets Discussion",
+          "url": "https://youtu.be/kGZOixK14EY",
+          "cite": "#16 @49:52-53:51"
+        },
+        {
+          "id": "V-01",
+          "title": "TD Sequential / Hull Suite (30:36)",
+          "url": "https://youtu.be/vQJ1oAYjRPI?t=1836",
+          "cite": "#1 @02:12"
+        }
+      ],
+      "proposed": [],
+      "number": 25,
+      "id": "L25",
+      "tier_name": "Momentum & Indicator Confirmation Laws"
+    },
+    {
+      "tier": 3,
+      "category": "RSI",
+      "title": "RSI 21 SMA and wedges",
+      "rule": "The TG RSI plots an SMA 21 on the RSI; RSI holding above its 21 SMA is a bullish sign. An RSI wedge (daily or weekly) that breaks upward is bullish confluence at support.",
+      "exact_numbers": "RSI MA = SMA 21.",
+      "why_it_matters": "The 21 SMA and wedge breaks show RSI momentum turning before price does.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-04",
+          "title": "Lesson 2: Rookie Mistakes",
+          "url": "https://www.youtube.com/live/bB3zCdKGaws?si=Rj5Znq63c9DggvMb",
+          "cite": "#4 @27:17"
+        },
+        {
+          "id": "V-14",
+          "title": "Support & Resistance / Fibs Lesson",
+          "url": "https://youtu.be/LBzsih5sYFw?si=2S12vCXtv2KHgeuf",
+          "cite": "#14 @53:44, 1:06:34"
+        }
+      ],
+      "proposed": [],
+      "number": 26,
+      "id": "L26",
+      "tier_name": "Momentum & Indicator Confirmation Laws"
+    },
+    {
+      "tier": 3,
+      "category": "RSI",
+      "title": "RSI divergences on body closes",
+      "rule": "Bullish divergence: price makes a lower low while RSI makes a higher low. Bearish divergence: price makes a higher high while RSI makes a lower high. Measure on body closes. Multiple touches strengthen the signal. Example short: four touches of bearish RSI divergence on the 4-hour, then confirmation of a local high; stop at the prior high, target about 20%.",
+      "exact_numbers": "Divergence pivots 5 left / 5 right, 5-60 bars apart, candle bodies only.",
+      "why_it_matters": "Divergence warns that momentum is fading against the price move.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-13",
+          "title": "Candlestick Patterns Review (17:05)",
+          "url": "https://youtu.be/V-BIp7oPQys?t=1025",
+          "cite": "#13 @36:19"
+        },
+        {
+          "id": "V-05",
+          "title": "Lesson 5: Exponential Moving Averages (EMA Lesson)",
+          "url": "https://youtu.be/MO9fxKokdAk?si=SMv2N25ycrzxKMpr",
+          "cite": "#5 @17:14"
+        },
+        {
+          "id": "V-01",
+          "title": "TD Sequential / Hull Suite (30:36)",
+          "url": "https://youtu.be/vQJ1oAYjRPI?t=1836",
+          "cite": "#1 @22:40-29:50"
+        }
+      ],
+      "proposed": [],
+      "number": 27,
+      "id": "L27",
+      "tier_name": "Momentum & Indicator Confirmation Laws"
+    },
+    {
+      "tier": 3,
+      "category": "DMI/ADX",
+      "title": "ADX 'coffee' scale",
+      "rule": "ADX measures trend strength, not direction. Below 20 is 'cold coffee': weak trend or range. 20-25 is warm, trend building or fading. Above 25 is 'hot': a strong trend, trade with it. Around 40 is 'too hot' and often followed by a retracement. ADX rising above both DI lines after a sharp move signals weakness.",
+      "exact_numbers": "Lessons: <20 cold, 20-25 warm, >25 hot, ~40 too hot. TG DMI script: absent <15, strong >=25, very strong >=50, extreme >=75. TG goat table: warm >=15, hot >=26.",
+      "why_it_matters": "Trend strength tells you whether a breakout or continuation is likely to follow through.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-10",
+          "title": "Accumulation Distribution, Open Interest, Money Flow + DMI ADX (4:28:00)",
+          "url": "https://youtu.be/ouYSsSL4yBs?t=16080",
+          "cite": "#10 @4:35-5:30, 5:23:21"
+        },
+        {
+          "id": "V-06",
+          "title": "Lesson 14: Rick & Morty Lips (ADX/DMI)",
+          "url": "https://www.youtube.com/watch?v=DuCrzn52SPY",
+          "cite": "#6 @02:24"
+        }
+      ],
+      "proposed": [],
+      "number": 28,
+      "id": "L28",
+      "tier_name": "Momentum & Indicator Confirmation Laws"
+    },
+    {
+      "tier": 3,
+      "category": "DMI/ADX",
+      "title": "DI direction and crosses",
+      "rule": "+DI above -DI is bullish; -DI above +DI is bearish. The best bullish combination: a bullish DI cross in an uptrend while -DI falls, +DI rises above 25 and ADX rises above 25. A +DI above 25 signals a strong directional move.",
+      "exact_numbers": "DI 14 / ADX 14. Strong DI level 25.",
+      "why_it_matters": "The DI cross shows which side is taking control.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-10",
+          "title": "Accumulation Distribution, Open Interest, Money Flow + DMI ADX (4:28:00)",
+          "url": "https://youtu.be/ouYSsSL4yBs?t=16080",
+          "cite": "#10 @4:31:33, 5:01:20-5:11:40"
+        }
+      ],
+      "proposed": [],
+      "number": 29,
+      "id": "L29",
+      "tier_name": "Momentum & Indicator Confirmation Laws"
+    },
+    {
+      "tier": 3,
+      "category": "DMI/ADX",
+      "title": "Rick & Morty lips",
+      "rule": "+DI and -DI move toward each other, meet, and both turn without crossing, making a lip shape. Lips signal continuation of the existing trend, not a reversal: the trend-side DI must be on top. The lines must not cross; once they cross, the lips are invalid. It works much better when ADX is warm or hot. Enter when the lips separate in the trend direction.",
+      "exact_numbers": "TG DMI lips: +DI/-DI within 3 points, minimum slope ratio 0.6. TG goat: at least 14 completed bars after the last DI cross.",
+      "why_it_matters": "Lips are a pause in a trend before it resumes.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-06",
+          "title": "Lesson 14: Rick & Morty Lips (ADX/DMI)",
+          "url": "https://www.youtube.com/watch?v=DuCrzn52SPY",
+          "cite": "#6 @00:01-06:55, 17:59"
+        }
+      ],
+      "proposed": [],
+      "number": 30,
+      "id": "L30",
+      "tier_name": "Momentum & Indicator Confirmation Laws"
+    },
+    {
+      "tier": 3,
+      "category": "MACD / TD",
+      "title": "TD Sequential 13 = exhaustion",
+      "rule": "TD Sequential counts trend exhaustion. A buy-side 13 printed after a decline is a long setup; a sell-side 13 warns of a top. It is confirmed only on the candle close. A weekly TD 13 signals exhaustion, but the top can come several candles later.",
+      "exact_numbers": "Displays counts 7-13. 9 = setup complete, 13 = exhaustion. Weekly tops came 4-6 weeks later in the examples.",
+      "why_it_matters": "A 13 marks where a trend is stretched and a turn becomes likely.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-01",
+          "title": "TD Sequential / Hull Suite (30:36)",
+          "url": "https://youtu.be/vQJ1oAYjRPI?t=1836",
+          "cite": "#1 @1:29:00"
+        },
+        {
+          "id": "V-10",
+          "title": "Accumulation Distribution, Open Interest, Money Flow + DMI ADX (4:28:00)",
+          "url": "https://youtu.be/ouYSsSL4yBs?t=16080",
+          "cite": "#10 @4:26:59"
+        },
+        {
+          "id": "V-09",
+          "title": "Open Interest / Max Pain on SPY + Macro vs Micro",
+          "url": "https://youtu.be/3Q2NIy_LKDs",
+          "cite": "#9 @43:05"
+        }
+      ],
+      "proposed": [],
+      "number": 31,
+      "id": "L31",
+      "tier_name": "Momentum & Indicator Confirmation Laws"
+    },
+    {
+      "tier": 3,
+      "category": "MACD / TD",
+      "title": "After a TD 13, wait for the daily MACD cross",
+      "rule": "A daily buy 13 alone is early. Wait for the daily MACD line to cross above its signal line while below the zero center, then buy. Keep a tight stop.",
+      "exact_numbers": "Trigger = daily MACD bullish cross below zero, after the buy 13.",
+      "why_it_matters": "The MACD cross confirms momentum has actually turned, so you don't buy into the last leg down.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-01",
+          "title": "TD Sequential / Hull Suite (30:36)",
+          "url": "https://youtu.be/vQJ1oAYjRPI?t=1836",
+          "cite": "#1 @1:35:39-1:46:39"
+        }
+      ],
+      "proposed": [],
+      "number": 32,
+      "id": "L32",
+      "tier_name": "Momentum & Indicator Confirmation Laws"
+    },
+    {
+      "tier": 3,
+      "category": "Jackie",
+      "title": "Jackie's 14-bar KST / MACD / RSI window",
+      "rule": "On a 1-minute chart of a liquid name: KST crosses above its signal while below zero, MACD crosses up while below its center line, and RSI breaks above 50 with force (ideally into the bull zone). Order doesn't matter; enter on the next candle after all three are true. Short is the mirror. RSI must break 50 confidently; a weak poke is not a signal. Align with the macro trend; after a downtrend the first long signal is often a fake-out.",
+      "exact_numbers": "All three within a 14-bar window. KST ROC 10/15/20/30, SMA 10/20/50/100, signal 9. MACD 12/26/9. RSI 14 vs 50. 'Good' cross separation >= 0.15. Liquid names only (SPY, IWM, TSLA, NVDA...), not GME.",
+      "why_it_matters": "It is a mechanical, emotion-free day-trade system: 'indicator says buy, you buy.'",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-08",
+          "title": "Jackie SPY Strategy (KMACD / KST / RSI)",
+          "url": "https://youtu.be/vbg9DTWK7gk?si=KOqHKsVrlqyTcywV",
+          "cite": "#8 @00:01-05:44, 16:24"
+        },
+        {
+          "id": "V-07",
+          "title": "SPY Daytrading Approach & Strategies",
+          "url": "https://www.youtube.com/live/wVGOUuYipEw?si=j25wCDwf_Dap49LC",
+          "cite": "#7 @36:18"
+        },
+        {
+          "id": "V-26",
+          "title": "Jackie Indicator Facelift Update",
+          "url": "https://youtu.be/mLom1v6OMDU",
+          "cite": "#26 @04:05, 12:50"
+        },
+        {
+          "id": "V-01",
+          "title": "TD Sequential / Hull Suite (30:36)",
+          "url": "https://youtu.be/vQJ1oAYjRPI?t=1836",
+          "cite": "#1 @42:43-47:12"
+        }
+      ],
+      "proposed": [],
+      "number": 33,
+      "id": "L33",
+      "tier_name": "Momentum & Indicator Confirmation Laws"
+    },
+    {
+      "tier": 3,
+      "category": "Volume",
+      "title": "Volume confirms the move",
+      "rule": "Breakouts and bounces backed by above-average volume are more trustworthy; low-volume drops are suspect. Deviation bands and VWAP breaks need volume to be meaningful. SkyDaddy buys the range-high break with volume.",
+      "exact_numbers": "Above-average volume on the breakout.",
+      "why_it_matters": "Volume gives a price move legitimacy.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-17",
+          "title": "VWAP Discussion Part 1",
+          "url": "https://youtu.be/i4tB4LjoqkU",
+          "cite": "#17 @04:19"
+        },
+        {
+          "id": "V-18",
+          "title": "VWAP Discussion Part 2",
+          "url": "https://youtube.com/live/uq3Iu9FXsig",
+          "cite": "#18 @45:02, 52:35"
+        },
+        {
+          "id": "V-22",
+          "title": "SkyDaddy's Deepvue Session (11/13/26)",
+          "url": "https://youtu.be/0sQy9uUqwwY",
+          "cite": "#22 @32:19"
+        }
+      ],
+      "proposed": [],
+      "number": 34,
+      "id": "L34",
+      "tier_name": "Momentum & Indicator Confirmation Laws"
+    },
+    {
+      "tier": 4,
+      "category": "Setup",
+      "title": "Macro Support Reversal",
+      "rule": "Trigger: Weekly/daily price at multi-touch macro support after a big decline, with a rounding top pattern or harmonic, plus weekly/daily RSI bullish divergence or an RSI wedge breaking up. Scale in across the support zone instead of picking the exact low.",
+      "exact_numbers": "~20% max stop in example; >=75% odds of >=20% bounce (claimed)",
+      "why_it_matters": "Jackie cites 75% or better odds of a 20% or better bounce from a rounding pattern at macro support (his own research, unverified). Example scale-in: 200 shares, then +200, then +600.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-14",
+          "title": "Support & Resistance / Fibs Lesson",
+          "url": "https://youtu.be/LBzsih5sYFw?si=2S12vCXtv2KHgeuf",
+          "cite": "#14 @42:35-56:37, 49:57"
+        }
+      ],
+      "proposed": [],
+      "setup": {
+        "trigger": "Weekly/daily price at multi-touch macro support after a big decline, with a rounding top pattern or harmonic, plus weekly/daily RSI bullish divergence or an RSI wedge breaking up. Scale in across the support zone instead of picking the exact low.",
+        "stop": "Below the macro low (about 20% max in the lesson example).",
+        "target": "Next moving averages and fib levels; indicator targets."
+      },
+      "number": 35,
+      "id": "L35",
+      "tier_name": "Setup Playbooks"
+    },
+    {
+      "tier": 4,
+      "category": "Setup",
+      "title": "TD-13 + MACD Cross (GME Playbook)",
+      "rule": "Trigger: A daily buy-side TD 13 prints after a decline (confirmed on the close), ideally near support. Then wait for the daily MACD line to cross above its signal line while below zero. Buy on that cross, not on the 13 itself.",
+      "exact_numbers": "Daily TD 13 + daily MACD bullish cross below zero; target 30-50%",
+      "why_it_matters": "Of nine post-sneeze GME signals, six gave 20-30% or more (claimed ~70%). Poor signals dropped about 15% first.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-01",
+          "title": "TD Sequential / Hull Suite (30:36)",
+          "url": "https://youtu.be/vQJ1oAYjRPI?t=1836",
+          "cite": "#1 @1:29:00-1:46:39, 2:04:06-2:13:14"
+        }
+      ],
+      "proposed": [],
+      "setup": {
+        "trigger": "A daily buy-side TD 13 prints after a decline (confirmed on the close), ideally near support. Then wait for the daily MACD line to cross above its signal line while below zero. Buy on that cross, not on the 13 itself.",
+        "stop": "Tight stop below the recent low.",
+        "target": "30-50% (GME history per Jackie)."
+      },
+      "number": 36,
+      "id": "L36",
+      "tier_name": "Setup Playbooks"
+    },
+    {
+      "tier": 4,
+      "category": "Setup",
+      "title": "Fib 236 Continuation",
+      "rule": "Trigger: A candle body closes beyond the 236 of the swing, then price pulls back and holds the 236 as new support. Enter on the retest.",
+      "exact_numbers": "~80% odds 236 to 382; stop ~10%",
+      "why_it_matters": "Use this when you missed the bottom instead of chasing into resistance. Move the stop to breakeven once it works.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-14",
+          "title": "Support & Resistance / Fibs Lesson",
+          "url": "https://youtu.be/LBzsih5sYFw?si=2S12vCXtv2KHgeuf",
+          "cite": "#14 @22:57-24:21, 1:01:51"
+        }
+      ],
+      "proposed": [],
+      "setup": {
+        "trigger": "A candle body closes beyond the 236 of the swing, then price pulls back and holds the 236 as new support. Enter on the retest.",
+        "stop": "Below the retest structure (for example the daily 50), about 10%.",
+        "target": "The 382 first (about 80% odds), then macro targets beyond."
+      },
+      "number": 37,
+      "id": "L37",
+      "tier_name": "Setup Playbooks"
+    },
+    {
+      "tier": 4,
+      "category": "Setup",
+      "title": "Trend Pullback (EMA / AVWAP)",
+      "rule": "Trigger: In an uptrend, price pulls back to the 21 EMA, the 48 EMA, the 50 SMA, or anchored VWAP / its -1 band, and bounces or reclaims. A 382 rejection is a sign of a strong trend.",
+      "exact_numbers": "21 EMA / 48 EMA / 50 SMA",
+      "why_it_matters": "Exit on a close below the 21 EMA / level for SkyDaddy-style pullbacks.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-05",
+          "title": "Lesson 5: Exponential Moving Averages (EMA Lesson)",
+          "url": "https://youtu.be/MO9fxKokdAk?si=SMv2N25ycrzxKMpr",
+          "cite": "#5 @08:35-11:29"
+        },
+        {
+          "id": "V-22",
+          "title": "SkyDaddy's Deepvue Session (11/13/26)",
+          "url": "https://youtu.be/0sQy9uUqwwY",
+          "cite": "#22 @32:19-34:44"
+        },
+        {
+          "id": "V-18",
+          "title": "VWAP Discussion Part 2",
+          "url": "https://youtube.com/live/uq3Iu9FXsig",
+          "cite": ""
+        }
+      ],
+      "proposed": [],
+      "setup": {
+        "trigger": "In an uptrend, price pulls back to the 21 EMA, the 48 EMA, the 50 SMA, or anchored VWAP / its -1 band, and bounces or reclaims. A 382 rejection is a sign of a strong trend.",
+        "stop": "Below the moving average, AVWAP structure, or the swing low.",
+        "target": "Prior highs and fib levels; AVWAP +1/+2/+3 bands."
+      },
+      "number": 38,
+      "id": "L38",
+      "tier_name": "Setup Playbooks"
+    },
+    {
+      "tier": 4,
+      "category": "Setup",
+      "title": "Hull 55 Flip",
+      "rule": "Trigger: The Hull ribbon flips green with price above it for longs (mirror: flips red with price below for shorts). Combine with an RSI divergence signal for confluence.",
+      "exact_numbers": "HMA 55",
+      "why_it_matters": "Tesla daily back-check: 13 signals, 12 worked (claimed 92%); with a 4H RSI four-touch divergence, claimed ~95%.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-01",
+          "title": "TD Sequential / Hull Suite (30:36)",
+          "url": "https://youtu.be/vQJ1oAYjRPI?t=1836",
+          "cite": "#1 @30:18-39:47"
+        },
+        {
+          "id": "V-25",
+          "title": "TG All-in-One '🐐' Indicator Rundown (9/18/26)",
+          "url": "https://www.youtube.com/watch?v=TDJ_ZBU54gw",
+          "cite": "#25 @11:56"
+        }
+      ],
+      "proposed": [],
+      "setup": {
+        "trigger": "The Hull ribbon flips green with price above it for longs (mirror: flips red with price below for shorts). Combine with an RSI divergence signal for confluence.",
+        "stop": "Not specified in the lesson; use structure below the flip.",
+        "target": "Ride while the Hull stays the trend color. Tesla daily average move 15-20% (claimed)."
+      },
+      "number": 39,
+      "id": "L39",
+      "tier_name": "Setup Playbooks"
+    },
+    {
+      "tier": 4,
+      "category": "Setup",
+      "title": "Stage 2 / VCP Breakout",
+      "rule": "Trigger: Stage 2 uptrend, tight range or VCP with declining volume near the highs, in a strong sector. Buy the break of the range high with volume.",
+      "exact_numbers": "Stage 2; ~3 weeks tight",
+      "why_it_matters": "SkyDaddy's momentum workflow from the Deepvue session.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-22",
+          "title": "SkyDaddy's Deepvue Session (11/13/26)",
+          "url": "https://youtu.be/0sQy9uUqwwY",
+          "cite": "#22 @25:49-34:44"
+        }
+      ],
+      "proposed": [],
+      "setup": {
+        "trigger": "Stage 2 uptrend, tight range or VCP with declining volume near the highs, in a strong sector. Buy the break of the range high with volume.",
+        "stop": "Below the 21 EMA or the range low; exit on a close below it.",
+        "target": "Next resistance."
+      },
+      "number": 40,
+      "id": "L40",
+      "tier_name": "Setup Playbooks"
+    },
+    {
+      "tier": 4,
+      "category": "Setup",
+      "title": "Opening Range Breakout (Day Trade)",
+      "rule": "Trigger: Mark the high and low of the first hourly candle of the regular session. Never trade 'the trash' between the lines: longs only above the opening-hour high, shorts only below the opening-hour low. Drop to the 5-minute or 1-minute to execute; preferred entry is the break, then a retest of the line.",
+      "exact_numbers": "Stop ~0.1-0.12% beyond line",
+      "why_it_matters": "Jackie's lesson uses the first hour. The TG goat ORB default is now the first 5 minutes (9:30-9:35 ET) since 2026-09-23. Some days give no trade, and that's fine.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-03",
+          "title": "1 Hr Time Frame Strategy / Open Hour High & Low (ORB) (26:00)",
+          "url": "https://youtu.be/QNw2gkANqPY?t=1560",
+          "cite": "#3 @20:46-1:04:16"
+        },
+        {
+          "id": "V-25",
+          "title": "TG All-in-One '🐐' Indicator Rundown (9/18/26)",
+          "url": "https://www.youtube.com/watch?v=TDJ_ZBU54gw",
+          "cite": "#25 @30:43"
+        }
+      ],
+      "proposed": [],
+      "setup": {
+        "trigger": "Mark the high and low of the first hourly candle of the regular session. Never trade 'the trash' between the lines: longs only above the opening-hour high, shorts only below the opening-hour low. Drop to the 5-minute or 1-minute to execute; preferred entry is the break, then a retest of the line.",
+        "stop": "Very tight, about 0.1-0.12% beyond the line (buffer for wicks).",
+        "target": "Prior highs/lows; take partials and move the stop to breakeven. Example 3.5:1."
+      },
+      "number": 41,
+      "id": "L41",
+      "tier_name": "Setup Playbooks"
+    },
+    {
+      "tier": 4,
+      "category": "Setup",
+      "title": "Jackie 1-Minute KST / MACD / RSI",
+      "rule": "Trigger: Liquid names only, 1-minute chart. Long when KST crosses above its signal below zero, MACD crosses up below zero, and RSI breaks above 50 with force, all within 14 bars. Enter on the next candle, or on the retest of the signal level with a limit order.",
+      "exact_numbers": "14-bar window; 1-minute",
+      "why_it_matters": "Claimed ~80-82% success when aligned with the trend (unverified). Prefer signals near KTR deviation levels, harmonics, fib 382, VWAP or gap fills.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-08",
+          "title": "Jackie SPY Strategy (KMACD / KST / RSI)",
+          "url": "https://youtu.be/vbg9DTWK7gk?si=KOqHKsVrlqyTcywV",
+          "cite": "#8 @01:58-05:44"
+        },
+        {
+          "id": "V-26",
+          "title": "Jackie Indicator Facelift Update",
+          "url": "https://youtu.be/mLom1v6OMDU",
+          "cite": ""
+        }
+      ],
+      "proposed": [],
+      "setup": {
+        "trigger": "Liquid names only, 1-minute chart. Long when KST crosses above its signal below zero, MACD crosses up below zero, and RSI breaks above 50 with force, all within 14 bars. Enter on the next candle, or on the retest of the signal level with a limit order.",
+        "stop": "Not specified; manage with technical analysis and move the stop into profit.",
+        "target": "A target or resistance you like."
+      },
+      "number": 42,
+      "id": "L42",
+      "tier_name": "Setup Playbooks"
+    },
+    {
+      "tier": 5,
+      "category": "Stops",
+      "title": "Swing stops are 5% to 10%",
+      "rule": "For swing trades, Jackie likes stops of 5% minimum to 10% maximum. A 12% stop is too much. Place the stop beyond the support or structure that proves the idea wrong.",
+      "exact_numbers": "5% min, 10% max.",
+      "why_it_matters": "A stop that is too tight gets wicked out; one that is too wide makes the loss too big.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-04",
+          "title": "Lesson 2: Rookie Mistakes",
+          "url": "https://www.youtube.com/live/bB3zCdKGaws?si=Rj5Znq63c9DggvMb",
+          "cite": "#4 @08:12"
+        }
+      ],
+      "proposed": [],
+      "number": 43,
+      "id": "L43",
+      "tier_name": "Risk, Entry & Exit Laws"
+    },
+    {
+      "tier": 5,
+      "category": "Stops",
+      "title": "Expect stop hunts beyond obvious support",
+      "rule": "Algos and institutions push price into clusters of stops just beyond obvious support to harvest liquidity. SPY is 'one of the worst culprits'. Plan for the wick: put the stop below the structural low.",
+      "exact_numbers": "",
+      "why_it_matters": "Knowing where stops cluster keeps you from placing yours exactly where they get taken.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-04",
+          "title": "Lesson 2: Rookie Mistakes",
+          "url": "https://www.youtube.com/live/bB3zCdKGaws?si=Rj5Znq63c9DggvMb",
+          "cite": "#4 @11:04-18:45"
+        },
+        {
+          "id": "V-07",
+          "title": "SPY Daytrading Approach & Strategies",
+          "url": "https://www.youtube.com/live/wVGOUuYipEw?si=j25wCDwf_Dap49LC",
+          "cite": "#7 @16:05"
+        }
+      ],
+      "proposed": [],
+      "number": 44,
+      "id": "L44",
+      "tier_name": "Risk, Entry & Exit Laws"
+    },
+    {
+      "tier": 5,
+      "category": "Entries",
+      "title": "Planned add at your original stop, not averaging down",
+      "rule": "'Place your entry where your original stop loss is.' Enter with half the planned size. If price wicks down to your stop, add the other half there instead of stopping out, only if the thesis (for example the higher low) is intact. Then set the stop below the structural low, keeping total risk within about 10%. Rookies should wait for the stop-level entry rather than FOMO in.",
+      "exact_numbers": "Half size first, half at the stop level; total risk within ~10%. Example (Unity): plan $2,000, enter $1,000, add $1,000 at the stop; worst case about -$200.",
+      "why_it_matters": "It is a pre-planned scale-in at a level, not an emotional add to a losing trade.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-04",
+          "title": "Lesson 2: Rookie Mistakes",
+          "url": "https://www.youtube.com/live/bB3zCdKGaws?si=Rj5Znq63c9DggvMb",
+          "cite": "#4 @05:17-47:18, 58:18-1:02:04"
+        },
+        {
+          "id": "V-14",
+          "title": "Support & Resistance / Fibs Lesson",
+          "url": "https://youtu.be/LBzsih5sYFw?si=2S12vCXtv2KHgeuf",
+          "cite": "#14 @1:10:55"
+        }
+      ],
+      "proposed": [],
+      "number": 45,
+      "id": "L45",
+      "tier_name": "Risk, Entry & Exit Laws"
+    },
+    {
+      "tier": 5,
+      "category": "Sizing",
+      "title": "Size by clarity",
+      "rule": "Size smaller on 'shitty' stocks with no clear structure. Size heavier when there is clear confluence: trend, higher low, RSI wedge, harmonic.",
+      "exact_numbers": "",
+      "why_it_matters": "More confluence means a higher-probability trade worth more risk.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-04",
+          "title": "Lesson 2: Rookie Mistakes",
+          "url": "https://www.youtube.com/live/bB3zCdKGaws?si=Rj5Znq63c9DggvMb",
+          "cite": "#4 @31:59-34:52"
+        }
+      ],
+      "proposed": [],
+      "number": 46,
+      "id": "L46",
+      "tier_name": "Risk, Entry & Exit Laws"
+    },
+    {
+      "tier": 5,
+      "category": "Reward",
+      "title": "Aim for 3:1 to 4:1 and protect the trade",
+      "rule": "Lesson examples target about 3:1 to 4:1. Once the trade works, move the stop to breakeven or into profit.",
+      "exact_numbers": "3:1 to 4:1.",
+      "why_it_matters": "Protecting a working trade keeps winners from turning into losers.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-14",
+          "title": "Support & Resistance / Fibs Lesson",
+          "url": "https://youtu.be/LBzsih5sYFw?si=2S12vCXtv2KHgeuf",
+          "cite": "#14 @22:57, 56:37, 1:09:28"
+        }
+      ],
+      "proposed": [],
+      "number": 47,
+      "id": "L47",
+      "tier_name": "Risk, Entry & Exit Laws"
+    },
+    {
+      "tier": 5,
+      "category": "Exits",
+      "title": "Targets are the next resistance",
+      "rule": "Targets are the next static or dynamic support/resistance. Static: prior S/R, fib retracements, range edges, round numbers, RSI zones. Dynamic: moving averages (50/200), VWAP and its bands. Map them in order: next horizontal resistance, fibs, VWAP bands, MAs, round numbers, measured moves.",
+      "exact_numbers": "GME round numbers every $5 (35, 40, 45, 50...).",
+      "why_it_matters": "Knowing the exits in advance lets you scale out without emotion.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-16",
+          "title": "Profit Targets Discussion",
+          "url": "https://youtu.be/kGZOixK14EY",
+          "cite": "#16 @12:40"
+        }
+      ],
+      "proposed": [],
+      "number": 48,
+      "id": "L48",
+      "tier_name": "Risk, Entry & Exit Laws"
+    },
+    {
+      "tier": 5,
+      "category": "Exits",
+      "title": "Scale out and leave runners",
+      "rule": "Scale out in parts: PT1, PT2, PT3. For example sell 1/4 at PT1, more at PT2, and keep runners, or sell 50% at the range top. 'Trim and leave runners.' Don't be greedy: 'gain is gain.' Take profit slightly before a level if price stalls just short.",
+      "exact_numbers": "SPY 0DTE rule (4 contracts): at +20% sell 1 of 4 and move the stop to breakeven; at the full target sell 2 more; keep 1 runner with a trailing stop.",
+      "why_it_matters": "Scaling out locks in gains while leaving room for the big move.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-16",
+          "title": "Profit Targets Discussion",
+          "url": "https://youtu.be/kGZOixK14EY",
+          "cite": "#16 @12:40-17:09, 37:31, 1:27:23"
+        },
+        {
+          "id": "V-07",
+          "title": "SPY Daytrading Approach & Strategies",
+          "url": "https://www.youtube.com/live/wVGOUuYipEw?si=j25wCDwf_Dap49LC",
+          "cite": "#7 @17:42-26:44"
+        }
+      ],
+      "proposed": [],
+      "number": 49,
+      "id": "L49",
+      "tier_name": "Risk, Entry & Exit Laws"
+    },
+    {
+      "tier": 5,
+      "category": "Exits",
+      "title": "Measured moves and the deviation rule",
+      "rule": "Project targets from flag poles, rectangle heights, and extended V-tops, and trail stops up as each measured level breaks. After about two standard-deviation moves, look for resistance; beyond PT2 is runner territory.",
+      "exact_numbers": "About 2 SD = look for resistance.",
+      "why_it_matters": "Measured moves give targets when price is in open space.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-16",
+          "title": "Profit Targets Discussion",
+          "url": "https://youtu.be/kGZOixK14EY",
+          "cite": "#16 @19:05, 41:20-44:42, 1:19:35"
+        }
+      ],
+      "proposed": [],
+      "number": 50,
+      "id": "L50",
+      "tier_name": "Risk, Entry & Exit Laws"
+    },
+    {
+      "tier": 5,
+      "category": "Invalidation",
+      "title": "Cut failed momentum trades fast",
+      "rule": "If you take a momentum trade in no man's land, cut immediately (even at -1% to -5%) if it doesn't move right away.",
+      "exact_numbers": "-1% to -5%.",
+      "why_it_matters": "A momentum trade that stalls has lost its reason to exist.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-04",
+          "title": "Lesson 2: Rookie Mistakes",
+          "url": "https://www.youtube.com/live/bB3zCdKGaws?si=Rj5Znq63c9DggvMb",
+          "cite": "#4 @1:15:23"
+        }
+      ],
+      "proposed": [],
+      "number": 51,
+      "id": "L51",
+      "tier_name": "Risk, Entry & Exit Laws"
+    },
+    {
+      "tier": 5,
+      "category": "Invalidation",
+      "title": "Gap rule",
+      "rule": "On a gap open, wait for the gap to fill or be tested and hold, then go.",
+      "exact_numbers": "",
+      "why_it_matters": "Chasing a gap open often means buying right before the fill.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-09",
+          "title": "Open Interest / Max Pain on SPY + Macro vs Micro",
+          "url": "https://youtu.be/3Q2NIy_LKDs",
+          "cite": "#9 @37:23"
+        }
+      ],
+      "proposed": [],
+      "number": 52,
+      "id": "L52",
+      "tier_name": "Risk, Entry & Exit Laws"
+    },
+    {
+      "tier": 5,
+      "category": "Events",
+      "title": "Earnings are a gamble",
+      "rule": "Be less willing to hold through earnings. Waiting until the day after an earnings gap-down at support was a winning approach on GME. Flag earnings within 2 weeks on any candidate.",
+      "exact_numbers": "Flag earnings within 2 weeks (screener output).",
+      "why_it_matters": "Earnings gaps can jump straight through your stop.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-04",
+          "title": "Lesson 2: Rookie Mistakes",
+          "url": "https://www.youtube.com/live/bB3zCdKGaws?si=Rj5Znq63c9DggvMb",
+          "cite": "#4 @23:56, 36:20"
+        },
+        {
+          "id": "V-09",
+          "title": "Open Interest / Max Pain on SPY + Macro vs Micro",
+          "url": "https://youtu.be/3Q2NIy_LKDs",
+          "cite": "#9 @1:05:53"
+        }
+      ],
+      "proposed": [],
+      "number": 53,
+      "id": "L53",
+      "tier_name": "Risk, Entry & Exit Laws"
+    },
+    {
+      "tier": 5,
+      "category": "Discipline",
+      "title": "Shares before options, paper trade first",
+      "rule": "'Stop trading options' until you can trade shares consistently. Start with paper trading or very small size ('enter lightly'). After a big morning win, don't YOLO into late-day trades.",
+      "exact_numbers": "",
+      "why_it_matters": "Options add spread, theta and leverage risk on top of direction risk.",
+      "dealbreaker": false,
+      "source_lessons": [
+        {
+          "id": "V-04",
+          "title": "Lesson 2: Rookie Mistakes",
+          "url": "https://www.youtube.com/live/bB3zCdKGaws?si=Rj5Znq63c9DggvMb",
+          "cite": "#4 @1:37:15"
+        },
+        {
+          "id": "V-07",
+          "title": "SPY Daytrading Approach & Strategies",
+          "url": "https://www.youtube.com/live/wVGOUuYipEw?si=j25wCDwf_Dap49LC",
+          "cite": "#7 @43:47-44:20"
+        }
+      ],
+      "proposed": [],
+      "number": 54,
+      "id": "L54",
+      "tier_name": "Risk, Entry & Exit Laws"
+    }
+  ],
+  "pre_trade_checklist": [
+    {
+      "law_id": "L01",
+      "number": 1,
+      "check": "Price is at a defined support, not pressing into resistance",
+      "dealbreaker": true
+    },
+    {
+      "law_id": "L02",
+      "number": 2,
+      "check": "Price is not stuck mid-range (no man's land)",
+      "dealbreaker": true
+    },
+    {
+      "law_id": "L03",
+      "number": 3,
+      "check": "Reward to the next resistance is at least 3x the risk to the stop",
+      "dealbreaker": true
+    },
+    {
+      "law_id": "L04",
+      "number": 4,
+      "check": "Trend allows the long (uptrend, or reversal at macro support with confluence)",
+      "dealbreaker": true
+    },
+    {
+      "law_id": "L06",
+      "number": 6,
+      "check": "Price is above the Weekly 200 SMA, or this is a planned macro-support reversal",
+      "dealbreaker": false
+    },
+    {
+      "law_id": "L07",
+      "number": 7,
+      "check": "The setup's trigger has actually printed (no anticipating)",
+      "dealbreaker": true
+    },
+    {
+      "law_id": "L08",
+      "number": 8,
+      "check": "Stop is set beyond structure and is no more than 10% away",
+      "dealbreaker": true
+    }
+  ],
+  "setups": [
+    {
+      "id": "S1",
+      "title": "Macro Support Reversal",
+      "trigger": "Weekly/daily price at multi-touch macro support after a big decline, with a rounding top pattern or harmonic, plus weekly/daily RSI bullish divergence or an RSI wedge breaking up. Scale in across the support zone instead of picking the exact low.",
+      "stop": "Below the macro low (about 20% max in the lesson example).",
+      "target": "Next moving averages and fib levels; indicator targets.",
+      "notes": "Jackie cites 75% or better odds of a 20% or better bounce from a rounding pattern at macro support (his own research, unverified). Example scale-in: 200 shares, then +200, then +600.",
+      "exact_numbers": "~20% max stop in example; >=75% odds of >=20% bounce (claimed)",
+      "source_lessons": [
+        {
+          "id": "V-14",
+          "title": "Support & Resistance / Fibs Lesson",
+          "url": "https://youtu.be/LBzsih5sYFw?si=2S12vCXtv2KHgeuf",
+          "cite": "#14 @42:35-56:37, 49:57"
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "TD-13 + MACD Cross (GME Playbook)",
+      "trigger": "A daily buy-side TD 13 prints after a decline (confirmed on the close), ideally near support. Then wait for the daily MACD line to cross above its signal line while below zero. Buy on that cross, not on the 13 itself.",
+      "stop": "Tight stop below the recent low.",
+      "target": "30-50% (GME history per Jackie).",
+      "notes": "Of nine post-sneeze GME signals, six gave 20-30% or more (claimed ~70%). Poor signals dropped about 15% first.",
+      "exact_numbers": "Daily TD 13 + daily MACD bullish cross below zero; target 30-50%",
+      "source_lessons": [
+        {
+          "id": "V-01",
+          "title": "TD Sequential / Hull Suite (30:36)",
+          "url": "https://youtu.be/vQJ1oAYjRPI?t=1836",
+          "cite": "#1 @1:29:00-1:46:39, 2:04:06-2:13:14"
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Fib 236 Continuation",
+      "trigger": "A candle body closes beyond the 236 of the swing, then price pulls back and holds the 236 as new support. Enter on the retest.",
+      "stop": "Below the retest structure (for example the daily 50), about 10%.",
+      "target": "The 382 first (about 80% odds), then macro targets beyond.",
+      "notes": "Use this when you missed the bottom instead of chasing into resistance. Move the stop to breakeven once it works.",
+      "exact_numbers": "~80% odds 236 to 382; stop ~10%",
+      "source_lessons": [
+        {
+          "id": "V-14",
+          "title": "Support & Resistance / Fibs Lesson",
+          "url": "https://youtu.be/LBzsih5sYFw?si=2S12vCXtv2KHgeuf",
+          "cite": "#14 @22:57-24:21, 1:01:51"
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "Trend Pullback (EMA / AVWAP)",
+      "trigger": "In an uptrend, price pulls back to the 21 EMA, the 48 EMA, the 50 SMA, or anchored VWAP / its -1 band, and bounces or reclaims. A 382 rejection is a sign of a strong trend.",
+      "stop": "Below the moving average, AVWAP structure, or the swing low.",
+      "target": "Prior highs and fib levels; AVWAP +1/+2/+3 bands.",
+      "notes": "Exit on a close below the 21 EMA / level for SkyDaddy-style pullbacks.",
+      "exact_numbers": "21 EMA / 48 EMA / 50 SMA",
+      "source_lessons": [
+        {
+          "id": "V-05",
+          "title": "Lesson 5: Exponential Moving Averages (EMA Lesson)",
+          "url": "https://youtu.be/MO9fxKokdAk?si=SMv2N25ycrzxKMpr",
+          "cite": "#5 @08:35-11:29"
+        },
+        {
+          "id": "V-22",
+          "title": "SkyDaddy's Deepvue Session (11/13/26)",
+          "url": "https://youtu.be/0sQy9uUqwwY",
+          "cite": "#22 @32:19-34:44"
+        },
+        {
+          "id": "V-18",
+          "title": "VWAP Discussion Part 2",
+          "url": "https://youtube.com/live/uq3Iu9FXsig",
+          "cite": ""
+        }
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "Hull 55 Flip",
+      "trigger": "The Hull ribbon flips green with price above it for longs (mirror: flips red with price below for shorts). Combine with an RSI divergence signal for confluence.",
+      "stop": "Not specified in the lesson; use structure below the flip.",
+      "target": "Ride while the Hull stays the trend color. Tesla daily average move 15-20% (claimed).",
+      "notes": "Tesla daily back-check: 13 signals, 12 worked (claimed 92%); with a 4H RSI four-touch divergence, claimed ~95%.",
+      "exact_numbers": "HMA 55",
+      "source_lessons": [
+        {
+          "id": "V-01",
+          "title": "TD Sequential / Hull Suite (30:36)",
+          "url": "https://youtu.be/vQJ1oAYjRPI?t=1836",
+          "cite": "#1 @30:18-39:47"
+        },
+        {
+          "id": "V-25",
+          "title": "TG All-in-One '🐐' Indicator Rundown (9/18/26)",
+          "url": "https://www.youtube.com/watch?v=TDJ_ZBU54gw",
+          "cite": "#25 @11:56"
+        }
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "Stage 2 / VCP Breakout",
+      "trigger": "Stage 2 uptrend, tight range or VCP with declining volume near the highs, in a strong sector. Buy the break of the range high with volume.",
+      "stop": "Below the 21 EMA or the range low; exit on a close below it.",
+      "target": "Next resistance.",
+      "notes": "SkyDaddy's momentum workflow from the Deepvue session.",
+      "exact_numbers": "Stage 2; ~3 weeks tight",
+      "source_lessons": [
+        {
+          "id": "V-22",
+          "title": "SkyDaddy's Deepvue Session (11/13/26)",
+          "url": "https://youtu.be/0sQy9uUqwwY",
+          "cite": "#22 @25:49-34:44"
+        }
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "Opening Range Breakout (Day Trade)",
+      "trigger": "Mark the high and low of the first hourly candle of the regular session. Never trade 'the trash' between the lines: longs only above the opening-hour high, shorts only below the opening-hour low. Drop to the 5-minute or 1-minute to execute; preferred entry is the break, then a retest of the line.",
+      "stop": "Very tight, about 0.1-0.12% beyond the line (buffer for wicks).",
+      "target": "Prior highs/lows; take partials and move the stop to breakeven. Example 3.5:1.",
+      "notes": "Jackie's lesson uses the first hour. The TG goat ORB default is now the first 5 minutes (9:30-9:35 ET) since 2026-09-23. Some days give no trade, and that's fine.",
+      "exact_numbers": "Stop ~0.1-0.12% beyond line",
+      "source_lessons": [
+        {
+          "id": "V-03",
+          "title": "1 Hr Time Frame Strategy / Open Hour High & Low (ORB) (26:00)",
+          "url": "https://youtu.be/QNw2gkANqPY?t=1560",
+          "cite": "#3 @20:46-1:04:16"
+        },
+        {
+          "id": "V-25",
+          "title": "TG All-in-One '🐐' Indicator Rundown (9/18/26)",
+          "url": "https://www.youtube.com/watch?v=TDJ_ZBU54gw",
+          "cite": "#25 @30:43"
+        }
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "Jackie 1-Minute KST / MACD / RSI",
+      "trigger": "Liquid names only, 1-minute chart. Long when KST crosses above its signal below zero, MACD crosses up below zero, and RSI breaks above 50 with force, all within 14 bars. Enter on the next candle, or on the retest of the signal level with a limit order.",
+      "stop": "Not specified; manage with technical analysis and move the stop into profit.",
+      "target": "A target or resistance you like.",
+      "notes": "Claimed ~80-82% success when aligned with the trend (unverified). Prefer signals near KTR deviation levels, harmonics, fib 382, VWAP or gap fills.",
+      "exact_numbers": "14-bar window; 1-minute",
+      "source_lessons": [
+        {
+          "id": "V-08",
+          "title": "Jackie SPY Strategy (KMACD / KST / RSI)",
+          "url": "https://youtu.be/vbg9DTWK7gk?si=KOqHKsVrlqyTcywV",
+          "cite": "#8 @01:58-05:44"
+        },
+        {
+          "id": "V-26",
+          "title": "Jackie Indicator Facelift Update",
+          "url": "https://youtu.be/mLom1v6OMDU",
+          "cite": ""
+        }
+      ]
+    }
+  ],
+  "indicators": [
+    {
+      "id": "S12",
+      "name": "TG All-in-One '🐐' Indicator",
+      "index_name": "TG All-in-One '🐐' Indicator",
+      "author": "Sun_E_Days",
+      "access": "closed-source",
+      "defaults": "All modules off by default. Fibs micro 50 / current 200 / macro 1000 bars, log on. Hull 55. Ichimoku 9/26/52. ADX warm >=15, hot >=26. Lips within 3 pts, >=14 bars since DI cross. ORB default 9:30-9:35 ET. BB 20/2.",
+      "url": "https://www.tradingview.com/v/E6SrDLp6/"
+    },
+    {
+      "id": "S1",
+      "name": "TG RSI (Control Zones & Divergences)",
+      "index_name": "TG RSI (Control Zones & Divergences)",
+      "author": "kal-vin",
+      "access": "closed-source",
+      "defaults": "RSI 14, MA = SMA 21. Bull zone 65-80, bear zone 20-35, center 50. Divergences 5/5 pivots, 5-60 bars, candle bodies only.",
+      "url": "https://www.tradingview.com/script/eOqNFq9B-Relative-Strength-Index-with-Control-Zones-and-Divergences/"
+    },
+    {
+      "id": "S2",
+      "name": "TG DMI",
+      "index_name": "TG DMI",
+      "author": "kal-vin",
+      "access": "closed-source",
+      "defaults": "DI 14 / ADX 14. Absent <15, strong >=25, very strong >=50, extreme >=75. Lips (beta, off): max distance 3, min slope ratio 0.6.",
+      "url": "https://www.tradingview.com/script/2T8ehUhS-TG-Directional-Movement-Index/"
+    },
+    {
+      "id": "S3",
+      "name": "TG VWAP (Golden Hour)",
+      "index_name": "TG VWAP (Golden Hour)",
+      "author": "kal-vin",
+      "access": "closed-source",
+      "defaults": "Session anchor, hlc3, SD bands 1/2/3 (band 1 on). Golden Hour highlight is hard-coded; exact window unconfirmed.",
+      "url": "https://www.tradingview.com/script/Q3KLadTW-TG-Volume-Weighted-Average-Price/"
+    },
+    {
+      "id": "S4",
+      "name": "Jackie's Oscillator",
+      "index_name": "Jackie's Oscillator",
+      "author": "kal-vin",
+      "access": "invite-only",
+      "defaults": "Invite-only. 14-bar window. KST ROC 10/15/20/30, SMA 10/20/50/100, signal 9. MACD 12/26/9. RSI 14 vs 50. Good cross >= 0.15.",
+      "url": "https://www.tradingview.com/script/6tnjo8lN-Jackie-s-Indicator/"
+    },
+    {
+      "id": "S5",
+      "name": "ATR Deviations (KTR)",
+      "index_name": "ATR Deviations",
+      "author": "kal-vin",
+      "access": "closed-source",
+      "defaults": "Session open +/- n x ATR, optional half-deviations. Use 1m/5m data for stocks.",
+      "url": "https://www.tradingview.com/script/zHSnvyfJ-Average-True-Range-Deviations/"
+    },
+    {
+      "id": "S6",
+      "name": "TG All Indicator (Lencho420)",
+      "index_name": "TG All Indicator (Lencho420)",
+      "author": "Lencho420",
+      "access": "closed-source",
+      "defaults": "Hull HMA 55. BB 20 / 2.1. Donchian 26. Ichimoku 9/26/52. Daily/weekly 50/200 SMA projections. Gap detector 0.25%.",
+      "url": "https://www.tradingview.com/script/XNCdE9be-TG-All-Indicator/"
+    },
+    {
+      "id": "S7",
+      "name": "TD Sequential",
+      "index_name": "TD Sequential",
+      "author": "WolfOfMallStreet",
+      "access": "open-source",
+      "defaults": "Open-source. Counts consecutive closes vs close[4]; displays 7-13; 9 marked, 13 = 'Long 13' / 'Short 13'.",
+      "url": "https://www.tradingview.com/script/XEhf4t8I-TD-Sequential/"
+    },
+    {
+      "id": "S8",
+      "name": "Sky Daddy Fibonacci",
+      "index_name": "Sky Daddy Fibonacci",
+      "author": "skydaddy",
+      "access": "closed-source",
+      "defaults": "Auto fib, lookback 185 bars, log option off by default. Levels 0, 0.146, 0.236, 0.382, 0.5, 0.618, 0.65, 0.707, 0.786, 0.886, 1.",
+      "url": "https://www.tradingview.com/script/78IiCVGx-Sky-Daddy-Fibonacci/"
+    },
+    {
+      "id": "S9",
+      "name": "1 Indicator to Rule Them All",
+      "index_name": "1 Indicator to Rule Them All",
+      "author": "Mr_Minnor",
+      "access": "open-source",
+      "defaults": "Open-source. SMA 50/200 on; EMA 18 and 54 on. BB 20/2. ADX background: <13 none, 13-20 low, 20-25 medium, >=25 strong.",
+      "url": "https://www.tradingview.com/script/5bUFWaQa-1-Indicator-to-rule-them-all/"
+    },
+    {
+      "id": "S10",
+      "name": "Krown RSI+EMA+Control Zones",
+      "index_name": "Krown RSI+EMA+Control Zones",
+      "author": "Crypto-Crown",
+      "access": "closed-source",
+      "defaults": "RSI 22, EMA 12. BullRulez 65, BearRulez 45, 80/20, middle 50.",
+      "url": "https://www.tradingview.com/script/Rgsyubdr-Krown-Trading-RSI-EMA-Control-Zones/"
+    },
+    {
+      "id": "S11",
+      "name": "Hamelot's Reversal Finder v3",
+      "index_name": "Hamelot's Reversal Finder v3",
+      "author": "Hamelot",
+      "access": "closed-source",
+      "defaults": "Min score for LONG 60/100; CONFIRM needs 43 within 45 bars. RSI 14, daily buy 35 / sell 65. HMA 55, EMA 20/200.",
+      "url": "https://www.tradingview.com/script/RlIa4mPv-Hamelot-s-Reversal-Finder-v3/"
+    }
+  ]
+}
