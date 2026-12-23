@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { DetailDrawer, type DrawerSelection } from '../components/DetailDrawer'
+import { LiveMarksBadge } from '../components/LiveMarksBadge'
 import { useDeskData } from '../context/DataContext'
 import { clamp, formatR, formatUsd, signedClass } from '../lib/format'
 import type { OptionPaperTrade, PaperTrade } from '../types'
 
 export function PositionsPage() {
-  const { data } = useDeskData()
+  const { data, liveMarks, marksLive, marksRefreshing, refreshLiveMarks } = useDeskData()
   const [tab, setTab] = useState<'shares' | 'options'>('shares')
   const [selection, setSelection] = useState<DrawerSelection | null>(null)
   const [hover, setHover] = useState<string | null>(null)
@@ -30,9 +31,17 @@ export function PositionsPage() {
             Simulated
           </span>
         </div>
-        <div className="flex rounded-full border border-white/[0.08] p-0.5">
-          <TabButton active={tab === 'shares'} onClick={() => setTab('shares')} label={`Shares (${data.paperTrades.trades.length})`} />
-          <TabButton active={tab === 'options'} onClick={() => setTab('options')} label={`Options (${data.optionsTrades.trades.length})`} />
+        <div className="flex flex-wrap items-center gap-3">
+          <LiveMarksBadge
+            live={marksLive}
+            updatedAt={liveMarks?.updated_at_iso}
+            refreshing={marksRefreshing}
+            onRefresh={refreshLiveMarks}
+          />
+          <div className="flex rounded-full border border-white/[0.08] p-0.5">
+            <TabButton active={tab === 'shares'} onClick={() => setTab('shares')} label={`Shares (${data.paperTrades.trades.length})`} />
+            <TabButton active={tab === 'options'} onClick={() => setTab('options')} label={`Options (${data.optionsTrades.trades.length})`} />
+          </div>
         </div>
       </div>
 
@@ -64,7 +73,19 @@ export function PositionsPage() {
             ))}
       </div>
 
-      <DetailDrawer selection={selection} onClose={() => setSelection(null)} />
+      <DetailDrawer
+        selection={
+          selection
+            ? {
+                ...selection,
+                scan: data.scan.results.find((row) => row.ticker === selection.ticker),
+                share: data.paperTrades.trades.find((trade) => trade.ticker === selection.ticker),
+                option: data.optionsTrades.trades.find((trade) => trade.ticker === selection.ticker),
+              }
+            : null
+        }
+        onClose={() => setSelection(null)}
+      />
     </div>
   )
 }

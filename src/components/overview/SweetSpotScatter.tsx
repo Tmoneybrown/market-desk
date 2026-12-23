@@ -15,16 +15,19 @@ interface Point {
 export function SweetSpotScatter({
   rows,
   onOpen,
+  hoveredTicker,
+  onHoverTicker,
 }: {
   rows: ScanResult[]
   onOpen: (ticker: string) => void
+  hoveredTicker: string | null
+  onHoverTicker: (ticker: string | null) => void
 }) {
   const { theme } = useTheme()
   const dark = theme === 'dark'
   const frame = useRef<HTMLDivElement>(null)
   const frameHeight = rows.length <= 4 ? 220 : rows.length <= 16 ? 340 : 560
   const [size, setSize] = useState({ w: 624, h: 560 })
-  const [hover, setHover] = useState<Point | null>(null)
 
   useLayoutEffect(() => {
     const el = frame.current
@@ -58,6 +61,7 @@ export function SweetSpotScatter({
   const plotH = height - pad.t - pad.b
   const xOf = (stop: number) => pad.l + (stop / xMax) * plotW
   const yOf = (reward: number) => pad.t + plotH - (reward / yMax) * plotH
+  const hover = hoveredTicker ? points.find((point) => point.ticker === hoveredTicker) ?? null : null
   const labels = placeLabels(points.filter((point) => point.sweet), xOf, yOf, hover?.ticker)
 
   return (
@@ -118,13 +122,13 @@ export function SweetSpotScatter({
         {points.map((point) => {
           const cx = xOf(point.stop)
           const cy = yOf(point.reward)
-          const active = hover?.ticker === point.ticker
+          const active = hoveredTicker === point.ticker
           return (
             <g
               key={point.ticker}
               className="cursor-pointer"
-              onMouseEnter={() => setHover(point)}
-              onMouseLeave={() => setHover((current) => (current?.ticker === point.ticker ? null : current))}
+              onMouseEnter={() => onHoverTicker(point.ticker)}
+              onMouseLeave={() => onHoverTicker(null)}
               onClick={() => onOpen(point.ticker)}
             >
               <circle cx={cx} cy={cy} r={13} fill="transparent" />
@@ -133,7 +137,7 @@ export function SweetSpotScatter({
                 cy={cy}
                 r={active ? 8.2 : point.sweet ? 5.2 : 3.4}
                 fill={TIER_COLORS[point.tier] ?? '#67E8F9'}
-                opacity={hover && !active ? 0.42 : point.sweet || active ? 0.98 : 0.7}
+                opacity={hoveredTicker && !active ? 0.42 : point.sweet || active ? 0.98 : 0.7}
                 filter={point.sweet || active ? 'url(#dot-glow)' : undefined}
                 style={{ transition: 'r 150ms cubic-bezier(0.22, 1, 0.36, 1), opacity 150ms ease' }}
               />
@@ -167,8 +171,15 @@ export function SweetSpotScatter({
           </text>
         ))}
 
-        {hover && !labels.some((label) => label.ticker === hover.ticker) ? (
-          <text x={xOf(hover.stop) + 8} y={yOf(hover.reward) - 8} fill="var(--text)" fontSize="10" className="pointer-events-none">
+        {hover ? (
+          <text
+            x={xOf(hover.stop) + 10}
+            y={yOf(hover.reward) - 12}
+            fill="var(--text)"
+            fontSize="11"
+            fontWeight="600"
+            className="pointer-events-none"
+          >
             {hover.ticker}
           </text>
         ) : null}

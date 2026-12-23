@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { DetailDrawer, type DrawerSelection } from '../components/DetailDrawer'
 import { LiveBadge } from '../components/LiveBadge'
+import { LiveMarksBadge } from '../components/LiveMarksBadge'
 import { PositionRace, type RaceMode } from '../components/overview/PositionRace'
 import { ScanTable } from '../components/overview/ScanTable'
 import { StrengthHeatmap } from '../components/overview/StrengthHeatmap'
@@ -9,16 +11,19 @@ import { SingleQuote } from '../components/tv/SingleQuote'
 import { useDeskData } from '../context/DataContext'
 import { useLiveCrypto } from '../hooks/useLiveCrypto'
 import { formatPct, formatPrice, formatR, formatUsd, signedClass } from '../lib/format'
+import { combinedOpenPnl } from '../lib/liveMarks'
 
 type ScanView = 'visuals' | 'table'
 
 export function OverviewPage() {
-  const { data } = useDeskData()
+  const navigate = useNavigate()
+  const { data, liveMarks, marksLive, marksRefreshing, refreshLiveMarks } = useDeskData()
   const liveCrypto = useLiveCrypto(data?.crypto)
   const [selection, setSelection] = useState<DrawerSelection | null>(null)
   const [raceMode, setRaceMode] = useState<RaceMode>('pct')
   const [scanView, setScanView] = useState<ScanView>('visuals')
   const [query, setQuery] = useState('')
+  const [hoveredTicker, setHoveredTicker] = useState<string | null>(null)
 
   const scanRows = useMemo(() => data?.scan.results ?? [], [data])
   const needle = query.trim().toUpperCase()
@@ -50,6 +55,7 @@ export function OverviewPage() {
   const spy60 = data.scan.spy_returns['60d_pct']
   const regime = spy20 >= 0 && spy60 >= 0 ? 'Risk-on' : spy20 < 0 && spy60 < 0 ? 'Risk-off' : 'Mixed'
   const quotes = liveCrypto?.quotes ?? data.crypto.watchlist
+  const openPnl = combinedOpenPnl(data)
 
   const openTicker = (ticker: string) => {
     setSelection({
@@ -59,6 +65,15 @@ export function OverviewPage() {
       option: data.optionsTrades.trades.find((trade) => trade.ticker === ticker),
     })
   }
+
+  const liveSelection = selection
+    ? {
+        ...selection,
+        scan: scanRows.find((row) => row.ticker === selection.ticker),
+        share: data.paperTrades.trades.find((trade) => trade.ticker === selection.ticker),
+        option: data.optionsTrades.trades.find((trade) => trade.ticker === selection.ticker),
+      }
+    : null
 
   const openSearchMatch = () => {
     const exact = matchedRows.find((row) => row.ticker === needle)
@@ -94,6 +109,32 @@ export function OverviewPage() {
             </div>
           ))}
           {liveCrypto ? <LiveBadge live={liveCrypto.live} updatedAt={liveCrypto.updatedAt} /> : null}
+        </div>
+      </section>
+
+      <section className="flex flex-wrap items-end justify-between gap-4">
+        <button type="button" onClick={() => navigate('/positions')} className="text-left">
+          <div className="text-[10px] uppercase tracking-[0.16em] text-[var(--muted)]">Live open P&L</div>
+          <div className={`num mt-1 text-[28px] font-semibold tracking-tight ${openPnlTone(openPnl.usd)}`}>
+            {formatUsd(openPnl.usd)}{' '}
+            <span className="text-[18px] font-semibold">({formatPct(openPnl.pct)})</span>
+          </div>
+        </button>
+        <div className="flex flex-wrap items-center gap-4">
+          <button type="button" onClick={() => navigate('/positions')} className="text-left">
+            <div className="text-[10px] uppercase tracking-[0.16em] text-[var(--muted)]">Shares</div>
+            <div className={`num mt-1 text-sm font-medium ${openPnlTone(openPnl.sharesUsd)}`}>{formatUsd(openPnl.sharesUsd)}</div>
+          </button>
+          <button type="button" onClick={() => navigate('/positions')} className="text-left">
+            <div className="text-[10px] uppercase tracking-[0.16em] text-[var(--muted)]">Options</div>
+            <div className={`num mt-1 text-sm font-medium ${openPnlTone(openPnl.optionsUsd)}`}>{formatUsd(openPnl.optionsUsd)}</div>
+          </button>
+          <LiveMarksBadge
+            live={marksLive}
+            updatedAt={liveMarks?.updated_at_iso}
+            refreshing={marksRefreshing}
+            onRefresh={refreshLiveMarks}
+          />
         </div>
       </section>
 
@@ -164,13 +205,23 @@ export function OverviewPage() {
               <section>
                 <Header title="Strength" detail="Size and light follow confluence" />
                 <div className="mt-5">
-                  <StrengthHeatmap rows={matchedRows} onOpen={openTicker} />
+                  <StrengthHeatmap
+                    rows={matchedRows}
+                    onOpen={openTicker}
+                    hoveredTicker={hoveredTicker}
+                    onHoverTicker={setHoveredTicker}
+                  />
                 </div>
               </section>
               <section>
                 <Header title="Sweet spot" detail="Stop ≤ 5% · reward ≥ 3R" />
                 <div className="mt-5">
-                  <SweetSpotScatter rows={matchedRows} onOpen={openTicker} />
+                  <SweetSpotScatter
+                    rows={matchedRows}
+                    onOpen={openTicker}
+                    hoveredTicker={hoveredTicker}
+                    onHoverTicker={setHoveredTicker}
+                  />
                 </div>
               </section>
             </div>
@@ -186,33 +237,47 @@ export function OverviewPage() {
             title="Shares vs options"
             detail={`Shares ${formatUsd(data.paperTrades.summary.total_unrealized_pnl_usd)} · ${formatR(data.paperTrades.summary.avg_r_multiple)} · Options ${formatUsd(data.optionsTrades.summary.unrealized_pnl_usd)} · ${formatR(data.optionsTrades.summary.avg_r)}`}
           />
-          <div className="flex rounded-full border border-white/[0.08] p-0.5">
-            {(
-              [
-                ['pct', '% Return'],
-                ['usd', '$ P&L'],
-                ['r', 'R'],
-              ] as const
-            ).map(([mode, label]) => (
-              <button
-                key={mode}
-                type="button"
-                onClick={() => setRaceMode(mode)}
-                className={`halo rounded-full border border-transparent px-3 py-1 text-xs ${
-                  raceMode === mode ? 'is-selected text-[var(--text)]' : 'text-[var(--muted)]'
-                }`}
-              >
-                {label}
-              </button>
-            ))}
+          <div className="flex flex-wrap items-center gap-3">
+            <LiveMarksBadge
+              live={marksLive}
+              updatedAt={liveMarks?.updated_at_iso}
+              refreshing={marksRefreshing}
+              onRefresh={refreshLiveMarks}
+            />
+            <div className="flex rounded-full border border-white/[0.08] p-0.5">
+              {(
+                [
+                  ['pct', '% Return'],
+                  ['usd', '$ P&L'],
+                  ['r', 'R'],
+                ] as const
+              ).map(([mode, label]) => (
+                <button
+                  key={mode}
+                  type="button"
+                  onClick={() => setRaceMode(mode)}
+                  className={`halo rounded-full border border-transparent px-3 py-1 text-xs ${
+                    raceMode === mode ? 'is-selected text-[var(--text)]' : 'text-[var(--muted)]'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
         <div className="mt-6">
-          <PositionRace rows={race} mode={raceMode} onOpen={openTicker} />
+          <PositionRace
+            rows={race}
+            mode={raceMode}
+            onOpen={openTicker}
+            hoveredTicker={hoveredTicker}
+            onHoverTicker={setHoveredTicker}
+          />
         </div>
       </section>
 
-      <DetailDrawer selection={selection} onClose={() => setSelection(null)} />
+      <DetailDrawer selection={liveSelection} onClose={() => setSelection(null)} />
     </div>
   )
 }
@@ -224,4 +289,9 @@ function Header({ title, detail }: { title: string; detail: string }) {
       <p className="mt-1 text-sm text-[var(--muted)]">{detail}</p>
     </div>
   )
+}
+
+function openPnlTone(value: number) {
+  if (value === 0) return 'text-slate-500 dark:text-slate-400'
+  return signedClass(value)
 }

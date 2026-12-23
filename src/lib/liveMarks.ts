@@ -1,0 +1,109 @@
+import type { DeskData, LiveMarksFile, OptionPaperTrade, PaperTrade } from '../types'
+
+const LIVE_MARKS_URL = 'https://raw.githubusercontent.com/Tmoneybrown/market-desk/live-data/live-marks.json'
+
+export async function fetchLiveMarks(): Promise<LiveMarksFile> {
+  const response = await fetch(`${LIVE_MARKS_URL}?t=${Date.now()}`, { cache: 'no-store' })
+  if (!response.ok) {
+    throw new Error(`Live marks unavailable: ${response.status}`)
+  }
+  const payload = (await response.json()) as LiveMarksFile
+  if (!payload?.shares?.trades || !payload?.options?.trades) {
+    throw new Error('Live marks payload is incomplete')
+  }
+  return payload
+}
+
+export function mergeLiveMarks(data: DeskData, marks: LiveMarksFile | null): DeskData {
+  if (!marks) return data
+
+  const shareById = new Map(marks.shares.trades.map((mark) => [mark.id, mark]))
+  const shareByTicker = new Map(marks.shares.trades.map((mark) => [mark.ticker, mark]))
+  const optionById = new Map(marks.options.trades.map((mark) => [mark.id, mark]))
+  const optionByTicker = new Map(marks.options.trades.map((mark) => [mark.ticker, mark]))
+
+  const shareTrades = data.paperTrades.trades.map((trade) => mergeShare(trade, shareById.get(trade.id) ?? shareByTicker.get(trade.ticker)))
+  const optionTrades = data.optionsTrades.trades.map((trade) =>
+    mergeOption(trade, optionById.get(trade.id) ?? optionByTicker.get(trade.ticker)),
+  )
+
+  const sharePnl = shareTrades.reduce((sum, trade) => sum + trade.unrealized_pnl_usd, 0)
+  const optionPnl = optionTrades.reduce((sum, trade) => sum + trade.unrealized_pnl_usd, 0)
+  const optionValue = optionTrades.reduce((sum, trade) => sum + trade.market_value_usd, 0)
+  const optionCost = optionTrades.reduce((sum, trade) => sum + trade.cost_basis_usd, 0)
+
+  return {
+    ...data,
+    paperTrades: {
+      ...data.paperTrades,
+      trades: shareTrades,
+      summary: {
+        ...data.paperTrades.summary,
+        total_unrealized_pnl_usd: round2(sharePnl),
+        total_pnl_usd: round2(data.paperTrades.summary.total_realized_pnl_usd + sharePnl),
+        avg_r_multiple: marks.shares.summary.avg_r,
+      },
+    },
+    optionsTrades: {
+      ...data.optionsTrades,
+      trades: optionTrades,
+      summary: {
+        ...data.optionsTrades.summary,
+        total_market_value_usd: round2(optionValue),
+        unrealized_pnl_usd: round2(optionPnl),
+        total_pnl_usd: round2(data.optionsTrades.summary.realized_pnl_usd + optionPnl),
+        total_pnl_pct: optionCost ? round2((optionPnl / optionCost) * 100) : 0,
+        avg_r: marks.options.summary.avg_r,
+      },
+    },
+  }
+}
+
+function mergeShare(trade: PaperTrade, mark: LiveMarksFile['shares']['trades'][number] | undefined): PaperTrade {
+  if (!mark) return trade
+  return {
+    ...trade,
+    current_price: mark.current_price,
+    unrealized_pnl_usd: mark.unrealized_pnl,
+    unrealized_pnl_pct: mark.unrealized_pnl_pct,
+    r_multiple: mark.r_multiple,
+  }
+}
+
+function mergeOption(trade: OptionPaperTrade, mark: LiveMarksFile['options']['trades'][number] | undefined): OptionPaperTrade {
+  if (!mark) return trade
+  return {
+    ...trade,
+    current_mid: mark.current_mid,
+    mark_price: mark.current_mid,
+    current_bid: mark.bid ?? trade.current_bid,
+    current_ask: mark.ask ?? trade.current_ask,
+    current_last: mark.last_price ?? trade.current_last,
+    current_iv: mark.implied_volatility ?? trade.current_iv,
+    current_oi: mark.open_interest ?? trade.current_oi,
+    current_volume: mark.volume ?? trade.current_volume,
+    current_underlying: mark.underlying_price ?? trade.current_underlying,
+    market_value_usd: mark.market_value,
+    unrealized_pnl_usd: mark.unrealized_pnl,
+    unrealized_pnl_pct: mark.unrealized_pnl_pct,
+    r_multiple: mark.r_multiple,
+    quote_source: mark.quote_source ?? trade.quote_source,
+  }
+}
+
+function round2(value: number): number {
+  return Math.round(value * 100) / 100
+}
+
+export function combinedOpenPnl(data: DeskData) {
+  const sharesUsd = data.paperTrades.summary.total_unrealized_pnl_usd
+  const optionsUsd = data.optionsTrades.summary.unrealized_pnl_usd
+  const cost = data.paperTrades.summary.capital_deployed_usd + data.optionsTrades.summary.total_cost_basis_usd
+  const usd = sharesUsd + optionsUsd
+  return {
+    usd,
+    pct: cost ? (usd / cost) * 100 : 0,
+    sharesUsd,
+    optionsUsd,
+  }
+}
