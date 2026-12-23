@@ -12,7 +12,7 @@ export function TopBar({ manifest }: { manifest: Manifest | null }) {
       <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
         <div>
           <div className="text-lg font-semibold tracking-tight">Market Desk</div>
-          <div className="text-xs text-[var(--muted)]">Public scan, paper trades, crypto pulse, and playbook</div>
+          <div className="text-xs text-[var(--muted)]">Public scan, positions, crypto pulse, and playbook</div>
         </div>
         <div className="flex items-center gap-2">
           <div className="rounded-full border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-xs text-[var(--muted)]">
@@ -21,7 +21,7 @@ export function TopBar({ manifest }: { manifest: Manifest | null }) {
           <button
             type="button"
             onClick={toggleTheme}
-            className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-sm"
+            className="halo inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-sm"
             aria-label="Toggle light and dark theme"
           >
             {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}

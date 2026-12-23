@@ -10,15 +10,16 @@ async function loadJson<T>(filename: string): Promise<T> {
 }
 
 export async function loadDeskData(): Promise<DeskData> {
-  const [manifest, scan, paperTrades, laws, index, crypto] = await Promise.all([
+  const [manifest, scan, paperTrades, optionsTrades, laws, index, crypto] = await Promise.all([
     loadJson<DeskData['manifest']>('manifest.json'),
     loadJson<DeskData['scan']>('latest-scan.json'),
     loadJson<DeskData['paperTrades']>('paper-trades.json'),
+    loadJson<DeskData['optionsTrades']>('options-paper-trades.json'),
     loadJson<DeskData['laws']>('strategy-laws.json'),
     loadJson<DeskData['index']>('tits-gang-master-index.json'),
     loadJson<DeskData['crypto']>('crypto-market.json'),
   ])
-  return { manifest, scan, paperTrades, laws, index, crypto }
+  return { manifest, scan, paperTrades, optionsTrades, laws, index, crypto }
 }
 
 export function findScan(scan: DeskData['scan'], ticker: string) {

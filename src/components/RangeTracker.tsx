@@ -30,7 +30,7 @@ export function RangeTracker({ trade, onSelect }: { trade: PaperTrade; onSelect?
     <button
       type="button"
       onClick={onSelect}
-      className="grid w-full grid-cols-1 gap-3 rounded-xl border border-transparent px-2 py-3 text-left transition hover:border-[var(--border)] hover:bg-[var(--card-2)] lg:grid-cols-[120px_minmax(0,1fr)_120px]"
+      className="halo grid w-full grid-cols-1 gap-3 rounded-xl border border-transparent px-2 py-3 text-left lg:grid-cols-[120px_minmax(0,1fr)_120px]"
     >
       <div>
         <div className="text-lg font-semibold tracking-wide">{trade.ticker}</div>

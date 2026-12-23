@@ -62,6 +62,43 @@ body {
   box-shadow: var(--shadow);
 }
 
+.halo {
+  transition: box-shadow 150ms ease, border-color 150ms ease, background-color 150ms ease;
+}
+
+.halo:hover,
+.halo:focus-visible {
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.22);
+  outline: none;
+}
+
+.halo.is-selected,
+.halo[aria-current='page'],
+.halo[aria-selected='true'] {
+  border-color: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.35);
+}
+
+html:not(.dark) .halo:hover,
+html:not(.dark) .halo:focus-visible {
+  border-color: #ffffff;
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.16),
+    0 0 0 3px rgba(255, 255, 255, 0.98),
+    0 0 16px rgba(15, 23, 42, 0.14);
+}
+
+html:not(.dark) .halo.is-selected,
+html:not(.dark) .halo[aria-current='page'],
+html:not(.dark) .halo[aria-selected='true'] {
+  border-color: #ffffff;
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.22),
+    0 0 0 3px #ffffff,
+    0 0 18px rgba(15, 23, 42, 0.18);
+}
+
 .tradingview-widget-container,
 .tradingview-widget-container__widget {
   height: 100%;
