@@ -207,7 +207,7 @@ export function ScanPage() {
               {filtered.map((row) => (
                 <tr
                   key={row.ticker}
-                  className="cursor-pointer border-t border-[var(--border)] hover:bg-[var(--card-2)]"
+                  className="halo cursor-pointer border border-transparent border-t-[var(--border)] hover:bg-[var(--card-2)]"
                   onClick={() => setSelected(row)}
                 >
                   <td className="px-2 py-2 font-medium">{row.ticker}</td>

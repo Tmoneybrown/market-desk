@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { AdvancedChart } from '../components/tv/AdvancedChart'
 import { SymbolInfo } from '../components/tv/SymbolInfo'
 import { TechnicalAnalysis } from '../components/tv/TechnicalAnalysis'
@@ -13,9 +14,15 @@ import {
 
 export function LiveTrackerPage() {
   const { data } = useDeskData()
-  const [symbol, setSymbol] = useState('SPY')
+  const [params] = useSearchParams()
+  const [symbol, setSymbol] = useState(params.get('symbol') || 'SPY')
   const [query, setQuery] = useState('')
   const [exchange, setExchange] = useState<StockExchange>('NASDAQ')
+
+  useEffect(() => {
+    const next = params.get('symbol')
+    if (next) setSymbol(next)
+  }, [params])
 
   const leaders = useMemo(() => {
     if (!data) return []
@@ -52,7 +59,7 @@ export function LiveTrackerPage() {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Ticker or EXCHANGE:TICKER"
-            className="rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-sm"
+            className="halo rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-sm"
           />
           <div className="flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5" role="group" aria-label="Exchange for custom tickers">
             {STOCK_EXCHANGES.map((item) => (
@@ -60,22 +67,22 @@ export function LiveTrackerPage() {
                 key={item}
                 type="button"
                 onClick={() => setExchange(item)}
-                className={`rounded-md px-2 py-1.5 text-xs ${
-                  exchange === item ? 'bg-[var(--accent-soft)] text-[var(--accent-text)]' : 'text-[var(--muted)]'
+                className={`halo rounded-md border border-transparent px-2 py-1.5 text-xs ${
+                  exchange === item ? 'is-selected bg-[var(--accent-soft)] text-[var(--accent-text)]' : 'text-[var(--muted)]'
                 }`}
               >
                 {item}
               </button>
             ))}
           </div>
-          <button type="submit" className="rounded-lg bg-[var(--accent-soft)] px-3 py-2 text-sm text-[var(--accent-text)]">
+          <button type="submit" className="halo rounded-lg border border-transparent bg-[var(--accent-soft)] px-3 py-2 text-sm text-[var(--accent-text)]">
             Load
           </button>
         </form>
       </div>
 
       <Group label="Market" items={['SPY', 'QQQ']} active={symbol} onPick={setSymbol} />
-      <Group label="Paper Trades" items={data.paperTrades.trades.map((trade) => trade.ticker)} active={symbol} onPick={setSymbol} />
+      <Group label="Positions" items={data.paperTrades.trades.map((trade) => trade.ticker)} active={symbol} onPick={setSymbol} />
       <Group label="Top Scan Picks" items={leaders} active={symbol} onPick={setSymbol} />
       <Group
         label="Crypto"
@@ -112,9 +119,9 @@ function Group({
           key={item}
           type="button"
           onClick={() => onPick(item)}
-          className={`rounded-full px-2.5 py-1 text-xs ${
+          className={`halo rounded-full border border-transparent px-2.5 py-1 text-xs ${
             displayTicker(active) === displayTicker(item) || active === item
-              ? 'bg-[var(--accent-soft)] text-[var(--accent-text)]'
+              ? 'is-selected bg-[var(--accent-soft)] text-[var(--accent-text)]'
               : 'bg-[var(--card)] text-[var(--muted)]'
           }`}
         >

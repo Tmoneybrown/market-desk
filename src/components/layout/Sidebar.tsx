@@ -4,7 +4,7 @@ import { BookOpen, CandlestickChart, LayoutDashboard, LineChart, Radar } from 'l
 const NAV = [
   { to: '/', label: 'Overview', icon: LayoutDashboard },
   { to: '/scan', label: 'Stock Scan', icon: Radar },
-  { to: '/paper-trades', label: 'Paper Trades', icon: CandlestickChart },
+  { to: '/positions', label: 'Positions', icon: CandlestickChart },
   { to: '/live', label: 'Live Tracker', icon: LineChart },
   { to: '/playbook', label: 'Playbook Vault', icon: BookOpen },
 ]
@@ -25,8 +25,8 @@ export function Sidebar() {
               to={item.to}
               end={item.to === '/'}
               className={({ isActive }) =>
-                `flex flex-col items-center gap-1 rounded-xl px-1 py-3 text-[10px] leading-tight ${
-                  isActive ? 'bg-[var(--accent-soft)] text-[var(--accent-text)]' : 'text-[var(--muted)] hover:bg-[var(--card-2)] hover:text-[var(--text)]'
+                `halo flex flex-col items-center gap-1 rounded-xl border border-transparent px-1 py-3 text-[10px] leading-tight ${
+                  isActive ? 'is-selected bg-[var(--accent-soft)] text-[var(--accent-text)]' : 'text-[var(--muted)] hover:bg-[var(--card-2)] hover:text-[var(--text)]'
                 }`
               }
             >
@@ -42,9 +42,9 @@ export function Sidebar() {
             key={item.to}
             to={item.to}
             end={item.to === '/'}
-            className={({ isActive }) =>
-              `flex flex-col items-center gap-1 py-2 text-[10px] ${isActive ? 'text-[var(--accent-text)]' : 'text-[var(--muted)]'}`
-            }
+              className={({ isActive }) =>
+                `halo flex flex-col items-center gap-1 border border-transparent py-2 text-[10px] ${isActive ? 'is-selected text-[var(--accent-text)]' : 'text-[var(--muted)]'}`
+              }
           >
             <item.icon size={16} />
             {item.label.split(' ')[0]}

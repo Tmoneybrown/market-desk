@@ -1,6 +1,6 @@
 {
   "visibility": "public",
-  "built_at_utc": "2026-12-23T17:47:07.546122+00:00",
+  "built_at_utc": "2026-12-23T18:41:13.021390+00:00",
   "feeds": {
     "latest_scan": {
       "file": "latest-scan.json",
@@ -10,6 +10,11 @@
     "paper_trades": {
       "file": "paper-trades.json",
       "updated_at": "2026-12-22 15:33 CT"
+    },
+    "options_paper_trades": {
+      "file": "options-paper-trades.json",
+      "updated_at": "2026-12-23 12:39 CT",
+      "count": 8
     },
     "strategy_laws": {
       "file": "strategy-laws.json",

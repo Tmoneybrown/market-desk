@@ -1,15 +1,19 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useDeskData } from '../context/DataContext'
+import { useLiveCrypto } from '../hooks/useLiveCrypto'
 import { findScan } from '../lib/data'
 import { formatPct, formatPrice, formatR, formatUsd, signedClass } from '../lib/format'
 import { cryptoTvSymbol } from '../lib/symbols'
 import { AdvancedChart } from '../components/tv/AdvancedChart'
 import { MiniChart } from '../components/tv/MiniChart'
+import { SingleQuote } from '../components/tv/SingleQuote'
 import { ScanMetrics } from '../components/ScanMetrics'
+import { LiveBadge } from './PositionsPage'
 
 export function OverviewPage() {
   const { data } = useDeskData()
+  const liveCrypto = useLiveCrypto(data?.crypto)
   const [symbol, setSymbol] = useState('ARM')
   const [query, setQuery] = useState('')
 
@@ -41,25 +45,31 @@ export function OverviewPage() {
       </div>
 
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-        <Kpi
-          label="SPY Market Regime"
-          value={regime}
-          detail={`20d ${formatPct(spy20)} · 60d ${formatPct(spy60)}`}
-        />
+        <div className="card p-4">
+          <div className="text-xs uppercase tracking-wide text-[var(--muted)]">SPY Market Regime</div>
+          <div className="mt-2 text-xl font-semibold">{regime}</div>
+          <div className="mt-1 text-sm text-[var(--muted)]">
+            20d {formatPct(spy20)} · 60d {formatPct(spy60)}
+          </div>
+          <div className="mt-3 grid gap-2">
+            <SingleQuote symbol="SPY" />
+            <SingleQuote symbol="QQQ" />
+          </div>
+        </div>
         <Kpi
           label="Stock Scan Summary"
           value={`${data.scan.scanned_count} scanned`}
           detail={`${highCount} high confluence · ${candidateCount} candidates`}
         />
         <Kpi
-          label="Batch 1 Paper Trades"
-          value={formatUsd(data.paperTrades.summary.capital_deployed_usd, 0)}
-          detail={`Unrealized ${formatUsd(data.paperTrades.summary.total_unrealized_pnl_usd)} · Avg ${formatR(data.paperTrades.summary.avg_r_multiple)}`}
+          label="Positions"
+          value={`${data.paperTrades.trades.length} shares · ${data.optionsTrades.trades.length} options`}
+          detail={`Shares $${formatPrice(data.paperTrades.summary.capital_deployed_usd, 0)} · ${formatUsd(data.paperTrades.summary.total_unrealized_pnl_usd)} · ${formatR(data.paperTrades.summary.avg_r_multiple)} · Options $${formatPrice(data.optionsTrades.summary.total_cost_basis_usd)} · ${data.optionsTrades.summary.total_contracts} contracts · ${formatR(data.optionsTrades.summary.avg_r)}`}
         />
         <Kpi
           label="Crypto Pulse"
-          value={data.crypto.watchlist.map((row) => row.symbol).join(' · ')}
-          detail={data.crypto.watchlist
+          value={(liveCrypto?.quotes ?? data.crypto.watchlist).map((row) => row.symbol).join(' · ')}
+          detail={(liveCrypto?.quotes ?? data.crypto.watchlist)
             .map((row) => `${row.symbol} ${formatPct(row.day_change_pct)}`)
             .join(' · ')}
         />
@@ -69,7 +79,7 @@ export function OverviewPage() {
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-lg font-semibold">Live Stock Tracker</h2>
-            <p className="text-sm text-[var(--muted)]">Paper trades, scan leaders, or any ticker</p>
+            <p className="text-sm text-[var(--muted)]">Positions, scan leaders, or any ticker</p>
           </div>
           <form
             className="flex gap-2"
@@ -84,13 +94,13 @@ export function OverviewPage() {
               placeholder="Search symbol"
               className="rounded-lg border border-[var(--border)] bg-[var(--card-2)] px-3 py-2 text-sm outline-none"
             />
-            <button type="submit" className="rounded-lg bg-[var(--accent-soft)] px-3 py-2 text-sm text-[var(--accent-text)]">
+            <button type="submit" className="halo rounded-lg border border-transparent bg-[var(--accent-soft)] px-3 py-2 text-sm text-[var(--accent-text)]">
               Track
             </button>
           </form>
         </div>
         <PillRow
-          label="Paper trades"
+          label="Positions"
           items={data.paperTrades.trades.map((trade) => trade.ticker)}
           active={symbol}
           onPick={setSymbol}
@@ -113,8 +123,8 @@ export function OverviewPage() {
       <div className="grid gap-4 xl:grid-cols-2">
         <section className="card p-4">
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-lg font-semibold">Paper Trades Snapshot</h2>
-            <Link to="/paper-trades" className="text-sm text-[var(--accent-text)]">
+            <h2 className="text-lg font-semibold">Positions Snapshot</h2>
+            <Link to="/positions" className="halo rounded-md border border-transparent px-2 py-1 text-sm text-[var(--accent-text)]">
               Open desk
             </Link>
           </div>
@@ -124,7 +134,7 @@ export function OverviewPage() {
                 key={trade.id}
                 type="button"
                 onClick={() => setSymbol(trade.ticker)}
-                className="flex w-full items-center justify-between rounded-lg bg-[var(--card-2)] px-3 py-2 text-left"
+                className="halo flex w-full items-center justify-between rounded-lg border border-transparent bg-[var(--card-2)] px-3 py-2 text-left"
               >
                 <div>
                   <div className="font-medium">{trade.ticker}</div>
@@ -142,9 +152,12 @@ export function OverviewPage() {
         </section>
 
         <section className="card p-4">
-          <h2 className="mb-3 text-lg font-semibold">Crypto Pulse</h2>
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <h2 className="text-lg font-semibold">Crypto Pulse</h2>
+            {liveCrypto ? <LiveBadge live={liveCrypto.live} updatedAt={liveCrypto.updatedAt} source={liveCrypto.source} /> : null}
+          </div>
           <div className="space-y-3">
-            {data.crypto.watchlist.map((quote) => (
+            {(liveCrypto?.quotes ?? data.crypto.watchlist).map((quote) => (
               <div key={quote.symbol} className="rounded-xl bg-[var(--card-2)] p-3">
                 <div className="mb-2 flex items-center justify-between">
                   <div>
@@ -198,8 +211,8 @@ function PillRow({
           key={item}
           type="button"
           onClick={() => onPick(item)}
-          className={`rounded-full px-2.5 py-1 text-xs ${
-            active === item ? 'bg-[var(--accent-soft)] text-[var(--accent-text)]' : 'bg-[var(--card-2)] text-[var(--muted)]'
+          className={`halo rounded-full border border-transparent px-2.5 py-1 text-xs ${
+            active === item ? 'is-selected bg-[var(--accent-soft)] text-[var(--accent-text)]' : 'bg-[var(--card-2)] text-[var(--muted)]'
           }`}
         >
           {item}

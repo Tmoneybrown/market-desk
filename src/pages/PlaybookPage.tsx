@@ -248,7 +248,7 @@ export function PlaybookPage() {
             <button
               type="button"
               onClick={() => setChecked({})}
-              className="inline-flex items-center gap-1 text-xs text-[var(--muted)]"
+              className="halo inline-flex items-center gap-1 rounded-md border border-transparent px-2 py-1 text-xs text-[var(--muted)]"
             >
               <RotateCcw size={12} /> Reset
             </button>
@@ -268,7 +268,7 @@ export function PlaybookPage() {
             {checklist.map((item, index) => (
               <label
                 key={item.law_id}
-                className="flex cursor-pointer items-start gap-3 rounded-xl bg-[var(--card-2)] p-3"
+                className="halo flex cursor-pointer items-start gap-3 rounded-xl border border-transparent bg-[var(--card-2)] p-3"
               >
                 <input
                   type="checkbox"
@@ -302,8 +302,8 @@ function FilterPill({ active, onClick, label }: { active: boolean; onClick: () =
     <button
       type="button"
       onClick={onClick}
-      className={`rounded-full px-3 py-1 text-xs ${
-        active ? 'bg-emerald-500 text-white' : 'bg-[var(--card-2)] text-[var(--muted)]'
+      className={`halo rounded-full border border-transparent px-3 py-1 text-xs ${
+        active ? 'is-selected bg-emerald-500 text-white' : 'bg-[var(--card-2)] text-[var(--muted)]'
       }`}
     >
       {label}

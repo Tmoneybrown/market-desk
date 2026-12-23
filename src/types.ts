@@ -12,6 +12,7 @@ export interface Manifest {
   feeds: {
     latest_scan: ManifestFeed
     paper_trades: ManifestFeed
+    options_paper_trades: ManifestFeed
     strategy_laws: ManifestFeed
     tits_gang_index: ManifestFeed
     crypto_market: ManifestFeed
@@ -354,6 +355,140 @@ export interface MasterIndexFile {
   tradingview_scripts: TradingViewScript[]
 }
 
+export interface OptionHistoryPoint {
+  date: string
+  time_ct: string
+  underlying: number
+  bid: number
+  ask: number
+  mark: number
+  quote_source: string
+  iv: number
+  oi: number
+  dte: number
+  status: string
+  pnl_usd: number
+  pnl_pct: number
+  r_multiple: number
+}
+
+export interface OptionPaperTrade {
+  id: string
+  linked_stock_trade_id: string
+  ticker: string
+  batch: string
+  entry_date: string
+  entry_time_ct: string
+  entry_ts: number
+  contract_symbol: string
+  option_type: string
+  strike: number
+  expiration: string
+  dte_at_entry: number
+  expiration_is_monthly: boolean
+  underlying_entry: number
+  underlying_quote_time_ct: string
+  market_state: string
+  entry_bid: number
+  entry_ask: number
+  entry_mid: number
+  entry_last: number
+  entry_iv: number
+  entry_delta_est: number
+  moneyness: string
+  entry_spread_pct: number
+  open_interest: number
+  volume: number
+  last_trade_time_ct: string
+  contracts: number
+  target_cost_usd: number
+  cost_basis_usd: number
+  max_loss_usd: number
+  setup_types: string[]
+  setup_codes: string[]
+  screener_score: number
+  screener_tier: string
+  underlying_stock_entry: number
+  underlying_stop: number
+  underlying_stop_pct_from_option_entry: number
+  underlying_pt1: number
+  underlying_pt2: number
+  underlying_rr_from_stock_entry: number
+  premium_stop_price: number
+  premium_target_price: number
+  time_stop_date: string
+  earnings_date: string
+  caveats: string[]
+  selection_notes: string[]
+  status: string
+  history: OptionHistoryPoint[]
+  current_underlying: number
+  dte: number
+  current_bid: number
+  current_ask: number
+  current_last: number
+  current_iv: number
+  current_oi: number
+  current_volume: number
+  current_mid: number
+  mark_price: number
+  quote_source: string
+  current_delta_est: number
+  underlying_peak: number
+  underlying_trough: number
+  market_value_usd: number
+  unrealized_pnl_usd: number
+  unrealized_pnl_pct: number
+  realized_pnl_usd: number | null
+  realized_pnl_pct: number | null
+  r_multiple: number
+}
+
+export interface OptionSetupStat {
+  trades: number
+  closed: number
+  wins: number
+  losses: number
+  avg_r: number
+  pnl_usd: number
+}
+
+export interface OptionsPaperTradesSummary {
+  total_trades: number
+  open_trades: number
+  closed_trades: number
+  wins: number
+  losses: number
+  win_rate_pct: number | null
+  total_contracts: number
+  total_cost_basis_usd: number
+  total_market_value_usd: number
+  unrealized_pnl_usd: number
+  realized_pnl_usd: number
+  total_pnl_usd: number
+  total_pnl_pct: number
+  avg_r: number
+  status_counts: Record<string, number>
+  by_setup_type: Record<string, OptionSetupStat>
+  win_definition: string
+}
+
+export interface OptionsPaperTradesFile {
+  visibility: string
+  name: string
+  description: string
+  batch: string
+  linked_stock_batch: string
+  created_at: string
+  updated_at: string
+  updated_at_iso: string
+  data_source: string
+  target_cost_per_trade_usd: number
+  rules: Record<string, string>
+  trades: OptionPaperTrade[]
+  summary: OptionsPaperTradesSummary
+}
+
 export interface CryptoQuote {
   symbol: string
   name: string
@@ -374,6 +509,7 @@ export interface DeskData {
   manifest: Manifest
   scan: LatestScan
   paperTrades: PaperTradesFile
+  optionsTrades: OptionsPaperTradesFile
   laws: StrategyLawsFile
   index: MasterIndexFile
   crypto: CryptoMarketFile
