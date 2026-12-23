@@ -3,12 +3,19 @@ import { AdvancedChart } from '../components/tv/AdvancedChart'
 import { SymbolInfo } from '../components/tv/SymbolInfo'
 import { TechnicalAnalysis } from '../components/tv/TechnicalAnalysis'
 import { useDeskData } from '../context/DataContext'
-import { cryptoTvSymbol, displayTicker } from '../lib/symbols'
+import {
+  cryptoTvSymbol,
+  displayTicker,
+  STOCK_EXCHANGES,
+  toTradingViewSymbol,
+  type StockExchange,
+} from '../lib/symbols'
 
 export function LiveTrackerPage() {
   const { data } = useDeskData()
   const [symbol, setSymbol] = useState('SPY')
   const [query, setQuery] = useState('')
+  const [exchange, setExchange] = useState<StockExchange>('NASDAQ')
 
   const leaders = useMemo(() => {
     if (!data) return []
@@ -17,26 +24,50 @@ export function LiveTrackerPage() {
 
   if (!data) return null
 
+  const resolved = toTradingViewSymbol(symbol, exchange)
+
+  const loadQuery = () => {
+    const raw = query.trim()
+    if (!raw) return
+    setSymbol(toTradingViewSymbol(raw, exchange))
+  }
+
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold">Live Tracker</h1>
-          <p className="text-sm text-[var(--muted)]">Full-screen market desk for {displayTicker(symbol)}</p>
+          <p className="text-sm text-[var(--muted)]">
+            Full-screen market desk for {displayTicker(resolved)} · {resolved}
+          </p>
         </div>
         <form
-          className="flex gap-2"
+          className="flex flex-wrap items-center gap-2"
           onSubmit={(event) => {
             event.preventDefault()
-            if (query.trim()) setSymbol(query.trim().toUpperCase())
+            loadQuery()
           }}
         >
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Any stock or crypto"
+            placeholder="Ticker or EXCHANGE:TICKER"
             className="rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-sm"
           />
+          <div className="flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5" role="group" aria-label="Exchange for custom tickers">
+            {STOCK_EXCHANGES.map((item) => (
+              <button
+                key={item}
+                type="button"
+                onClick={() => setExchange(item)}
+                className={`rounded-md px-2 py-1.5 text-xs ${
+                  exchange === item ? 'bg-[var(--accent-soft)] text-[var(--accent-text)]' : 'text-[var(--muted)]'
+                }`}
+              >
+                {item}
+              </button>
+            ))}
+          </div>
           <button type="submit" className="rounded-lg bg-[var(--accent-soft)] px-3 py-2 text-sm text-[var(--accent-text)]">
             Load
           </button>
@@ -53,10 +84,10 @@ export function LiveTrackerPage() {
         onPick={setSymbol}
       />
 
-      <SymbolInfo symbol={symbol} />
+      <SymbolInfo symbol={resolved} />
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1.6fr)_minmax(280px,0.7fr)]">
-        <AdvancedChart symbol={symbol} height={620} allowSymbolChange />
-        <TechnicalAnalysis symbol={symbol} height={620} />
+        <AdvancedChart symbol={resolved} height={620} allowSymbolChange />
+        <TechnicalAnalysis symbol={resolved} height={620} />
       </div>
     </div>
   )
