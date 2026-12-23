@@ -1,7 +1,7 @@
 {
   "name": "Tits Gang Paper-Trade Test Run",
   "created_at": "2026-12-22T14:46:50-06:00",
-  "updated_at": "2026-12-22 15:33 CT",
+  "updated_at": "2026-12-23 15:10 CT",
   "position_size_usd": 10000.0,
   "rules": {
     "position_size": "USD 10,000 hypothetical per trade; shares = 10000 / entry, rounded to 4 decimals.",
@@ -45,18 +45,18 @@
         "Hull 55 green with price above it"
       ],
       "caveats": [],
-      "status": "OPEN",
-      "current_price": 187.13,
-      "peak_price": 187.36,
-      "trough_price": 185.89,
-      "unrealized_pnl_usd": 19.81,
-      "unrealized_pnl_pct": 0.2,
-      "realized_pnl_usd": null,
-      "realized_pnl_pct": null,
-      "r_multiple": 0.1,
-      "exit_date": null,
-      "exit_price": null,
-      "exit_reason": null,
+      "status": "STOPPED_OUT",
+      "current_price": 183.08,
+      "peak_price": 186.76,
+      "trough_price": 183.0195,
+      "unrealized_pnl_usd": 0.0,
+      "unrealized_pnl_pct": 0.0,
+      "realized_pnl_usd": -197.04,
+      "realized_pnl_pct": -1.97,
+      "r_multiple": -1.0,
+      "exit_date": "2026-12-23",
+      "exit_price": 183.08,
+      "exit_reason": "Low $183.02 reached stop $183.08.",
       "history": [
         {
           "date": "2026-12-22",
@@ -67,6 +67,16 @@
           "pnl_usd": 19.81,
           "pnl_pct": 0.2,
           "r_multiple": 0.1
+        },
+        {
+          "date": "2026-12-23",
+          "price": 183.08,
+          "high_since_entry": 186.76,
+          "low_since_entry": 183.0195,
+          "status": "STOPPED_OUT",
+          "pnl_usd": -197.04,
+          "pnl_pct": -1.97,
+          "r_multiple": -1.0
         }
       ],
       "setup_codes": [
@@ -123,14 +133,14 @@
         "RSI bearish divergence"
       ],
       "status": "OPEN",
-      "current_price": 718.05,
-      "peak_price": 720.06,
-      "trough_price": 717.58,
-      "unrealized_pnl_usd": 1.25,
-      "unrealized_pnl_pct": 0.01,
+      "current_price": 719.65,
+      "peak_price": 723.67,
+      "trough_price": 715.8224,
+      "unrealized_pnl_usd": 23.54,
+      "unrealized_pnl_pct": 0.24,
       "realized_pnl_usd": null,
       "realized_pnl_pct": null,
-      "r_multiple": 0.0,
+      "r_multiple": 0.05,
       "exit_date": null,
       "exit_price": null,
       "exit_reason": null,
@@ -144,6 +154,16 @@
           "pnl_usd": 1.25,
           "pnl_pct": 0.01,
           "r_multiple": 0.0
+        },
+        {
+          "date": "2026-12-23",
+          "price": 719.65,
+          "high_since_entry": 723.67,
+          "low_since_entry": 715.8224,
+          "status": "OPEN",
+          "pnl_usd": 23.54,
+          "pnl_pct": 0.24,
+          "r_multiple": 0.05
         }
       ],
       "setup_codes": [
@@ -165,7 +185,7 @@
       "trend_daily": "DOWNTREND",
       "trend_weekly": "CONSOLIDATION_BULL",
       "scan_generated_at": "2026-12-22T20:34:30.158477+00:00",
-      "last_bar_date": "2026-12-22",
+      "last_bar_date": "2026-12-23",
       "entry_day_check": "Entry-day high/low rebuilt from 1m bars after the entry time."
     },
     {
@@ -201,14 +221,14 @@
         "RSI bearish divergence"
       ],
       "status": "OPEN",
-      "current_price": 347.91,
-      "peak_price": 348.21,
-      "trough_price": 347.28,
-      "unrealized_pnl_usd": 14.1,
-      "unrealized_pnl_pct": 0.14,
+      "current_price": 356.04,
+      "peak_price": 356.47,
+      "trough_price": 347.42,
+      "unrealized_pnl_usd": 248.11,
+      "unrealized_pnl_pct": 2.48,
       "realized_pnl_usd": null,
       "realized_pnl_pct": null,
-      "r_multiple": 0.05,
+      "r_multiple": 0.84,
       "exit_date": null,
       "exit_price": null,
       "exit_reason": null,
@@ -222,6 +242,16 @@
           "pnl_usd": 14.1,
           "pnl_pct": 0.14,
           "r_multiple": 0.05
+        },
+        {
+          "date": "2026-12-23",
+          "price": 356.04,
+          "high_since_entry": 356.47,
+          "low_since_entry": 347.42,
+          "status": "OPEN",
+          "pnl_usd": 248.11,
+          "pnl_pct": 2.48,
+          "r_multiple": 0.84
         }
       ],
       "setup_codes": [
@@ -243,7 +273,7 @@
       "trend_daily": "UPTREND",
       "trend_weekly": "DOWNTREND",
       "scan_generated_at": "2026-12-22T20:34:30.158477+00:00",
-      "last_bar_date": "2026-12-22",
+      "last_bar_date": "2026-12-23",
       "entry_day_check": "Entry-day high/low rebuilt from 1m bars after the entry time."
     },
     {
@@ -278,14 +308,14 @@
         "TD Sequential sell 13 (upside exhaustion warning)"
       ],
       "status": "OPEN",
-      "current_price": 50.41,
-      "peak_price": 50.56,
-      "trough_price": 50.4,
-      "unrealized_pnl_usd": -5.95,
-      "unrealized_pnl_pct": -0.06,
+      "current_price": 50.84,
+      "peak_price": 51.05,
+      "trough_price": 50.44,
+      "unrealized_pnl_usd": 79.3,
+      "unrealized_pnl_pct": 0.79,
       "realized_pnl_usd": null,
       "realized_pnl_pct": null,
-      "r_multiple": -0.02,
+      "r_multiple": 0.24,
       "exit_date": null,
       "exit_price": null,
       "exit_reason": null,
@@ -299,6 +329,16 @@
           "pnl_usd": -5.95,
           "pnl_pct": -0.06,
           "r_multiple": -0.02
+        },
+        {
+          "date": "2026-12-23",
+          "price": 50.84,
+          "high_since_entry": 51.05,
+          "low_since_entry": 50.44,
+          "status": "OPEN",
+          "pnl_usd": 79.3,
+          "pnl_pct": 0.79,
+          "r_multiple": 0.24
         }
       ],
       "setup_codes": [
@@ -319,7 +359,7 @@
       "trend_daily": "UPTREND",
       "trend_weekly": "SIDEWAYS",
       "scan_generated_at": "2026-12-22T20:34:30.158477+00:00",
-      "last_bar_date": "2026-12-22",
+      "last_bar_date": "2026-12-23",
       "entry_day_check": "Entry-day high/low rebuilt from 1m bars after the entry time."
     },
     {
@@ -355,14 +395,14 @@
         "Price below a red Hull 55"
       ],
       "status": "OPEN",
-      "current_price": 173.94,
-      "peak_price": 174.32,
-      "trough_price": 173.89,
-      "unrealized_pnl_usd": -17.22,
-      "unrealized_pnl_pct": -0.17,
+      "current_price": 175.13,
+      "peak_price": 175.655,
+      "trough_price": 174.24,
+      "unrealized_pnl_usd": 51.08,
+      "unrealized_pnl_pct": 0.51,
       "realized_pnl_usd": null,
       "realized_pnl_pct": null,
-      "r_multiple": -0.05,
+      "r_multiple": 0.14,
       "exit_date": null,
       "exit_price": null,
       "exit_reason": null,
@@ -376,6 +416,16 @@
           "pnl_usd": -17.22,
           "pnl_pct": -0.17,
           "r_multiple": -0.05
+        },
+        {
+          "date": "2026-12-23",
+          "price": 175.13,
+          "high_since_entry": 175.655,
+          "low_since_entry": 174.24,
+          "status": "OPEN",
+          "pnl_usd": 51.08,
+          "pnl_pct": 0.51,
+          "r_multiple": 0.14
         }
       ],
       "setup_codes": [
@@ -397,7 +447,7 @@
       "trend_daily": "UPTREND",
       "trend_weekly": "UPTREND",
       "scan_generated_at": "2026-12-22T20:34:30.158477+00:00",
-      "last_bar_date": "2026-12-22",
+      "last_bar_date": "2026-12-23",
       "entry_day_check": "Entry-day high/low rebuilt from 1m bars after the entry time."
     },
     {
@@ -429,14 +479,14 @@
       ],
       "caveats": [],
       "status": "OPEN",
-      "current_price": 23.95,
-      "peak_price": 23.995,
-      "trough_price": 23.92,
-      "unrealized_pnl_usd": 8.36,
-      "unrealized_pnl_pct": 0.08,
+      "current_price": 24.185,
+      "peak_price": 24.28,
+      "trough_price": 23.93,
+      "unrealized_pnl_usd": 106.56,
+      "unrealized_pnl_pct": 1.07,
       "realized_pnl_usd": null,
       "realized_pnl_pct": null,
-      "r_multiple": 0.06,
+      "r_multiple": 0.8,
       "exit_date": null,
       "exit_price": null,
       "exit_reason": null,
@@ -450,6 +500,16 @@
           "pnl_usd": 8.36,
           "pnl_pct": 0.08,
           "r_multiple": 0.06
+        },
+        {
+          "date": "2026-12-23",
+          "price": 24.185,
+          "high_since_entry": 24.28,
+          "low_since_entry": 23.93,
+          "status": "OPEN",
+          "pnl_usd": 106.56,
+          "pnl_pct": 1.07,
+          "r_multiple": 0.8
         }
       ],
       "setup_codes": [
@@ -467,7 +527,7 @@
       "trend_daily": "UPTREND",
       "trend_weekly": "CONSOLIDATION_BULL",
       "scan_generated_at": "2026-12-22T20:34:30.158477+00:00",
-      "last_bar_date": "2026-12-22",
+      "last_bar_date": "2026-12-23",
       "entry_day_check": "Entry-day high/low rebuilt from 1m bars after the entry time."
     },
     {
@@ -506,14 +566,14 @@
         "PT1 is a 7-touch resistance at $306.66"
       ],
       "status": "OPEN",
-      "current_price": 294.59,
-      "peak_price": 295.215,
-      "trough_price": 292.77,
-      "unrealized_pnl_usd": 55.64,
-      "unrealized_pnl_pct": 0.56,
+      "current_price": 293.165,
+      "peak_price": 297.51,
+      "trough_price": 292.3,
+      "unrealized_pnl_usd": 7.0,
+      "unrealized_pnl_pct": 0.07,
       "realized_pnl_usd": null,
       "realized_pnl_pct": null,
-      "r_multiple": 0.6,
+      "r_multiple": 0.08,
       "exit_date": null,
       "exit_price": null,
       "exit_reason": null,
@@ -527,6 +587,16 @@
           "pnl_usd": 55.64,
           "pnl_pct": 0.56,
           "r_multiple": 0.6
+        },
+        {
+          "date": "2026-12-23",
+          "price": 293.165,
+          "high_since_entry": 297.51,
+          "low_since_entry": 292.3,
+          "status": "OPEN",
+          "pnl_usd": 7.0,
+          "pnl_pct": 0.07,
+          "r_multiple": 0.08
         }
       ],
       "setup_codes": [
@@ -549,7 +619,7 @@
       "trend_daily": "CONSOLIDATION_BULL",
       "trend_weekly": "SIDEWAYS",
       "scan_generated_at": "2026-12-22T21:14:17.522503+00:00",
-      "last_bar_date": "2026-12-22",
+      "last_bar_date": "2026-12-23",
       "entry_day_check": "Entry-day high/low rebuilt from 1m bars after the entry time.",
       "scan_price_1514": 294.69,
       "entry_price_source": "Close of the Yahoo 1-minute bar starting 2:34 PM CT on Dec 22, 2026"
@@ -589,14 +659,14 @@
         "Support $398.06 is 9.3% below entry"
       ],
       "status": "OPEN",
-      "current_price": 438.72,
-      "peak_price": 439.2,
-      "trough_price": 438.08,
-      "unrealized_pnl_usd": 13.24,
-      "unrealized_pnl_pct": 0.13,
+      "current_price": 440.47,
+      "peak_price": 441.78,
+      "trough_price": 438.14,
+      "unrealized_pnl_usd": 53.18,
+      "unrealized_pnl_pct": 0.53,
       "realized_pnl_usd": null,
       "realized_pnl_pct": null,
-      "r_multiple": 0.02,
+      "r_multiple": 0.08,
       "exit_date": null,
       "exit_price": null,
       "exit_reason": null,
@@ -610,6 +680,16 @@
           "pnl_usd": 13.24,
           "pnl_pct": 0.13,
           "r_multiple": 0.02
+        },
+        {
+          "date": "2026-12-23",
+          "price": 440.47,
+          "high_since_entry": 441.78,
+          "low_since_entry": 438.14,
+          "status": "OPEN",
+          "pnl_usd": 53.18,
+          "pnl_pct": 0.53,
+          "r_multiple": 0.08
         }
       ],
       "setup_codes": [
@@ -631,7 +711,7 @@
       "trend_daily": "UPTREND",
       "trend_weekly": "UPTREND",
       "scan_generated_at": "2026-12-22T21:14:17.522503+00:00",
-      "last_bar_date": "2026-12-22",
+      "last_bar_date": "2026-12-23",
       "entry_day_check": "Entry-day high/low rebuilt from 1m bars after the entry time.",
       "scan_price_1514": 438.7,
       "entry_price_source": "Close of the Yahoo 1-minute bar starting 2:34 PM CT on Dec 22, 2026"
@@ -639,38 +719,55 @@
   ],
   "summary": {
     "total_trades": 8,
-    "open": 8,
-    "closed": 0,
+    "open": 7,
+    "closed": 1,
     "wins": 0,
-    "losses": 0,
-    "win_rate_pct": null,
-    "total_realized_pnl_usd": 0,
-    "total_unrealized_pnl_usd": 89.23,
-    "total_pnl_usd": 89.23,
+    "losses": 1,
+    "win_rate_pct": 0.0,
+    "total_realized_pnl_usd": -197.04,
+    "total_unrealized_pnl_usd": 568.77,
+    "total_pnl_usd": 371.73,
     "capital_deployed_usd": 80000.0,
-    "avg_r_multiple": 0.1,
-    "avg_r_multiple_closed": null,
-    "best_setup_type": null,
-    "worst_setup_type": null,
-    "setup_stats_closed": {},
+    "avg_r_multiple": 0.15,
+    "avg_r_multiple_closed": -1.0,
+    "best_setup_type": {
+      "setup": "Macro support reversal",
+      "trades": 1,
+      "avg_r": -1.0
+    },
+    "worst_setup_type": {
+      "setup": "Macro support reversal",
+      "trades": 1,
+      "avg_r": -1.0
+    },
+    "setup_stats_closed": {
+      "Macro support reversal": {
+        "trades": 1,
+        "avg_r": -1.0
+      },
+      "Hull 55 flip up": {
+        "trades": 1,
+        "avg_r": -1.0
+      }
+    },
     "setup_stats_all": {
       "Macro support reversal": {
         "trades": 2,
-        "avg_r": 0.35
+        "avg_r": -0.46
       },
       "Hull 55 flip up": {
         "trades": 3,
-        "avg_r": 0.05
+        "avg_r": -0.04
       },
       "Trend pullback": {
         "trades": 5,
-        "avg_r": 0.01
+        "avg_r": 0.42
       },
       "Fib 236 continuation": {
         "trades": 1,
-        "avg_r": 0.6
+        "avg_r": 0.08
       }
     },
-    "best_worst_note": "Best/worst setup type is ranked once trades close (hit PT1 or stopped out)."
+    "best_worst_note": null
   }
 }

@@ -1,19 +1,19 @@
 {
   "visibility": "public",
-  "built_at_utc": "2026-12-23T18:41:13.021390+00:00",
+  "built_at_utc": "2026-12-23T22:13:39.370664+00:00",
   "feeds": {
     "latest_scan": {
       "file": "latest-scan.json",
-      "updated_at": "2026-12-22T21:14:17.522503+00:00",
+      "updated_at": "2026-12-23T21:11:07.415415+00:00",
       "count": 113
     },
     "paper_trades": {
       "file": "paper-trades.json",
-      "updated_at": "2026-12-22 15:33 CT"
+      "updated_at": "2026-12-23 15:10 CT"
     },
     "options_paper_trades": {
       "file": "options-paper-trades.json",
-      "updated_at": "2026-12-23 12:39 CT",
+      "updated_at": "2026-12-23 15:10 CT",
       "count": 8
     },
     "strategy_laws": {
@@ -25,7 +25,7 @@
     },
     "crypto_market": {
       "file": "crypto-market.json",
-      "updated_at": "2026-12-23T10:19:21-06:00",
+      "updated_at": "2026-12-23T15:23:47-06:00",
       "count": 3
     }
   }

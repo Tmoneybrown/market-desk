@@ -4,6 +4,7 @@ import { X } from 'lucide-react'
 import { formatNumber, formatPct, formatPrice, formatR, formatUsd, signedClass } from '../lib/format'
 import { setupLabel, signalLabel, tierLabel, trendLabel } from '../lib/labels'
 import { toTradingViewSymbol } from '../lib/symbols'
+import { optionDisplayPnl, shareDisplayPnl, statusLabel } from '../lib/pnl'
 import type { OptionPaperTrade, PaperTrade, ScanResult } from '../types'
 import { PriceLadder } from './PriceLadder'
 
@@ -102,22 +103,23 @@ function ScanDetail({ scan }: { scan: ScanResult }) {
 }
 
 function ShareDetail({ trade }: { trade: PaperTrade }) {
+  const pnl = shareDisplayPnl(trade)
   return (
     <section className="border-t border-white/[0.08] pt-6">
       <div className="text-[10px] uppercase tracking-[0.16em] text-[var(--muted)]">Share position · {trade.id}</div>
-      <div className={`num mt-2 text-xl ${signedClass(trade.unrealized_pnl_usd)}`}>
-        {formatUsd(trade.unrealized_pnl_usd)} · {formatPct(trade.unrealized_pnl_pct)} · {formatR(trade.r_multiple)}
+      <div className={`num mt-2 text-xl ${signedClass(pnl.usd)}`}>
+        {formatUsd(pnl.usd)} · {formatPct(pnl.pct)} · {formatR(pnl.r)}
       </div>
       <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 text-sm">
         <Row label="Entry" value={`$${formatPrice(trade.entry_price)}`} />
-        <Row label="Current" value={`$${formatPrice(trade.current_price)}`} />
+        <Row label={pnl.closed ? 'Exit' : 'Current'} value={`$${formatPrice(trade.exit_price ?? trade.current_price)}`} />
         <Row label="Stop" value={`$${formatPrice(trade.stop_price)}`} />
         <Row label="PT1" value={`$${formatPrice(trade.pt1_price)}`} />
         <Row label="Size" value={formatUsd(trade.position_size_usd, 0)} />
-        <Row label="Status" value={trade.status} />
+        <Row label="Status" value={statusLabel(trade.status)} />
       </dl>
       <Tags label="Setups" items={trade.setups} />
-      <Tags label="Caveats" items={trade.caveats} warn />
+      <Tags label="Caveats" items={[...(trade.exit_reason ? [trade.exit_reason] : []), ...trade.caveats]} warn />
     </section>
   )
 }
@@ -125,13 +127,14 @@ function ShareDetail({ trade }: { trade: PaperTrade }) {
 function OptionDetail({ trade }: { trade: OptionPaperTrade }) {
   const earnings = trade.earnings_date < trade.expiration
   const notes = trade.selection_notes.filter((note) => /spread|open interest/i.test(note))
+  const pnl = optionDisplayPnl(trade)
   return (
     <section className="border-t border-white/[0.08] pt-6">
       <div className="text-[10px] uppercase tracking-[0.16em] text-[var(--muted)]">
         {trade.ticker} {trade.strike}C · {trade.expiration}
       </div>
-      <div className={`num mt-2 text-xl ${signedClass(trade.unrealized_pnl_usd)}`}>
-        {formatUsd(trade.unrealized_pnl_usd)} · {formatPct(trade.unrealized_pnl_pct)} · {formatR(trade.r_multiple)}
+      <div className={`num mt-2 text-xl ${signedClass(pnl.usd)}`}>
+        {formatUsd(pnl.usd)} · {formatPct(pnl.pct)} · {formatR(pnl.r)}
       </div>
       <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 text-sm">
         <Row label="Entry mid" value={`$${formatPrice(trade.entry_mid)}`} />

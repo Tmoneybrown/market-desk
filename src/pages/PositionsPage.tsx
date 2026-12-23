@@ -3,6 +3,7 @@ import { DetailDrawer, type DrawerSelection } from '../components/DetailDrawer'
 import { LiveMarksBadge } from '../components/LiveMarksBadge'
 import { useDeskData } from '../context/DataContext'
 import { clamp, formatR, formatUsd, signedClass } from '../lib/format'
+import { shareDisplayPnl, statusLabel } from '../lib/pnl'
 import type { OptionPaperTrade, PaperTrade } from '../types'
 
 export function PositionsPage() {
@@ -47,8 +48,8 @@ export function PositionsPage() {
 
       <p className="num text-sm text-[var(--muted)]">
         {tab === 'shares'
-          ? `${formatUsd(data.paperTrades.summary.total_unrealized_pnl_usd)} · ${formatR(data.paperTrades.summary.avg_r_multiple)}`
-          : `${data.optionsTrades.summary.total_contracts} contracts · ${formatUsd(data.optionsTrades.summary.unrealized_pnl_usd)} · ${formatR(data.optionsTrades.summary.avg_r)}`}
+          ? `Total ${formatUsd(data.paperTrades.summary.total_pnl_usd)} · Realized ${formatUsd(data.paperTrades.summary.total_realized_pnl_usd)} · Unrealized ${formatUsd(data.paperTrades.summary.total_unrealized_pnl_usd)} · ${formatR(data.paperTrades.summary.avg_r_multiple)}`
+          : `${data.optionsTrades.summary.total_contracts} contracts · Total ${formatUsd(data.optionsTrades.summary.total_pnl_usd)} · Realized ${formatUsd(data.optionsTrades.summary.realized_pnl_usd)} · Unrealized ${formatUsd(data.optionsTrades.summary.unrealized_pnl_usd)} · ${formatR(data.optionsTrades.summary.avg_r)}`}
       </p>
 
       <div className={`position-board grid gap-3 overflow-visible md:grid-cols-2 ${hover ? 'is-hovering' : ''}`}>
@@ -117,6 +118,8 @@ function ShareCard({
   onOpen: () => void
 }) {
   const warn = trade.caveats.length > 0
+  const pnl = shareDisplayPnl(trade)
+  const markPrice = trade.exit_price ?? trade.current_price
   return (
     <button
       type="button"
@@ -130,18 +133,23 @@ function ShareCard({
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-2">
           <div className="text-[17px] font-medium tracking-tight">{trade.ticker}</div>
+          {pnl.closed ? (
+            <span className="rounded-full border border-white/[0.08] px-2 py-0.5 text-[10px] uppercase tracking-[0.14em] text-[var(--muted)]">
+              {statusLabel(trade.status)}
+            </span>
+          ) : null}
           {warn ? <span className="h-1.5 w-1.5 rounded-full bg-[var(--amber)]" title="Caveat" /> : null}
         </div>
         <div className="text-right">
-          <div className={`num text-sm ${signedClass(trade.unrealized_pnl_usd)}`}>{formatUsd(trade.unrealized_pnl_usd)}</div>
-          <div className="num mt-0.5 text-xs text-[var(--muted)]">{formatR(trade.r_multiple)}</div>
+          <div className={`num text-sm ${signedClass(pnl.usd)}`}>{formatUsd(pnl.usd)}</div>
+          <div className="num mt-0.5 text-xs text-[var(--muted)]">{formatR(pnl.r)}</div>
         </div>
       </div>
       <MiniRange
         marks={[
           { value: trade.stop_price, color: 'var(--rose)' },
           { value: trade.entry_price, color: 'var(--amber)' },
-          { value: trade.current_price, color: 'var(--cyan)' },
+          { value: markPrice, color: 'var(--cyan)' },
           { value: trade.pt1_price, color: 'var(--emerald)' },
         ]}
       />

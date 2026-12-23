@@ -237,8 +237,8 @@ export interface PaperTradesSummary {
   capital_deployed_usd: number
   avg_r_multiple: number
   avg_r_multiple_closed: number | null
-  best_setup_type: string | null
-  worst_setup_type: string | null
+  best_setup_type: string | SetupStat | { setup: string; trades: number; avg_r: number } | null
+  worst_setup_type: string | SetupStat | { setup: string; trades: number; avg_r: number } | null
   setup_stats_closed: Record<string, SetupStat>
   setup_stats_all: Record<string, SetupStat>
   best_worst_note: string
