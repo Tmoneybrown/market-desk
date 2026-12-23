@@ -1,12 +1,11 @@
 import { NavLink } from 'react-router-dom'
-import { BookOpen, CandlestickChart, LayoutDashboard, LineChart, Radar } from 'lucide-react'
+import { BookOpen, CandlestickChart, LayoutDashboard, LineChart } from 'lucide-react'
 
 const NAV = [
   { to: '/', label: 'Overview', icon: LayoutDashboard },
-  { to: '/scan', label: 'Stock Scan', icon: Radar },
   { to: '/positions', label: 'Positions', icon: CandlestickChart },
   { to: '/live', label: 'Live Tracker', icon: LineChart },
-  { to: '/playbook', label: 'Playbook Vault', icon: BookOpen },
+  { to: '/playbook', label: 'Playbook & Vault', icon: BookOpen },
 ]
 
 export function Sidebar() {
@@ -36,15 +35,15 @@ export function Sidebar() {
           ))}
         </nav>
       </aside>
-      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-[var(--border)] bg-[var(--card)] md:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-[var(--border)] bg-[var(--card)] md:hidden">
         {NAV.map((item) => (
           <NavLink
             key={item.to}
             to={item.to}
             end={item.to === '/'}
-              className={({ isActive }) =>
-                `halo flex flex-col items-center gap-1 border border-transparent py-2 text-[10px] ${isActive ? 'is-selected text-[var(--accent-text)]' : 'text-[var(--muted)]'}`
-              }
+            className={({ isActive }) =>
+              `halo flex flex-col items-center gap-1 border border-transparent py-2 text-[10px] ${isActive ? 'is-selected text-[var(--accent-text)]' : 'text-[var(--muted)]'}`
+            }
           >
             <item.icon size={16} />
             {item.label.split(' ')[0]}

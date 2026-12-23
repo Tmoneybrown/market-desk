@@ -22,6 +22,7 @@ export function SweetSpotScatter({
   const { theme } = useTheme()
   const dark = theme === 'dark'
   const frame = useRef<HTMLDivElement>(null)
+  const frameHeight = rows.length <= 4 ? 220 : rows.length <= 16 ? 340 : 560
   const [size, setSize] = useState({ w: 624, h: 560 })
   const [hover, setHover] = useState<Point | null>(null)
 
@@ -60,7 +61,7 @@ export function SweetSpotScatter({
   const labels = placeLabels(points.filter((point) => point.sweet), xOf, yOf, hover?.ticker)
 
   return (
-    <div ref={frame} className="relative h-[560px]">
+    <div ref={frame} className="relative" style={{ height: frameHeight }}>
       <svg viewBox={`0 0 ${width} ${height}`} className="block h-full w-full" role="img" aria-label="Sweet spot scatter">
         <defs>
           <filter id="dot-glow" x="-80%" y="-80%" width="260%" height="260%">

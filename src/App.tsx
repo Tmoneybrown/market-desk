@@ -4,14 +4,13 @@ import { LiveTrackerPage } from './pages/LiveTrackerPage'
 import { OverviewPage } from './pages/OverviewPage'
 import { PositionsPage } from './pages/PositionsPage'
 import { PlaybookPage } from './pages/PlaybookPage'
-import { ScanPage } from './pages/ScanPage'
 
 export default function App() {
   return (
     <Routes>
       <Route element={<AppShell />}>
         <Route index element={<OverviewPage />} />
-        <Route path="scan" element={<ScanPage />} />
+        <Route path="scan" element={<Navigate to="/" replace />} />
         <Route path="positions" element={<PositionsPage />} />
         <Route path="paper-trades" element={<Navigate to="/positions" replace />} />
         <Route path="live" element={<LiveTrackerPage />} />

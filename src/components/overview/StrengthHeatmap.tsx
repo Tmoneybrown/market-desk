@@ -43,6 +43,7 @@ export function StrengthHeatmap({
       })).filter((group) => group.rows.length > 0),
     [rows],
   )
+  const frameHeight = rows.length <= 4 ? 220 : rows.length <= 16 ? 340 : 560
 
   const bands = useMemo(() => {
     const gap = 10
@@ -59,7 +60,7 @@ export function StrengthHeatmap({
   }, [groups, size.h])
 
   return (
-    <div ref={frame} className="relative h-[560px] overflow-hidden">
+    <div ref={frame} className="relative overflow-hidden" style={{ height: frameHeight }}>
       {bands.map((band) => {
         const innerH = Math.max(band.h - band.header, 40)
         const rects = layoutTreemap(
