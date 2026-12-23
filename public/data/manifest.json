@@ -1,0 +1,27 @@
+{
+  "visibility": "public",
+  "built_at_utc": "2026-12-23T17:47:07.546122+00:00",
+  "feeds": {
+    "latest_scan": {
+      "file": "latest-scan.json",
+      "updated_at": "2026-12-22T21:14:17.522503+00:00",
+      "count": 113
+    },
+    "paper_trades": {
+      "file": "paper-trades.json",
+      "updated_at": "2026-12-22 15:33 CT"
+    },
+    "strategy_laws": {
+      "file": "strategy-laws.json",
+      "updated_at": "2026-12-22 (CT)"
+    },
+    "tits_gang_index": {
+      "file": "tits-gang-master-index.json"
+    },
+    "crypto_market": {
+      "file": "crypto-market.json",
+      "updated_at": "2026-12-23T10:19:21-06:00",
+      "count": 3
+    }
+  }
+}

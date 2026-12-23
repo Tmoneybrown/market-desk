@@ -1,0 +1,28 @@
+{
+  "visibility": "public",
+  "updated_at": "2026-12-23T10:19:21-06:00",
+  "source": "Robinhood",
+  "currency": "USD",
+  "watchlist": [
+    {
+      "symbol": "BTC",
+      "name": "Bitcoin",
+      "price_usd": 46680.81,
+      "day_change_pct": -1.07
+    },
+    {
+      "symbol": "XRP",
+      "name": "XRP",
+      "price_usd": 0.76,
+      "day_change_pct": -0.53,
+      "price_precise_usd": 0.7615
+    },
+    {
+      "symbol": "DOGE",
+      "name": "Dogecoin",
+      "price_usd": 0.05,
+      "day_change_pct": -1.45,
+      "price_precise_usd": 0.048745
+    }
+  ]
+}

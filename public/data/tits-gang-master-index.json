@@ -1,0 +1,807 @@
+{
+  "discord_channels": [
+    {
+      "name": "Tits Gang Server",
+      "url": "https://discord.com/channels/1095452478037823620"
+    },
+    {
+      "name": "\ud83d\udcda\ufe31lessons (Official Lessons)",
+      "url": "https://discord.com/channels/1095452478037823620/1461499955817746686"
+    }
+  ],
+  "videos": [
+    {
+      "id": "OL-01",
+      "title": "Lesson 1: TradingView Basics",
+      "url": "https://www.youtube.com/watch?v=0jMACRgOhd8",
+      "category": "Official Lessons Curriculum",
+      "topics": [
+        "tradingview",
+        "basics",
+        "charts"
+      ],
+      "source": "Official Lessons",
+      "status": "not_transcribed"
+    },
+    {
+      "id": "OL-02a",
+      "title": "Lesson 2: Trading Basics",
+      "url": "https://www.youtube.com/watch?v=QHzUjS1haAQ",
+      "category": "Official Lessons Curriculum",
+      "topics": [
+        "basics",
+        "core"
+      ],
+      "source": "Official Lessons",
+      "status": "not_transcribed"
+    },
+    {
+      "id": "V-04",
+      "title": "Lesson 2: Rookie Mistakes",
+      "url": "https://www.youtube.com/live/bB3zCdKGaws?si=Rj5Znq63c9DggvMb",
+      "category": "Official Lessons Curriculum",
+      "topics": [
+        "basics",
+        "rookie mistakes",
+        "psychology"
+      ],
+      "source": "Pinned Core + Official Lessons",
+      "status": "transcribed",
+      "transcript": "transcripts/04-rookie-mistakes.txt"
+    },
+    {
+      "id": "OL-03a",
+      "title": "Lesson 3: Fibonacci for Noobs",
+      "url": "https://youtu.be/S36qTYaCY1A?si=9-LneKwul9_FRlnR",
+      "category": "Official Lessons Curriculum",
+      "topics": [
+        "fibonacci",
+        "fibs",
+        "retracements"
+      ],
+      "source": "Official Lessons",
+      "status": "not_transcribed"
+    },
+    {
+      "id": "OL-03b",
+      "title": "Lesson 3: Fibonacci Time Zones",
+      "url": "https://www.youtube.com/watch?v=nI8UuQqekm0",
+      "category": "Official Lessons Curriculum",
+      "topics": [
+        "fibonacci",
+        "time zones"
+      ],
+      "source": "Official Lessons",
+      "status": "not_transcribed"
+    },
+    {
+      "id": "OL-04a",
+      "title": "Lesson 4: Risk Management \u2013 Part 1",
+      "url": "https://www.youtube.com/watch?v=zEmlxKlw_i8",
+      "category": "Official Lessons Curriculum",
+      "topics": [
+        "risk management",
+        "stops",
+        "sizing"
+      ],
+      "source": "Official Lessons",
+      "status": "not_transcribed"
+    },
+    {
+      "id": "OL-04b",
+      "title": "Lesson 4: Risk Management \u2013 Part 2",
+      "url": "https://www.youtube.com/live/yWGVBFYIdT0",
+      "category": "Official Lessons Curriculum",
+      "topics": [
+        "risk management",
+        "stops",
+        "sizing"
+      ],
+      "source": "Official Lessons",
+      "status": "not_transcribed"
+    },
+    {
+      "id": "OL-04c",
+      "title": "Lesson 4: Timing Better Entries",
+      "url": "https://youtu.be/9JlWOXsGkuo?si=Jqf52iWhGe9NTeG9",
+      "category": "Official Lessons Curriculum",
+      "topics": [
+        "entries",
+        "timing",
+        "risk"
+      ],
+      "source": "Official Lessons",
+      "status": "not_transcribed"
+    },
+    {
+      "id": "OL-04d",
+      "title": "Lesson 4: Personal Bias & Beliefs",
+      "url": "https://youtu.be/Wjcz3CmO9gc?si=DDErfc7NwoH-yTym",
+      "category": "Official Lessons Curriculum",
+      "topics": [
+        "psychology",
+        "bias"
+      ],
+      "source": "Official Lessons",
+      "status": "not_transcribed"
+    },
+    {
+      "id": "OL-04e",
+      "title": "Lesson 4: Trading Psychology",
+      "url": "https://youtu.be/BfQ8ga6DhJE",
+      "category": "Official Lessons Curriculum",
+      "topics": [
+        "psychology"
+      ],
+      "source": "Official Lessons",
+      "status": "not_transcribed"
+    },
+    {
+      "id": "OL-05a",
+      "title": "Lesson 5: Moving Averages",
+      "url": "https://www.youtube.com/watch?v=qC8hI1DX9Kc",
+      "category": "Official Lessons Curriculum",
+      "topics": [
+        "moving averages",
+        "ma",
+        "sma",
+        "ema"
+      ],
+      "source": "Official Lessons",
+      "status": "not_transcribed"
+    },
+    {
+      "id": "OL-05b",
+      "title": "Lesson 5: SKYDADDY's EMA / MA Lesson",
+      "url": "https://youtu.be/_XSWBGgbTxI",
+      "category": "Official Lessons Curriculum",
+      "topics": [
+        "skydaddy",
+        "ema",
+        "moving averages"
+      ],
+      "source": "Official Lessons",
+      "status": "not_transcribed"
+    },
+    {
+      "id": "V-05",
+      "title": "Lesson 5: Exponential Moving Averages (EMA Lesson)",
+      "url": "https://youtu.be/MO9fxKokdAk?si=SMv2N25ycrzxKMpr",
+      "category": "Official Lessons Curriculum",
+      "topics": [
+        "ema",
+        "moving averages",
+        "8",
+        "21",
+        "48",
+        "200"
+      ],
+      "source": "Pinned Core + Official Lessons",
+      "status": "transcribed",
+      "transcript": "transcripts/05-ema-lesson.txt"
+    },
+    {
+      "id": "OL-06a",
+      "title": "Lesson 6: RSI Full Lesson",
+      "url": "https://www.youtube.com/live/uQR1303hd_w?si=AYhcJ3hVgnYll6tO",
+      "category": "Official Lessons Curriculum",
+      "topics": [
+        "rsi",
+        "momentum"
+      ],
+      "source": "Official Lessons",
+      "status": "not_transcribed"
+    },
+    {
+      "id": "OL-06b",
+      "title": "Lesson 6: RSI Recap",
+      "url": "https://www.youtube.com/live/H6yfstaJXks",
+      "category": "Official Lessons Curriculum",
+      "topics": [
+        "rsi"
+      ],
+      "source": "Official Lessons",
+      "status": "not_transcribed"
+    },
+    {
+      "id": "OL-06c",
+      "title": "Lesson 6: RSI Members Only",
+      "url": "https://www.youtube.com/watch?v=bx1yQnDYCpQ",
+      "category": "Official Lessons Curriculum",
+      "topics": [
+        "rsi",
+        "members only"
+      ],
+      "source": "Official Lessons",
+      "status": "not_transcribed"
+    },
+    {
+      "id": "OL-06d",
+      "title": "Lesson 6: RSI Failure Swing",
+      "url": "https://www.youtube.com/watch?v=wytcbMloEAE&ab_channel=JackieLe'Tits",
+      "category": "Official Lessons Curriculum",
+      "topics": [
+        "rsi",
+        "failure swing"
+      ],
+      "source": "Official Lessons",
+      "status": "not_transcribed"
+    },
+    {
+      "id": "OL-06e",
+      "title": "Lesson 6: RSI Lesson 2",
+      "url": "https://www.youtube.com/live/t0rM2dTkOXE?si=19sjBPCGxbGa4IkR",
+      "category": "Official Lessons Curriculum",
+      "topics": [
+        "rsi"
+      ],
+      "source": "Official Lessons",
+      "status": "not_transcribed"
+    },
+    {
+      "id": "OL-07a",
+      "title": "Lesson 7: MACD Lesson",
+      "url": "https://www.youtube.com/live/ciHfztGHEhQ",
+      "category": "Official Lessons Curriculum",
+      "topics": [
+        "macd",
+        "momentum"
+      ],
+      "source": "Official Lessons",
+      "status": "not_transcribed"
+    },
+    {
+      "id": "OL-07b",
+      "title": "Lesson 7: MACD Recap",
+      "url": "https://www.youtube.com/live/SUzusLdB6no",
+      "category": "Official Lessons Curriculum",
+      "topics": [
+        "macd"
+      ],
+      "source": "Official Lessons",
+      "status": "not_transcribed"
+    },
+    {
+      "id": "OL-08",
+      "title": "Lesson 8: Candlestick Patterns",
+      "url": "https://www.youtube.com/watch?v=4J6z1wAQN94",
+      "category": "Official Lessons Curriculum",
+      "topics": [
+        "candlesticks",
+        "price action"
+      ],
+      "source": "Official Lessons",
+      "status": "not_transcribed"
+    },
+    {
+      "id": "OL-09",
+      "title": "Lesson 9: Unusual Whales Explained",
+      "url": "https://www.youtube.com/live/_a8s6wEAUq8",
+      "category": "Official Lessons Curriculum",
+      "topics": [
+        "unusual whales",
+        "options flow",
+        "smart money"
+      ],
+      "source": "Official Lessons",
+      "status": "not_transcribed"
+    },
+    {
+      "id": "OL-10",
+      "title": "Lesson 10: Options Contracts Basics",
+      "url": "https://www.youtube.com/watch?v=dkD5rJSCQsk",
+      "category": "Official Lessons Curriculum",
+      "topics": [
+        "options",
+        "calls",
+        "puts",
+        "basics"
+      ],
+      "source": "Official Lessons",
+      "status": "not_transcribed"
+    },
+    {
+      "id": "OL-11a",
+      "title": "Lesson 11: Divergences",
+      "url": "https://www.youtube.com/watch?v=VSiTPadegmU",
+      "category": "Official Lessons Curriculum",
+      "topics": [
+        "divergences",
+        "reversals"
+      ],
+      "source": "Official Lessons",
+      "status": "not_transcribed"
+    },
+    {
+      "id": "OL-11b",
+      "title": "Lesson 11: SKYDADDY's Divergence Entries and How to Take It",
+      "url": "https://www.youtube.com/watch?v=Sdf8fDloV8s",
+      "category": "Official Lessons Curriculum",
+      "topics": [
+        "skydaddy",
+        "divergences",
+        "entries"
+      ],
+      "source": "Official Lessons",
+      "status": "not_transcribed"
+    },
+    {
+      "id": "OL-12",
+      "title": "Lesson 12: Bollinger Bands",
+      "url": "https://www.youtube.com/watch?v=ArZ9odGFuHM",
+      "category": "Official Lessons Curriculum",
+      "topics": [
+        "bollinger bands",
+        "volatility"
+      ],
+      "source": "Official Lessons",
+      "status": "not_transcribed"
+    },
+    {
+      "id": "OL-13",
+      "title": "Lesson 13: Harmonic Patterns",
+      "url": "https://www.youtube.com/live/uzLKzjdBUiY?si=hFqxLN1IGcP0YnG2",
+      "category": "Official Lessons Curriculum",
+      "topics": [
+        "harmonics",
+        "patterns"
+      ],
+      "source": "Official Lessons",
+      "status": "not_transcribed"
+    },
+    {
+      "id": "OL-14a",
+      "title": "Lesson 14: ADX & DMI",
+      "url": "https://youtu.be/EheaDwEfNPI?si=vQuKB3mCxxO3UaBH",
+      "category": "Official Lessons Curriculum",
+      "topics": [
+        "adx",
+        "dmi",
+        "trend strength"
+      ],
+      "source": "Official Lessons",
+      "status": "not_transcribed"
+    },
+    {
+      "id": "V-06",
+      "title": "Lesson 14: Rick & Morty Lips (ADX/DMI)",
+      "url": "https://www.youtube.com/watch?v=DuCrzn52SPY",
+      "category": "Official Lessons Curriculum",
+      "topics": [
+        "adx",
+        "dmi",
+        "rick and morty lips"
+      ],
+      "source": "Pinned Core + Official Lessons",
+      "status": "transcribed",
+      "transcript": "transcripts/06-rick-and-morty-lips-adx.txt"
+    },
+    {
+      "id": "OL-15",
+      "title": "Lesson 15: Ichimoku & Donchian Channels",
+      "url": "https://www.youtube.com/watch?v=VBeXVPXU-Is&t=10s",
+      "category": "Official Lessons Curriculum",
+      "topics": [
+        "ichimoku",
+        "donchian"
+      ],
+      "source": "Official Lessons",
+      "status": "not_transcribed"
+    },
+    {
+      "id": "OL-16",
+      "title": "Jackie and SkyDaddy Go Over Their Trading Strategies (Sep 2026)",
+      "url": "https://youtu.be/tu-0qQi-EHM",
+      "category": "Official Lessons Curriculum",
+      "topics": [
+        "jackie",
+        "skydaddy",
+        "strategy",
+        "full system"
+      ],
+      "source": "Official Lessons",
+      "status": "not_transcribed"
+    },
+    {
+      "id": "V-07",
+      "title": "SPY Daytrading Approach & Strategies",
+      "url": "https://www.youtube.com/live/wVGOUuYipEw?si=j25wCDwf_Dap49LC",
+      "category": "Pinned Core Lessons (trader-education)",
+      "topics": [
+        "spy",
+        "daytrading",
+        "strategies"
+      ],
+      "source": "Pinned Core",
+      "status": "transcribed",
+      "transcript": "transcripts/07-spy-daytrading-approach-and-strategies.txt"
+    },
+    {
+      "id": "V-08",
+      "title": "Jackie SPY Strategy (KMACD / KST / RSI)",
+      "url": "https://youtu.be/vbg9DTWK7gk?si=KOqHKsVrlqyTcywV",
+      "category": "Pinned Core Lessons (trader-education)",
+      "topics": [
+        "jackie strategy",
+        "spy",
+        "kmacd",
+        "kst",
+        "rsi"
+      ],
+      "source": "Pinned Core",
+      "status": "transcribed",
+      "transcript": "transcripts/08-jackie-spy-strategy-kmacd-kst-rsi.txt"
+    },
+    {
+      "id": "V-09",
+      "title": "Open Interest / Max Pain on SPY + Macro vs Micro",
+      "url": "https://youtu.be/3Q2NIy_LKDs",
+      "category": "Pinned Core Lessons (trader-education)",
+      "topics": [
+        "open interest",
+        "max pain",
+        "spy",
+        "macro",
+        "micro"
+      ],
+      "source": "Pinned Core",
+      "status": "transcribed",
+      "transcript": "transcripts/09-open-interest-max-pain-spy-macro-vs-micro.txt"
+    },
+    {
+      "id": "V-10",
+      "title": "Accumulation Distribution, Open Interest, Money Flow + DMI ADX (4:28:00)",
+      "url": "https://youtu.be/ouYSsSL4yBs?t=16080",
+      "category": "Pinned Core Lessons (trader-education)",
+      "topics": [
+        "accumulation distribution",
+        "open interest",
+        "dmi",
+        "adx",
+        "ghetto spread"
+      ],
+      "source": "Pinned Core",
+      "status": "transcribed",
+      "transcript": "transcripts/10-accumulation-distribution-oi-money-flow-dmi-adx.txt"
+    },
+    {
+      "id": "V-11",
+      "title": "Options Bid/Ask Spread (1:14:46)",
+      "url": "https://youtu.be/qG35cQRzL7o?t=4486",
+      "category": "Pinned Core Lessons (trader-education)",
+      "topics": [
+        "options",
+        "bid ask spread",
+        "liquidity"
+      ],
+      "source": "Pinned Core",
+      "status": "transcribed",
+      "transcript": "transcripts/11-options-bid-ask-spread.txt"
+    },
+    {
+      "id": "V-12",
+      "title": "Strangle / Ghetto Spread / Std Dev + Options Greeks (Delta, Gamma) (3:03:50)",
+      "url": "https://youtu.be/lPhEu4DGePc?t=11030",
+      "category": "Pinned Core Lessons (trader-education)",
+      "topics": [
+        "options",
+        "strangle",
+        "ghetto spread",
+        "greeks",
+        "delta",
+        "gamma"
+      ],
+      "source": "Pinned Core",
+      "status": "transcribed",
+      "transcript": "transcripts/12-strangle-ghetto-spread-std-dev-greeks.txt"
+    },
+    {
+      "id": "V-13",
+      "title": "Candlestick Patterns Review (17:05)",
+      "url": "https://youtu.be/V-BIp7oPQys?t=1025",
+      "category": "Pinned Core Lessons (trader-education)",
+      "topics": [
+        "candlesticks",
+        "patterns"
+      ],
+      "source": "Pinned Core",
+      "status": "transcribed",
+      "transcript": "transcripts/13-candlestick-patterns-review.txt"
+    },
+    {
+      "id": "V-14",
+      "title": "Support & Resistance / Fibs Lesson",
+      "url": "https://youtu.be/LBzsih5sYFw?si=2S12vCXtv2KHgeuf",
+      "category": "Pinned Core Lessons (trader-education)",
+      "topics": [
+        "support",
+        "resistance",
+        "fibonacci",
+        "fibs"
+      ],
+      "source": "Pinned Core",
+      "status": "transcribed",
+      "transcript": "transcripts/14-support-resistance-fibs.txt"
+    },
+    {
+      "id": "V-15",
+      "title": "Ichimoku Clouds Review",
+      "url": "https://youtu.be/59p5WiBV-T8?si=PYWowJ7QHPpMRQFj",
+      "category": "Pinned Core Lessons (trader-education)",
+      "topics": [
+        "ichimoku",
+        "clouds"
+      ],
+      "source": "Pinned Core",
+      "status": "transcribed",
+      "transcript": "transcripts/15-ichimoku-clouds-review.txt"
+    },
+    {
+      "id": "V-16",
+      "title": "Profit Targets Discussion",
+      "url": "https://youtu.be/kGZOixK14EY",
+      "category": "Pinned Core Lessons (trader-education)",
+      "topics": [
+        "profit targets",
+        "exits",
+        "scaling out"
+      ],
+      "source": "Pinned Core",
+      "status": "transcribed",
+      "transcript": "transcripts/16-profit-targets-discussion.txt"
+    },
+    {
+      "id": "V-17",
+      "title": "VWAP Discussion Part 1",
+      "url": "https://youtu.be/i4tB4LjoqkU",
+      "category": "Pinned Core Lessons (trader-education)",
+      "topics": [
+        "vwap"
+      ],
+      "source": "Pinned Core",
+      "status": "transcribed",
+      "transcript": "transcripts/17-vwap-discussion-part-1.txt"
+    },
+    {
+      "id": "V-18",
+      "title": "VWAP Discussion Part 2",
+      "url": "https://youtube.com/live/uq3Iu9FXsig",
+      "category": "Pinned Core Lessons (trader-education)",
+      "topics": [
+        "vwap"
+      ],
+      "source": "Pinned Core",
+      "status": "transcribed",
+      "transcript": "transcripts/18-vwap-discussion-part-2.txt"
+    },
+    {
+      "id": "V-01",
+      "title": "TD Sequential / Hull Suite (30:36)",
+      "url": "https://youtu.be/vQJ1oAYjRPI?t=1836",
+      "category": "Strategy & Indicator Deep-Dives",
+      "topics": [
+        "td sequential",
+        "hull suite",
+        "gme",
+        "macd"
+      ],
+      "source": "niceafro 4/18 post",
+      "status": "transcribed",
+      "transcript": "transcripts/01-td-sequential-hull-suite.txt"
+    },
+    {
+      "id": "V-02",
+      "title": "Heart Rate Monitor Pattern for Crypto (1:05:45)",
+      "url": "https://youtu.be/pxUdWq0bWVU?t=3945",
+      "category": "Strategy & Indicator Deep-Dives",
+      "topics": [
+        "heart rate monitor",
+        "crypto",
+        "fibonacci"
+      ],
+      "source": "niceafro 4/18 post",
+      "status": "transcribed",
+      "transcript": "transcripts/02-heart-rate-monitor-crypto.txt"
+    },
+    {
+      "id": "V-03",
+      "title": "1 Hr Time Frame Strategy / Open Hour High & Low (ORB) (26:00)",
+      "url": "https://youtu.be/QNw2gkANqPY?t=1560",
+      "category": "Strategy & Indicator Deep-Dives",
+      "topics": [
+        "orb",
+        "opening range",
+        "1hr strategy",
+        "daytrading"
+      ],
+      "source": "niceafro 4/18 post",
+      "status": "transcribed",
+      "transcript": "transcripts/03-1hr-timeframe-orb-open-hour-high-low.txt"
+    },
+    {
+      "id": "V-22",
+      "title": "SkyDaddy's Deepvue Session (11/13/26)",
+      "url": "https://youtu.be/0sQy9uUqwwY",
+      "category": "Strategy & Indicator Deep-Dives",
+      "topics": [
+        "skydaddy",
+        "deepvue",
+        "screener",
+        "stage 2",
+        "vcp"
+      ],
+      "source": "trader-education",
+      "status": "transcribed",
+      "transcript": "transcripts/22-skydaddy-deepvue-session.txt"
+    },
+    {
+      "id": "V-25",
+      "title": "TG All-in-One '\ud83d\udc10' Indicator Rundown (9/18/26)",
+      "url": "https://www.youtube.com/watch?v=TDJ_ZBU54gw",
+      "category": "Strategy & Indicator Deep-Dives",
+      "topics": [
+        "tg all-in-one",
+        "goat indicator",
+        "tradingview"
+      ],
+      "source": "indicator-info",
+      "status": "transcribed",
+      "transcript": "transcripts/25-tg-all-in-one-indicator-rundown.txt"
+    },
+    {
+      "id": "V-26",
+      "title": "Jackie Indicator Facelift Update",
+      "url": "https://youtu.be/mLom1v6OMDU",
+      "category": "Strategy & Indicator Deep-Dives",
+      "topics": [
+        "jackie indicator",
+        "facelift",
+        "ktr"
+      ],
+      "source": "indicator-info",
+      "status": "transcribed",
+      "transcript": "transcripts/26-jackie-indicator-facelift-update.txt"
+    },
+    {
+      "id": "V-19",
+      "title": "Risk Management Charting Options (50:05), Fib Pitchforks (2:33:00), BABA/HK50 (2:53:00) (10/29/26)",
+      "url": "https://youtu.be/MwqhvnTRG5M?t=3006",
+      "category": "Removed from YouTube (Reference Only)",
+      "topics": [
+        "risk management",
+        "fib pitchforks",
+        "options"
+      ],
+      "source": "trader-education",
+      "status": "removed_by_uploader"
+    },
+    {
+      "id": "V-20",
+      "title": "Oil, EFFR & Inflation (10/29/26, 1:48:15)",
+      "url": "https://youtu.be/gQB5oWV4BdQ?t=6495",
+      "category": "Removed from YouTube (Reference Only)",
+      "topics": [
+        "macro",
+        "oil",
+        "effr",
+        "inflation"
+      ],
+      "source": "trader-education",
+      "status": "removed_by_uploader"
+    },
+    {
+      "id": "V-21",
+      "title": "Keltner, Bollinger, BB Width Percentile, MFI, Acc/Dist, Psychology (11/2/26)",
+      "url": "https://youtu.be/L4PUkJ4H-Ek?t=5805",
+      "category": "Removed from YouTube (Reference Only)",
+      "topics": [
+        "keltner",
+        "bollinger",
+        "bbwp",
+        "mfi",
+        "acc/dist",
+        "psychology"
+      ],
+      "source": "trader-education",
+      "status": "removed_by_uploader"
+    },
+    {
+      "id": "V-23",
+      "title": "Extended V-top (2:02:25) & Risk Management (2:19:40) (11/15/26)",
+      "url": "https://youtu.be/4WASObWbS-Q?t=8381",
+      "category": "Removed from YouTube (Reference Only)",
+      "topics": [
+        "extended v-top",
+        "risk management"
+      ],
+      "source": "trader-education",
+      "status": "removed_by_uploader"
+    },
+    {
+      "id": "V-24",
+      "title": "Ichimoku Review & Golden Cross (11/23/26, 2:21:15)",
+      "url": "https://youtu.be/ZOF1V9JOFd8?t=8476",
+      "category": "Removed from YouTube (Reference Only)",
+      "topics": [
+        "ichimoku",
+        "golden cross"
+      ],
+      "source": "trader-education",
+      "status": "removed_by_uploader"
+    }
+  ],
+  "tradingview_scripts": [
+    {
+      "name": "TG All-in-One '\ud83d\udc10' Indicator",
+      "url": "https://www.tradingview.com/v/E6SrDLp6/",
+      "access": "closed-source",
+      "notes": "Micro/current/macro log Fibs (50/200/1000), S/R zones, divergences, 9/21 EMA cross, ORB"
+    },
+    {
+      "name": "TG RSI (Control Zones & Divergences)",
+      "url": "https://www.tradingview.com/script/eOqNFq9B-Relative-Strength-Index-with-Control-Zones-and-Divergences/",
+      "access": "closed-source",
+      "notes": "RSI(14), 21 SMA, bull 65\u201380, bear 20\u201335, center 50, 5/5 body divergences"
+    },
+    {
+      "name": "TG DMI",
+      "url": "https://www.tradingview.com/script/2T8ehUhS-TG-Directional-Movement-Index/",
+      "access": "closed-source",
+      "notes": "14/14 DI/ADX, lips detection (<=3 pts, >=0.6 slope ratio)"
+    },
+    {
+      "name": "TG VWAP (Golden Hour)",
+      "url": "https://www.tradingview.com/script/Q3KLadTW-TG-Volume-Weighted-Average-Price/",
+      "access": "closed-source",
+      "notes": "VWAP bands + Golden Hour highlighting"
+    },
+    {
+      "name": "Jackie's Oscillator",
+      "url": "https://www.tradingview.com/script/6tnjo8lN-Jackie-s-Indicator/",
+      "access": "invite-only",
+      "notes": "Invite-only via /invite (OG role+); KST/MACD/RSI 14-bar window"
+    },
+    {
+      "name": "ATR Deviations",
+      "url": "https://www.tradingview.com/script/zHSnvyfJ-Average-True-Range-Deviations/",
+      "access": "closed-source",
+      "notes": "ATR deviation levels"
+    },
+    {
+      "name": "TG All Indicator (Lencho420)",
+      "url": "https://www.tradingview.com/script/XNCdE9be-TG-All-Indicator/",
+      "access": "closed-source",
+      "notes": "Combined TG indicator pack"
+    },
+    {
+      "name": "TD Sequential",
+      "url": "https://www.tradingview.com/script/XEhf4t8I-TD-Sequential/",
+      "access": "open-source",
+      "notes": "Full Pine Script saved; counts 7\u201313"
+    },
+    {
+      "name": "Sky Daddy Fibonacci",
+      "url": "https://www.tradingview.com/script/78IiCVGx-Sky-Daddy-Fibonacci/",
+      "access": "closed-source",
+      "notes": "SkyDaddy Fib levels"
+    },
+    {
+      "name": "1 Indicator to Rule Them All",
+      "url": "https://www.tradingview.com/script/5bUFWaQa-1-Indicator-to-rule-them-all/",
+      "access": "open-source",
+      "notes": "Full Pine Script saved"
+    },
+    {
+      "name": "Krown RSI+EMA+Control Zones",
+      "url": "https://www.tradingview.com/script/Rgsyubdr-Krown-Trading-RSI-EMA-Control-Zones/",
+      "access": "closed-source",
+      "notes": "RSI 22, EMA 12, bull 65, bear 45"
+    },
+    {
+      "name": "Hamelot's Reversal Finder v3",
+      "url": "https://www.tradingview.com/script/RlIa4mPv-Hamelot-s-Reversal-Finder-v3/",
+      "access": "closed-source",
+      "notes": "Reversal signals"
+    }
+  ]
+}
