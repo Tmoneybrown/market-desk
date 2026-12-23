@@ -1,12 +1,32 @@
 import type { DeskData } from '../types'
 import { displayTicker } from './symbols'
 
-async function loadJson<T>(filename: string): Promise<T> {
-  const response = await fetch(`${import.meta.env.BASE_URL}data/${filename}`)
-  if (!response.ok) {
-    throw new Error(`Failed to load ${filename}: ${response.status}`)
+const LIVE_DATA_BASE = 'https://raw.githubusercontent.com/Tmoneybrown/market-desk/live-data'
+const LIVE_DATA_TIMEOUT_MS = 2500
+
+async function fetchJson<T>(url: string, timeoutMs?: number): Promise<T> {
+  const controller = timeoutMs ? new AbortController() : null
+  const timer = timeoutMs ? window.setTimeout(() => controller?.abort(), timeoutMs) : null
+  try {
+    const response = await fetch(url, {
+      cache: 'no-store',
+      signal: controller?.signal,
+    })
+    if (!response.ok) {
+      throw new Error(`Failed to load ${url}: ${response.status}`)
+    }
+    return (await response.json()) as T
+  } finally {
+    if (timer) window.clearTimeout(timer)
   }
-  return (await response.json()) as T
+}
+
+async function loadJson<T>(filename: string): Promise<T> {
+  try {
+    return await fetchJson<T>(`${LIVE_DATA_BASE}/${filename}?t=${Date.now()}`, LIVE_DATA_TIMEOUT_MS)
+  } catch {
+    return fetchJson<T>(`${import.meta.env.BASE_URL}data/${filename}`)
+  }
 }
 
 export async function loadDeskData(): Promise<DeskData> {

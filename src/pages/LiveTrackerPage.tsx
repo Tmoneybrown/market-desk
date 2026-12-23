@@ -6,6 +6,7 @@ import { TechnicalAnalysis } from '../components/tv/TechnicalAnalysis'
 import { useDeskData } from '../context/DataContext'
 import { useLiveCrypto } from '../hooks/useLiveCrypto'
 import { formatPct } from '../lib/format'
+import { shareDisplayPnl } from '../lib/pnl'
 import {
   cryptoTvSymbol,
   displayTicker,
@@ -177,12 +178,15 @@ function cardsForTab(
     }))
   }
   if (tab === 'positions') {
-    return data.paperTrades.trades.map((trade) => ({
-      symbol: trade.ticker,
-      label: trade.ticker,
-      pill: formatPct(trade.unrealized_pnl_pct),
-      toneValue: trade.unrealized_pnl_pct,
-    }))
+    return data.paperTrades.trades.map((trade) => {
+      const pnl = shareDisplayPnl(trade)
+      return {
+        symbol: trade.ticker,
+        label: trade.ticker,
+        pill: formatPct(pnl.pct),
+        toneValue: pnl.pct,
+      }
+    })
   }
   if (tab === 'scan') {
     return leaders.map((row) => ({

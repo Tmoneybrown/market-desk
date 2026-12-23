@@ -12,6 +12,7 @@ import { useDeskData } from '../context/DataContext'
 import { useLiveCrypto } from '../hooks/useLiveCrypto'
 import { formatPct, formatPrice, formatR, formatUsd, signedClass } from '../lib/format'
 import { combinedOpenPnl } from '../lib/liveMarks'
+import { optionDisplayPnl, shareDisplayPnl } from '../lib/pnl'
 
 type ScanView = 'visuals' | 'table'
 
@@ -37,14 +38,16 @@ export function OverviewPage() {
     if (!data) return []
     return data.paperTrades.trades.map((share) => {
       const option = data.optionsTrades.trades.find((trade) => trade.ticker === share.ticker)
+      const sharePnl = shareDisplayPnl(share)
+      const optionPnl = option ? optionDisplayPnl(option) : null
       return {
         ticker: share.ticker,
-        sharePct: share.unrealized_pnl_pct,
-        optionPct: option?.unrealized_pnl_pct ?? 0,
-        shareUsd: share.unrealized_pnl_usd,
-        optionUsd: option?.unrealized_pnl_usd ?? 0,
-        shareR: share.r_multiple,
-        optionR: option?.r_multiple ?? 0,
+        sharePct: sharePnl.pct,
+        optionPct: optionPnl?.pct ?? 0,
+        shareUsd: sharePnl.usd,
+        optionUsd: optionPnl?.usd ?? 0,
+        shareR: sharePnl.r,
+        optionR: optionPnl?.r ?? 0,
       }
     })
   }, [data])
@@ -114,10 +117,13 @@ export function OverviewPage() {
 
       <section className="flex flex-wrap items-end justify-between gap-4">
         <button type="button" onClick={() => navigate('/positions')} className="text-left">
-          <div className="text-[10px] uppercase tracking-[0.16em] text-[var(--muted)]">Live open P&L</div>
+          <div className="text-[10px] uppercase tracking-[0.16em] text-[var(--muted)]">Total P&L</div>
           <div className={`num mt-1 text-[28px] font-semibold tracking-tight ${openPnlTone(openPnl.usd)}`}>
             {formatUsd(openPnl.usd)}{' '}
             <span className="text-[18px] font-semibold">({formatPct(openPnl.pct)})</span>
+          </div>
+          <div className="num mt-1 text-[11px] text-[var(--muted)]">
+            Realized {formatUsd(openPnl.realizedUsd)} · Unrealized {formatUsd(openPnl.unrealizedUsd)}
           </div>
         </button>
         <div className="flex flex-wrap items-center gap-4">
@@ -235,7 +241,7 @@ export function OverviewPage() {
         <div className="flex flex-wrap items-end justify-between gap-3">
           <Header
             title="Shares vs options"
-            detail={`Shares ${formatUsd(data.paperTrades.summary.total_unrealized_pnl_usd)} · ${formatR(data.paperTrades.summary.avg_r_multiple)} · Options ${formatUsd(data.optionsTrades.summary.unrealized_pnl_usd)} · ${formatR(data.optionsTrades.summary.avg_r)}`}
+            detail={`Shares ${formatUsd(data.paperTrades.summary.total_pnl_usd)} · ${formatR(data.paperTrades.summary.avg_r_multiple)} · Options ${formatUsd(data.optionsTrades.summary.total_pnl_usd)} · ${formatR(data.optionsTrades.summary.avg_r)}`}
           />
           <div className="flex flex-wrap items-center gap-3">
             <LiveMarksBadge

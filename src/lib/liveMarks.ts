@@ -27,10 +27,14 @@ export function mergeLiveMarks(data: DeskData, marks: LiveMarksFile | null): Des
     mergeOption(trade, optionById.get(trade.id) ?? optionByTicker.get(trade.ticker)),
   )
 
-  const sharePnl = shareTrades.reduce((sum, trade) => sum + trade.unrealized_pnl_usd, 0)
-  const optionPnl = optionTrades.reduce((sum, trade) => sum + trade.unrealized_pnl_usd, 0)
+  const shareUnrealized = shareTrades.reduce((sum, trade) => sum + (trade.status === 'OPEN' ? trade.unrealized_pnl_usd : 0), 0)
+  const shareRealized = shareTrades.reduce((sum, trade) => sum + (trade.realized_pnl_usd ?? 0), 0)
+  const optionUnrealized = optionTrades.reduce((sum, trade) => sum + (trade.status === 'OPEN' ? trade.unrealized_pnl_usd : 0), 0)
+  const optionRealized = optionTrades.reduce((sum, trade) => sum + (trade.realized_pnl_usd ?? 0), 0)
   const optionValue = optionTrades.reduce((sum, trade) => sum + trade.market_value_usd, 0)
   const optionCost = optionTrades.reduce((sum, trade) => sum + trade.cost_basis_usd, 0)
+  const shareAvgR = shareTrades.length ? shareTrades.reduce((sum, trade) => sum + trade.r_multiple, 0) / shareTrades.length : 0
+  const optionAvgR = optionTrades.length ? optionTrades.reduce((sum, trade) => sum + trade.r_multiple, 0) / optionTrades.length : 0
 
   return {
     ...data,
@@ -39,9 +43,10 @@ export function mergeLiveMarks(data: DeskData, marks: LiveMarksFile | null): Des
       trades: shareTrades,
       summary: {
         ...data.paperTrades.summary,
-        total_unrealized_pnl_usd: round2(sharePnl),
-        total_pnl_usd: round2(data.paperTrades.summary.total_realized_pnl_usd + sharePnl),
-        avg_r_multiple: marks.shares.summary.avg_r,
+        total_realized_pnl_usd: round2(shareRealized),
+        total_unrealized_pnl_usd: round2(shareUnrealized),
+        total_pnl_usd: round2(shareRealized + shareUnrealized),
+        avg_r_multiple: round2(shareAvgR),
       },
     },
     optionsTrades: {
@@ -50,17 +55,18 @@ export function mergeLiveMarks(data: DeskData, marks: LiveMarksFile | null): Des
       summary: {
         ...data.optionsTrades.summary,
         total_market_value_usd: round2(optionValue),
-        unrealized_pnl_usd: round2(optionPnl),
-        total_pnl_usd: round2(data.optionsTrades.summary.realized_pnl_usd + optionPnl),
-        total_pnl_pct: optionCost ? round2((optionPnl / optionCost) * 100) : 0,
-        avg_r: marks.options.summary.avg_r,
+        realized_pnl_usd: round2(optionRealized),
+        unrealized_pnl_usd: round2(optionUnrealized),
+        total_pnl_usd: round2(optionRealized + optionUnrealized),
+        total_pnl_pct: optionCost ? round2(((optionRealized + optionUnrealized) / optionCost) * 100) : 0,
+        avg_r: round2(optionAvgR),
       },
     },
   }
 }
 
 function mergeShare(trade: PaperTrade, mark: LiveMarksFile['shares']['trades'][number] | undefined): PaperTrade {
-  if (!mark) return trade
+  if (!mark || trade.status !== 'OPEN') return trade
   return {
     ...trade,
     current_price: mark.current_price,
@@ -71,7 +77,7 @@ function mergeShare(trade: PaperTrade, mark: LiveMarksFile['shares']['trades'][n
 }
 
 function mergeOption(trade: OptionPaperTrade, mark: LiveMarksFile['options']['trades'][number] | undefined): OptionPaperTrade {
-  if (!mark) return trade
+  if (!mark || trade.status !== 'OPEN') return trade
   return {
     ...trade,
     current_mid: mark.current_mid,
@@ -96,8 +102,10 @@ function round2(value: number): number {
 }
 
 export function combinedOpenPnl(data: DeskData) {
-  const sharesUsd = data.paperTrades.summary.total_unrealized_pnl_usd
-  const optionsUsd = data.optionsTrades.summary.unrealized_pnl_usd
+  const sharesUsd = data.paperTrades.summary.total_pnl_usd
+  const optionsUsd = data.optionsTrades.summary.total_pnl_usd
+  const realizedUsd = data.paperTrades.summary.total_realized_pnl_usd + data.optionsTrades.summary.realized_pnl_usd
+  const unrealizedUsd = data.paperTrades.summary.total_unrealized_pnl_usd + data.optionsTrades.summary.unrealized_pnl_usd
   const cost = data.paperTrades.summary.capital_deployed_usd + data.optionsTrades.summary.total_cost_basis_usd
   const usd = sharesUsd + optionsUsd
   return {
@@ -105,5 +113,7 @@ export function combinedOpenPnl(data: DeskData) {
     pct: cost ? (usd / cost) * 100 : 0,
     sharesUsd,
     optionsUsd,
+    realizedUsd,
+    unrealizedUsd,
   }
 }
