@@ -15,15 +15,19 @@ const BAND_WEIGHT: Record<string, number> = {
 export function StrengthHeatmap({
   rows,
   onOpen,
+  hoveredTicker,
+  onHoverTicker,
 }: {
   rows: ScanResult[]
   onOpen: (ticker: string) => void
+  hoveredTicker: string | null
+  onHoverTicker: (ticker: string | null) => void
 }) {
   const { theme } = useTheme()
   const dark = theme === 'dark'
   const frame = useRef<HTMLDivElement>(null)
   const [size, setSize] = useState({ w: 640, h: 520 })
-  const [hover, setHover] = useState<ScanResult | null>(null)
+  const hover = hoveredTicker ? rows.find((row) => row.ticker === hoveredTicker) ?? null : null
 
   useLayoutEffect(() => {
     const el = frame.current
@@ -62,7 +66,7 @@ export function StrengthHeatmap({
   return (
     <div
       ref={frame}
-      className={`heat-board relative overflow-visible ${hover ? 'is-hovering' : ''}`}
+      className={`heat-board relative overflow-visible ${hoveredTicker ? 'is-hovering' : ''}`}
       style={{ height: frameHeight }}
     >
       {bands.map((band) => {
@@ -86,16 +90,16 @@ export function StrengthHeatmap({
                 if (!row) return null
                 const showTicker = rect.w > 34 && rect.h > 16
                 const showScore = rect.w > 46 && rect.h > 30
-                const hot = hover?.ticker === row.ticker
+                const hot = hoveredTicker === row.ticker
                 return (
                   <button
                     key={rect.id}
                     type="button"
                     onClick={() => onOpen(rect.id)}
-                    onMouseEnter={() => setHover(row)}
-                    onMouseLeave={() => setHover((current) => (current?.ticker === row.ticker ? null : current))}
-                    onFocus={() => setHover(row)}
-                    onBlur={() => setHover((current) => (current?.ticker === row.ticker ? null : current))}
+                    onMouseEnter={() => onHoverTicker(row.ticker)}
+                    onMouseLeave={() => onHoverTicker(null)}
+                    onFocus={() => onHoverTicker(row.ticker)}
+                    onBlur={() => onHoverTicker(null)}
                     className={`halo lift heat-tile absolute overflow-hidden border border-white/[0.08] px-1.5 py-1 text-left ${
                       hot ? 'is-hot' : ''
                     }`}

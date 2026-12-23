@@ -505,6 +505,62 @@ export interface CryptoMarketFile {
   watchlist: CryptoQuote[]
 }
 
+export type MarketState = 'open' | 'after_hours' | 'pre_market' | 'closed'
+
+export interface LiveMarksSummary {
+  total_cost: number
+  total_market_value: number
+  total_unrealized_pnl: number
+  total_unrealized_pnl_pct: number
+  avg_r: number
+}
+
+export interface LiveShareMark {
+  id: string
+  ticker: string
+  current_price: number
+  market_value: number
+  cost_basis: number
+  unrealized_pnl: number
+  unrealized_pnl_pct: number
+  r_multiple: number
+  stale?: boolean
+}
+
+export interface LiveOptionMark {
+  id: string
+  ticker: string
+  contract_symbol?: string
+  current_mid: number
+  bid: number | null
+  ask: number | null
+  last_price: number | null
+  implied_volatility: number | null
+  open_interest: number | null
+  volume: number | null
+  underlying_price: number | null
+  market_value: number
+  cost_basis: number
+  unrealized_pnl: number
+  unrealized_pnl_pct: number
+  r_multiple: number
+  quote_source?: string
+  stale?: boolean
+}
+
+export interface LiveMarksFile {
+  updated_at_iso: string
+  market_state: MarketState
+  shares: {
+    trades: LiveShareMark[]
+    summary: LiveMarksSummary
+  }
+  options: {
+    trades: LiveOptionMark[]
+    summary: LiveMarksSummary
+  }
+}
+
 export interface DeskData {
   manifest: Manifest
   scan: LatestScan

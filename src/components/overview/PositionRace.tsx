@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { useTheme } from '../../context/ThemeContext'
 import { formatPct, formatR, formatUsd } from '../../lib/format'
 
@@ -18,14 +18,18 @@ export function PositionRace({
   rows,
   mode,
   onOpen,
+  hoveredTicker,
+  onHoverTicker,
 }: {
   rows: RaceRow[]
   mode: RaceMode
   onOpen: (ticker: string) => void
+  hoveredTicker: string | null
+  onHoverTicker: (ticker: string | null) => void
 }) {
   const { theme } = useTheme()
   const dark = theme === 'dark'
-  const [hover, setHover] = useState<string | null>(null)
+  const hover = hoveredTicker && rows.some((row) => row.ticker === hoveredTicker) ? hoveredTicker : null
   const shareColor = dark ? '#67E8F9' : '#0E7490'
   const optionColor = dark ? '#6EE7B7' : '#047857'
 
@@ -61,10 +65,10 @@ export function PositionRace({
             key={row.ticker}
             type="button"
             onClick={() => onOpen(row.ticker)}
-            onMouseEnter={() => setHover(row.ticker)}
-            onMouseLeave={() => setHover((current) => (current === row.ticker ? null : current))}
-            onFocus={() => setHover(row.ticker)}
-            onBlur={() => setHover((current) => (current === row.ticker ? null : current))}
+            onMouseEnter={() => onHoverTicker(row.ticker)}
+            onMouseLeave={() => onHoverTicker(null)}
+            onFocus={() => onHoverTicker(row.ticker)}
+            onBlur={() => onHoverTicker(null)}
             className={`halo lift relative rounded-2xl border border-transparent px-1 py-2 text-left ${hover === row.ticker ? 'is-hot' : ''}`}
           >
             <div className="relative mx-auto flex h-[156px] w-full items-stretch justify-center gap-2">
