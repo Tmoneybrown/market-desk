@@ -18,12 +18,12 @@ export function SingleQuote({ symbol }: { symbol: string }) {
   )
 
   return (
-    <div className="h-[126px] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card-2)]">
+    <div className="h-[64px] min-w-[168px] overflow-hidden">
       <TradingViewEmbed
         key={`quote-${tvSymbol}-${theme}`}
         scriptSrc="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js"
         config={config}
-        minHeight={126}
+        minHeight={64}
       />
     </div>
   )
