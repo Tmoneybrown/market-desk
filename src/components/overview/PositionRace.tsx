@@ -55,7 +55,7 @@ export function PositionRace({
         </span>
       </div>
 
-      <div className="grid grid-cols-4 gap-x-2 gap-y-6 md:grid-cols-8">
+      <div className={`race-board grid grid-cols-4 gap-x-2 gap-y-6 overflow-visible md:grid-cols-8 ${hover ? 'is-hovering' : ''}`}>
         {values.map((row) => (
           <button
             key={row.ticker}
@@ -63,7 +63,9 @@ export function PositionRace({
             onClick={() => onOpen(row.ticker)}
             onMouseEnter={() => setHover(row.ticker)}
             onMouseLeave={() => setHover((current) => (current === row.ticker ? null : current))}
-            className={`halo rounded-2xl border border-transparent px-1 py-2 text-left ${hover === row.ticker ? 'is-selected' : ''}`}
+            onFocus={() => setHover(row.ticker)}
+            onBlur={() => setHover((current) => (current === row.ticker ? null : current))}
+            className={`halo lift relative rounded-2xl border border-transparent px-1 py-2 text-left ${hover === row.ticker ? 'is-hot' : ''}`}
           >
             <div className="relative mx-auto flex h-[156px] w-full items-stretch justify-center gap-2">
               <div className="absolute inset-x-2 top-1/2 h-px bg-[var(--border)]" />

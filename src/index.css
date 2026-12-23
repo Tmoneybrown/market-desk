@@ -116,6 +116,45 @@ html:not(.dark) .halo[aria-selected='true'] {
     0 0 18px rgba(15, 23, 42, 0.18);
 }
 
+.lift {
+  transform-origin: center;
+  transition:
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 150ms ease;
+}
+
+.lift:hover,
+.lift:focus-visible,
+.lift.is-hot {
+  z-index: 8;
+  transform: scale(1.06) translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.82);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.72),
+    0 0 18px rgba(255, 255, 255, 0.4),
+    0 16px 28px rgba(0, 0, 0, 0.42);
+  outline: none;
+}
+
+html:not(.dark) .lift:hover,
+html:not(.dark) .lift:focus-visible,
+html:not(.dark) .lift.is-hot {
+  border-color: #ffffff;
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.16),
+    0 0 0 3px #ffffff,
+    0 0 18px rgba(15, 23, 42, 0.16),
+    0 14px 26px rgba(15, 23, 42, 0.16);
+}
+
+.heat-board.is-hovering .heat-tile:not(.is-hot),
+.race-board.is-hovering .lift:not(.is-hot),
+.position-board.is-hovering .lift:not(.is-hot) {
+  opacity: 0.78;
+}
+
 .drawer-backdrop {
   animation: fade-in 180ms ease;
 }
@@ -147,9 +186,16 @@ html:not(.dark) .halo[aria-selected='true'] {
 @media (prefers-reduced-motion: reduce) {
   .drawer-backdrop,
   .drawer-panel,
-  .halo {
+  .halo,
+  .lift {
     animation: none;
     transition: none;
+  }
+
+  .lift:hover,
+  .lift:focus-visible,
+  .lift.is-hot {
+    transform: none;
   }
 }
 

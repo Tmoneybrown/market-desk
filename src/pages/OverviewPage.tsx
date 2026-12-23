@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { DetailDrawer, type DrawerSelection } from '../components/DetailDrawer'
 import { LiveBadge } from '../components/LiveBadge'
 import { PositionRace, type RaceMode } from '../components/overview/PositionRace'
+import { ScanTable } from '../components/overview/ScanTable'
 import { StrengthHeatmap } from '../components/overview/StrengthHeatmap'
 import { SweetSpotScatter } from '../components/overview/SweetSpotScatter'
 import { SingleQuote } from '../components/tv/SingleQuote'
@@ -9,13 +10,23 @@ import { useDeskData } from '../context/DataContext'
 import { useLiveCrypto } from '../hooks/useLiveCrypto'
 import { formatPct, formatPrice, formatR, formatUsd, signedClass } from '../lib/format'
 
+type ScanView = 'visuals' | 'table'
+
 export function OverviewPage() {
   const { data } = useDeskData()
   const liveCrypto = useLiveCrypto(data?.crypto)
   const [selection, setSelection] = useState<DrawerSelection | null>(null)
   const [raceMode, setRaceMode] = useState<RaceMode>('pct')
+  const [scanView, setScanView] = useState<ScanView>('visuals')
+  const [query, setQuery] = useState('')
 
-  const scanRows = data?.scan.results ?? []
+  const scanRows = useMemo(() => data?.scan.results ?? [], [data])
+  const needle = query.trim().toUpperCase()
+  const matchedRows = useMemo(
+    () => (needle ? scanRows.filter((row) => row.ticker.includes(needle)) : scanRows),
+    [scanRows, needle],
+  )
+  const matchPreview = needle ? matchedRows.slice(0, 8) : []
 
   const race = useMemo(() => {
     if (!data) return []
@@ -49,6 +60,12 @@ export function OverviewPage() {
     })
   }
 
+  const openSearchMatch = () => {
+    const exact = matchedRows.find((row) => row.ticker === needle)
+    const next = exact ?? matchedRows[0]
+    if (next) openTicker(next.ticker)
+  }
+
   return (
     <div className="space-y-10">
       <div className="flex flex-wrap items-end justify-between gap-3">
@@ -80,21 +97,88 @@ export function OverviewPage() {
         </div>
       </section>
 
-      <div className="grid gap-10 xl:grid-cols-2">
-        <section>
-          <Header title="Strength" detail="Size and light follow confluence" />
-          <div className="mt-5">
-            <StrengthHeatmap rows={scanRows} onOpen={openTicker} />
+      <section className="space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="min-w-[220px] flex-1">
+            <input
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter') {
+                  event.preventDefault()
+                  openSearchMatch()
+                }
+              }}
+              placeholder="Search ticker"
+              aria-label="Search ticker"
+              className="halo w-full rounded-full border border-white/[0.08] bg-transparent px-4 py-2 text-sm"
+            />
+            {matchPreview.length > 0 ? (
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {matchPreview.map((row) => (
+                  <button
+                    key={row.ticker}
+                    type="button"
+                    onClick={() => openTicker(row.ticker)}
+                    className="halo rounded-full border border-white/[0.08] px-2.5 py-1 text-[11px] tracking-wide"
+                  >
+                    {row.ticker}
+                  </button>
+                ))}
+                {matchedRows.length > matchPreview.length ? (
+                  <span className="self-center text-[11px] text-[var(--muted)]">+{matchedRows.length - matchPreview.length}</span>
+                ) : null}
+              </div>
+            ) : needle ? (
+              <div className="mt-2 text-[11px] text-[var(--muted)]">No matching tickers</div>
+            ) : null}
           </div>
-        </section>
+          <div className="flex rounded-full border border-white/[0.08] p-0.5" role="tablist" aria-label="Scan view">
+            {(
+              [
+                ['visuals', 'Visuals'],
+                ['table', 'Table'],
+              ] as const
+            ).map(([view, label]) => (
+              <button
+                key={view}
+                type="button"
+                role="tab"
+                aria-selected={scanView === view}
+                onClick={() => setScanView(view)}
+                className={`halo rounded-full border border-transparent px-3 py-1 text-xs ${
+                  scanView === view ? 'is-selected text-[var(--text)]' : 'text-[var(--muted)]'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
 
-        <section>
-          <Header title="Sweet spot" detail="Stop ≤ 5% · reward ≥ 3R" />
-          <div className="mt-5">
-            <SweetSpotScatter rows={scanRows} onOpen={openTicker} />
-          </div>
-        </section>
-      </div>
+        {scanView === 'visuals' ? (
+          matchedRows.length === 0 ? (
+            <div className="py-16 text-center text-sm text-[var(--muted)]">No names match this search.</div>
+          ) : (
+            <div className="grid gap-10 xl:grid-cols-2">
+              <section>
+                <Header title="Strength" detail="Size and light follow confluence" />
+                <div className="mt-5">
+                  <StrengthHeatmap rows={matchedRows} onOpen={openTicker} />
+                </div>
+              </section>
+              <section>
+                <Header title="Sweet spot" detail="Stop ≤ 5% · reward ≥ 3R" />
+                <div className="mt-5">
+                  <SweetSpotScatter rows={matchedRows} onOpen={openTicker} />
+                </div>
+              </section>
+            </div>
+          )
+        ) : (
+          <ScanTable rows={matchedRows} onOpen={openTicker} />
+        )}
+      </section>
 
       <section>
         <div className="flex flex-wrap items-end justify-between gap-3">

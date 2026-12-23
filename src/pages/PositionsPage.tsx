@@ -8,6 +8,7 @@ export function PositionsPage() {
   const { data } = useDeskData()
   const [tab, setTab] = useState<'shares' | 'options'>('shares')
   const [selection, setSelection] = useState<DrawerSelection | null>(null)
+  const [hover, setHover] = useState<string | null>(null)
 
   if (!data) return null
 
@@ -41,13 +42,25 @@ export function PositionsPage() {
           : `${data.optionsTrades.summary.total_contracts} contracts · ${formatUsd(data.optionsTrades.summary.unrealized_pnl_usd)} · ${formatR(data.optionsTrades.summary.avg_r)}`}
       </p>
 
-      <div className="grid gap-3 md:grid-cols-2">
+      <div className={`position-board grid gap-3 overflow-visible md:grid-cols-2 ${hover ? 'is-hovering' : ''}`}>
         {tab === 'shares'
           ? data.paperTrades.trades.map((trade) => (
-              <ShareCard key={trade.id} trade={trade} onOpen={() => openTicker(trade.ticker)} />
+              <ShareCard
+                key={trade.id}
+                trade={trade}
+                hot={hover === trade.id}
+                onHover={setHover}
+                onOpen={() => openTicker(trade.ticker)}
+              />
             ))
           : data.optionsTrades.trades.map((trade) => (
-              <OptionCard key={trade.id} trade={trade} onOpen={() => openTicker(trade.ticker)} />
+              <OptionCard
+                key={trade.id}
+                trade={trade}
+                hot={hover === trade.id}
+                onHover={setHover}
+                onOpen={() => openTicker(trade.ticker)}
+              />
             ))}
       </div>
 
@@ -71,10 +84,28 @@ function TabButton({ active, onClick, label }: { active: boolean; onClick: () =>
   )
 }
 
-function ShareCard({ trade, onOpen }: { trade: PaperTrade; onOpen: () => void }) {
+function ShareCard({
+  trade,
+  hot,
+  onHover,
+  onOpen,
+}: {
+  trade: PaperTrade
+  hot: boolean
+  onHover: (id: string | null) => void
+  onOpen: () => void
+}) {
   const warn = trade.caveats.length > 0
   return (
-    <button type="button" onClick={onOpen} className="halo w-full rounded-[20px] border border-white/[0.08] px-5 py-4 text-left">
+    <button
+      type="button"
+      onClick={onOpen}
+      onMouseEnter={() => onHover(trade.id)}
+      onMouseLeave={() => onHover(null)}
+      onFocus={() => onHover(trade.id)}
+      onBlur={() => onHover(null)}
+      className={`halo lift relative w-full rounded-[20px] border border-white/[0.08] px-5 py-4 text-left ${hot ? 'is-hot' : ''}`}
+    >
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-2">
           <div className="text-[17px] font-medium tracking-tight">{trade.ticker}</div>
@@ -97,10 +128,28 @@ function ShareCard({ trade, onOpen }: { trade: PaperTrade; onOpen: () => void })
   )
 }
 
-function OptionCard({ trade, onOpen }: { trade: OptionPaperTrade; onOpen: () => void }) {
+function OptionCard({
+  trade,
+  hot,
+  onHover,
+  onOpen,
+}: {
+  trade: OptionPaperTrade
+  hot: boolean
+  onHover: (id: string | null) => void
+  onOpen: () => void
+}) {
   const warn = trade.caveats.length > 0 || trade.earnings_date < trade.expiration
   return (
-    <button type="button" onClick={onOpen} className="halo w-full rounded-[20px] border border-white/[0.08] px-5 py-4 text-left">
+    <button
+      type="button"
+      onClick={onOpen}
+      onMouseEnter={() => onHover(trade.id)}
+      onMouseLeave={() => onHover(null)}
+      onFocus={() => onHover(trade.id)}
+      onBlur={() => onHover(null)}
+      className={`halo lift relative w-full rounded-[20px] border border-white/[0.08] px-5 py-4 text-left ${hot ? 'is-hot' : ''}`}
+    >
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-2">
           <div className="text-[17px] font-medium tracking-tight">

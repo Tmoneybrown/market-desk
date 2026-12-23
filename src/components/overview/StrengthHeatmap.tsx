@@ -43,6 +43,7 @@ export function StrengthHeatmap({
       })).filter((group) => group.rows.length > 0),
     [rows],
   )
+  const frameHeight = rows.length <= 4 ? 220 : rows.length <= 16 ? 340 : 560
 
   const bands = useMemo(() => {
     const gap = 10
@@ -59,7 +60,11 @@ export function StrengthHeatmap({
   }, [groups, size.h])
 
   return (
-    <div ref={frame} className="relative h-[560px] overflow-hidden">
+    <div
+      ref={frame}
+      className={`heat-board relative overflow-visible ${hover ? 'is-hovering' : ''}`}
+      style={{ height: frameHeight }}
+    >
       {bands.map((band) => {
         const innerH = Math.max(band.h - band.header, 40)
         const rects = layoutTreemap(
@@ -75,12 +80,13 @@ export function StrengthHeatmap({
               <span>{tierLabel(band.tier)}</span>
               <span className="num tracking-normal">{band.rows.length}</span>
             </div>
-            <div className="relative overflow-hidden rounded-[14px]" style={{ height: innerH }}>
+            <div className="relative overflow-visible rounded-[14px]" style={{ height: innerH }}>
               {rects.map((rect) => {
                 const row = byTicker.get(rect.id)
                 if (!row) return null
                 const showTicker = rect.w > 34 && rect.h > 16
                 const showScore = rect.w > 46 && rect.h > 30
+                const hot = hover?.ticker === row.ticker
                 return (
                   <button
                     key={rect.id}
@@ -88,16 +94,17 @@ export function StrengthHeatmap({
                     onClick={() => onOpen(rect.id)}
                     onMouseEnter={() => setHover(row)}
                     onMouseLeave={() => setHover((current) => (current?.ticker === row.ticker ? null : current))}
-                    className="halo absolute overflow-hidden border border-white/[0.08] px-1.5 py-1 text-left"
+                    onFocus={() => setHover(row)}
+                    onBlur={() => setHover((current) => (current?.ticker === row.ticker ? null : current))}
+                    className={`halo lift heat-tile absolute overflow-hidden border border-white/[0.08] px-1.5 py-1 text-left ${
+                      hot ? 'is-hot' : ''
+                    }`}
                     style={{
                       left: rect.x + 1,
                       top: rect.y + 1,
                       width: Math.max(rect.w - 2, 0),
                       height: Math.max(rect.h - 2, 0),
                       background: heatFill(color, row.score, dark),
-                      boxShadow: dark
-                        ? `inset 0 1px 0 rgba(255,255,255,${0.04 + row.score * 0.012})`
-                        : `inset 0 1px 0 rgba(255,255,255,0.7)`,
                     }}
                     aria-label={`${row.ticker} score ${row.score}`}
                   >

@@ -22,6 +22,7 @@ export function SweetSpotScatter({
   const { theme } = useTheme()
   const dark = theme === 'dark'
   const frame = useRef<HTMLDivElement>(null)
+  const frameHeight = rows.length <= 4 ? 220 : rows.length <= 16 ? 340 : 560
   const [size, setSize] = useState({ w: 624, h: 560 })
   const [hover, setHover] = useState<Point | null>(null)
 
@@ -60,7 +61,7 @@ export function SweetSpotScatter({
   const labels = placeLabels(points.filter((point) => point.sweet), xOf, yOf, hover?.ticker)
 
   return (
-    <div ref={frame} className="relative h-[560px]">
+    <div ref={frame} className="relative" style={{ height: frameHeight }}>
       <svg viewBox={`0 0 ${width} ${height}`} className="block h-full w-full" role="img" aria-label="Sweet spot scatter">
         <defs>
           <filter id="dot-glow" x="-80%" y="-80%" width="260%" height="260%">
@@ -130,20 +131,31 @@ export function SweetSpotScatter({
               <circle
                 cx={cx}
                 cy={cy}
-                r={active ? 6.5 : point.sweet ? 5.2 : 3.4}
+                r={active ? 8.2 : point.sweet ? 5.2 : 3.4}
                 fill={TIER_COLORS[point.tier] ?? '#67E8F9'}
-                opacity={point.sweet || active ? 0.96 : 0.7}
+                opacity={hover && !active ? 0.42 : point.sweet || active ? 0.98 : 0.7}
                 filter={point.sweet || active ? 'url(#dot-glow)' : undefined}
+                style={{ transition: 'r 150ms cubic-bezier(0.22, 1, 0.36, 1), opacity 150ms ease' }}
               />
               {active ? (
-                <circle
-                  cx={cx}
-                  cy={cy}
-                  r={11}
-                  fill="none"
-                  stroke={dark ? 'rgba(255,255,255,0.82)' : 'rgba(15,23,42,0.35)'}
-                  strokeWidth="1.2"
-                />
+                <>
+                  <circle
+                    cx={cx}
+                    cy={cy}
+                    r={13.5}
+                    fill="none"
+                    stroke={dark ? 'rgba(255,255,255,0.92)' : 'rgba(15,23,42,0.28)'}
+                    strokeWidth="1.4"
+                  />
+                  <circle
+                    cx={cx}
+                    cy={cy}
+                    r={17}
+                    fill="none"
+                    stroke={dark ? 'rgba(255,255,255,0.28)' : 'rgba(255,255,255,0.95)'}
+                    strokeWidth="3"
+                  />
+                </>
               ) : null}
             </g>
           )
