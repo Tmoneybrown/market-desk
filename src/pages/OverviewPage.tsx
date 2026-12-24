@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { DetailDrawer, type DrawerSelection } from '../components/DetailDrawer'
 import { LiveBadge } from '../components/LiveBadge'
 import { LiveMarksBadge } from '../components/LiveMarksBadge'
@@ -17,7 +16,6 @@ import { isStoppedOut, optionDisplayPnl, optionStopLabel, shareDisplayPnl, share
 type ScanView = 'visuals' | 'table'
 
 export function OverviewPage() {
-  const navigate = useNavigate()
   const { data, liveMarks, marksLive, marksRefreshing, refreshLiveMarks } = useDeskData()
   const liveCrypto = useLiveCrypto(data?.crypto)
   const [selection, setSelection] = useState<DrawerSelection | null>(null)
@@ -124,7 +122,7 @@ export function OverviewPage() {
       </section>
 
       <section className="flex flex-wrap items-end justify-between gap-4">
-        <button type="button" onClick={() => navigate('/positions')} className="text-left">
+        <div>
           <div className="text-[10px] uppercase tracking-[0.16em] text-[var(--muted)]">Total P&L</div>
           <div className={`num mt-1 text-[28px] font-semibold tracking-tight ${openPnlTone(openPnl.usd)}`}>
             {formatUsd(openPnl.usd)}{' '}
@@ -133,16 +131,16 @@ export function OverviewPage() {
           <div className="num mt-1 text-[11px] text-[var(--muted)]">
             Realized {formatUsd(openPnl.realizedUsd)} · Unrealized {formatUsd(openPnl.unrealizedUsd)}
           </div>
-        </button>
+        </div>
         <div className="flex flex-wrap items-center gap-4">
-          <button type="button" onClick={() => navigate('/positions')} className="text-left">
+          <div>
             <div className="text-[10px] uppercase tracking-[0.16em] text-[var(--muted)]">Shares</div>
             <div className={`num mt-1 text-sm font-medium ${openPnlTone(openPnl.sharesUsd)}`}>{formatUsd(openPnl.sharesUsd)}</div>
-          </button>
-          <button type="button" onClick={() => navigate('/positions')} className="text-left">
+          </div>
+          <div>
             <div className="text-[10px] uppercase tracking-[0.16em] text-[var(--muted)]">Options</div>
             <div className={`num mt-1 text-sm font-medium ${openPnlTone(openPnl.optionsUsd)}`}>{formatUsd(openPnl.optionsUsd)}</div>
-          </button>
+          </div>
           <LiveMarksBadge
             live={marksLive}
             updatedAt={liveMarks?.updated_at_iso}

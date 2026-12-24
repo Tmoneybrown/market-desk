@@ -4,9 +4,10 @@ import { X } from 'lucide-react'
 import { formatNumber, formatPct, formatPrice, formatR, formatUsd, signedClass } from '../lib/format'
 import { setupLabel, signalLabel, tierLabel, trendLabel } from '../lib/labels'
 import { toTradingViewSymbol } from '../lib/symbols'
-import { optionDisplayPnl, shareDisplayPnl, statusLabel } from '../lib/pnl'
+import { isStoppedOut, optionDisplayPnl, optionStopLabel, shareDisplayPnl, shareStopLabel, statusLabel } from '../lib/pnl'
 import type { OptionPaperTrade, PaperTrade, ScanResult } from '../types'
 import { PriceLadder } from './PriceLadder'
+import { StopStamp } from './StopStamp'
 
 export interface DrawerSelection {
   ticker: string
@@ -105,8 +106,9 @@ function ScanDetail({ scan }: { scan: ScanResult }) {
 function ShareDetail({ trade }: { trade: PaperTrade }) {
   const pnl = shareDisplayPnl(trade)
   return (
-    <section className="border-t border-white/[0.08] pt-6">
-      <div className="text-[10px] uppercase tracking-[0.16em] text-[var(--muted)]">Share position · {trade.id}</div>
+    <section className="relative border-t border-white/[0.08] pt-6">
+      {isStoppedOut(trade.status) ? <StopStamp label={shareStopLabel(trade.exit_price, trade.stop_price)} /> : null}
+      <div className={`text-[10px] uppercase tracking-[0.16em] text-[var(--muted)] ${isStoppedOut(trade.status) ? 'pl-7' : ''}`}>Share position · {trade.id}</div>
       <div className={`num mt-2 text-xl ${signedClass(pnl.usd)}`}>
         {formatUsd(pnl.usd)} · {formatPct(pnl.pct)} · {formatR(pnl.r)}
       </div>
@@ -129,8 +131,9 @@ function OptionDetail({ trade }: { trade: OptionPaperTrade }) {
   const notes = trade.selection_notes.filter((note) => /spread|open interest/i.test(note))
   const pnl = optionDisplayPnl(trade)
   return (
-    <section className="border-t border-white/[0.08] pt-6">
-      <div className="text-[10px] uppercase tracking-[0.16em] text-[var(--muted)]">
+    <section className="relative border-t border-white/[0.08] pt-6">
+      {isStoppedOut(trade.status) ? <StopStamp label={optionStopLabel()} /> : null}
+      <div className={`text-[10px] uppercase tracking-[0.16em] text-[var(--muted)] ${isStoppedOut(trade.status) ? 'pl-7' : ''}`}>
         {trade.ticker} {trade.strike}C · {trade.expiration}
       </div>
       <div className={`num mt-2 text-xl ${signedClass(pnl.usd)}`}>
