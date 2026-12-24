@@ -3,7 +3,8 @@ import { DetailDrawer, type DrawerSelection } from '../components/DetailDrawer'
 import { LiveMarksBadge } from '../components/LiveMarksBadge'
 import { useDeskData } from '../context/DataContext'
 import { clamp, formatR, formatUsd, signedClass } from '../lib/format'
-import { shareDisplayPnl, statusLabel } from '../lib/pnl'
+import { StopStamp } from '../components/StopStamp'
+import { isStoppedOut, optionStopLabel, shareDisplayPnl, shareStopLabel, statusLabel } from '../lib/pnl'
 import type { OptionPaperTrade, PaperTrade } from '../types'
 
 export function PositionsPage() {
@@ -130,7 +131,8 @@ function ShareCard({
       onBlur={() => onHover(null)}
       className={`halo lift relative w-full rounded-[20px] border border-white/[0.08] px-5 py-4 text-left ${hot ? 'is-hot' : ''}`}
     >
-      <div className="flex items-start justify-between gap-3">
+      {isStoppedOut(trade.status) ? <StopStamp label={shareStopLabel(trade.exit_price, trade.stop_price)} /> : null}
+      <div className={`flex items-start justify-between gap-3 ${isStoppedOut(trade.status) ? 'pl-6' : ''}`}>
         <div className="flex items-center gap-2">
           <div className="text-[17px] font-medium tracking-tight">{trade.ticker}</div>
           {pnl.closed ? (
@@ -179,7 +181,8 @@ function OptionCard({
       onBlur={() => onHover(null)}
       className={`halo lift relative w-full rounded-[20px] border border-white/[0.08] px-5 py-4 text-left ${hot ? 'is-hot' : ''}`}
     >
-      <div className="flex items-start justify-between gap-3">
+      {isStoppedOut(trade.status) ? <StopStamp label={optionStopLabel()} /> : null}
+      <div className={`flex items-start justify-between gap-3 ${isStoppedOut(trade.status) ? 'pl-6' : ''}`}>
         <div className="flex items-center gap-2">
           <div className="text-[17px] font-medium tracking-tight">
             {trade.ticker} {trade.strike}C

@@ -4,6 +4,19 @@ export function isOpenStatus(status: string) {
   return status === 'OPEN'
 }
 
+export function isStoppedOut(status: string) {
+  return status.startsWith('STOPPED')
+}
+
+export function shareStopLabel(exitPrice: number | null | undefined, stopPrice: number) {
+  const price = exitPrice ?? stopPrice
+  return `Shares stopped out at $${price.toFixed(2)}`
+}
+
+export function optionStopLabel() {
+  return 'Options stopped out'
+}
+
 export function shareDisplayPnl(trade: PaperTrade) {
   if (isOpenStatus(trade.status)) {
     return {

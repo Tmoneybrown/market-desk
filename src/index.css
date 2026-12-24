@@ -222,6 +222,16 @@ html:not(.dark) .glass-tab.is-active::after {
     0 0 18px rgba(15, 23, 42, 0.18);
 }
 
+.stop-stamp {
+  display: inline-flex;
+  transform: rotate(-12deg);
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.28));
+}
+
+html:not(.dark) .stop-stamp polygon {
+  stroke: #ffffff;
+}
+
 .ticker-dock {
   display: flex;
   flex-wrap: wrap;
