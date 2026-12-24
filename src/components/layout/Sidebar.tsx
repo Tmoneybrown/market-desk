@@ -3,7 +3,6 @@ import { BookOpen, CandlestickChart, LayoutDashboard, LineChart } from 'lucide-r
 
 const NAV = [
   { to: '/', label: 'Overview', icon: LayoutDashboard },
-  { to: '/positions', label: 'Positions', icon: CandlestickChart },
   { to: '/live', label: 'Live Tracker', icon: LineChart },
   { to: '/playbook', label: 'Playbook & Vault', icon: BookOpen },
 ]
@@ -35,7 +34,7 @@ export function Sidebar() {
           ))}
         </nav>
       </aside>
-      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-[var(--border)] bg-[var(--card)] md:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t border-[var(--border)] bg-[var(--card)] md:hidden">
         {NAV.map((item) => (
           <NavLink
             key={item.to}
