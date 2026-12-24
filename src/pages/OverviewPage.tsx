@@ -12,7 +12,7 @@ import { useDeskData } from '../context/DataContext'
 import { useLiveCrypto } from '../hooks/useLiveCrypto'
 import { formatPct, formatPrice, formatR, formatUsd, signedClass } from '../lib/format'
 import { combinedOpenPnl } from '../lib/liveMarks'
-import { optionDisplayPnl, shareDisplayPnl } from '../lib/pnl'
+import { isStoppedOut, optionDisplayPnl, optionStopLabel, shareDisplayPnl, shareStopLabel } from '../lib/pnl'
 
 type ScanView = 'visuals' | 'table'
 
@@ -48,6 +48,14 @@ export function OverviewPage() {
         optionUsd: optionPnl?.usd ?? 0,
         shareR: sharePnl.r,
         optionR: optionPnl?.r ?? 0,
+        shareStopped: isStoppedOut(share.status),
+        optionStopped: option ? isStoppedOut(option.status) : false,
+        stopLabel: [
+          isStoppedOut(share.status) ? shareStopLabel(share.exit_price, share.stop_price) : null,
+          option && isStoppedOut(option.status) ? optionStopLabel() : null,
+        ]
+          .filter(Boolean)
+          .join(' · '),
       }
     })
   }, [data])
