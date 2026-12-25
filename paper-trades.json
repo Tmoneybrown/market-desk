@@ -1,0 +1,843 @@
+{
+  "name": "Tits Gang Paper-Trade Test Run",
+  "created_at": "2026-12-22T14:46:50-06:00",
+  "updated_at": "2026-12-24 15:15 CT",
+  "position_size_usd": 10000.0,
+  "rules": {
+    "position_size": "USD 10,000 hypothetical per trade; shares = 10000 / entry, rounded to 4 decimals.",
+    "entry": "Entry at the screener scan price (Batch 1: Dec 22, 2026, 2:34 PM CST, intraday).",
+    "win": "High reaches PT1 -> HIT_PT1, exit at PT1.",
+    "loss": "Low reaches the stop -> STOPPED_OUT, exit at stop (at the open if price gapped below it).",
+    "same_bar": "If stop and PT1 are both touched in the same bar, the stop wins (conservative).",
+    "entry_day": "On the entry day only price action after the entry time counts (rebuilt from intraday bars).",
+    "r_multiple": "R = (price - entry) / (entry - stop); a full stop-out is -1R.",
+    "management": "Full position held to PT1 or stop; no scaling in/out or trailing stop in this test."
+  },
+  "trades": [
+    {
+      "id": "PT-001",
+      "ticker": "ARM",
+      "batch": "Batch 1 - Dec 22, 2026",
+      "entry_date": "2026-12-22",
+      "entry_time_ct": "14:34",
+      "entry_price": 186.76,
+      "shares": 53.5447,
+      "position_size_usd": 10000.0,
+      "stop_price": 183.08,
+      "stop_pct": 1.97,
+      "pt1_price": 219.39,
+      "rr_target": 8.87,
+      "risk_usd": 197.04,
+      "reward_to_pt1_usd": 1747.16,
+      "score": 7,
+      "tier": "High-Confluence",
+      "setups": [
+        "Macro support reversal",
+        "Hull 55 flip up"
+      ],
+      "key_signals": [
+        "Price holding a Fib support level / golden pocket",
+        "RSI bullish divergence (price lower low, RSI higher low)",
+        "RSI above 50 (bullish half)",
+        "Bullish EMA stack (price above a rising 21 EMA)",
+        "Reversal candle at support (Hammer)",
+        "RSI above its 21 SMA",
+        "Hull 55 green with price above it"
+      ],
+      "caveats": [],
+      "status": "STOPPED_OUT",
+      "current_price": 183.08,
+      "peak_price": 186.76,
+      "trough_price": 183.0195,
+      "unrealized_pnl_usd": 0.0,
+      "unrealized_pnl_pct": 0.0,
+      "realized_pnl_usd": -197.04,
+      "realized_pnl_pct": -1.97,
+      "r_multiple": -1.0,
+      "exit_date": "2026-12-23",
+      "exit_price": 183.08,
+      "exit_reason": "Low $183.02 reached stop $183.08.",
+      "history": [
+        {
+          "date": "2026-12-22",
+          "price": 187.13,
+          "high_since_entry": 187.36,
+          "low_since_entry": 185.89,
+          "status": "OPEN",
+          "pnl_usd": 19.81,
+          "pnl_pct": 0.2,
+          "r_multiple": 0.1
+        },
+        {
+          "date": "2026-12-23",
+          "price": 183.08,
+          "high_since_entry": 186.76,
+          "low_since_entry": 183.0195,
+          "status": "STOPPED_OUT",
+          "pnl_usd": -197.04,
+          "pnl_pct": -1.97,
+          "r_multiple": -1.0
+        }
+      ],
+      "setup_codes": [
+        "E2_SUPPORT_REVERSAL",
+        "E9_HULL_FLIP_UP"
+      ],
+      "signal_codes": [
+        "D2_FIB_SUPPORT",
+        "D4_RSI_BULL_DIV",
+        "D6_RSI_BULL_HALF",
+        "D8_EMA_STACK_BULL",
+        "D13_REVERSAL_CANDLE(Hammer)",
+        "D18_RSI_ABOVE_SMA21",
+        "D21_HULL55_GREEN_ABOVE"
+      ],
+      "warning_codes": [],
+      "pt2_price": 225.46,
+      "trend_daily": "CONSOLIDATION_BULL",
+      "trend_weekly": "SIDEWAYS",
+      "scan_generated_at": "2026-12-22T20:34:30.158477+00:00",
+      "last_bar_date": "2026-12-22",
+      "entry_day_check": "Entry-day high/low rebuilt from 1m bars after the entry time."
+    },
+    {
+      "id": "PT-002",
+      "ticker": "TMO",
+      "batch": "Batch 1 - Dec 22, 2026",
+      "entry_date": "2026-12-22",
+      "entry_time_ct": "14:34",
+      "entry_price": 717.96,
+      "shares": 13.9284,
+      "position_size_usd": 10000.0,
+      "stop_price": 685.19,
+      "stop_pct": 4.56,
+      "pt1_price": 825.65,
+      "rr_target": 3.29,
+      "risk_usd": 456.43,
+      "reward_to_pt1_usd": 1499.95,
+      "score": 7,
+      "tier": "High-Confluence",
+      "setups": [
+        "Hull 55 flip up"
+      ],
+      "key_signals": [
+        "RSI above 50 (bullish half)",
+        "Bullish EMA stack (price above a rising 21 EMA)",
+        "Weekly Ichimoku bullish",
+        "RSI above its 21 SMA",
+        "Hull 55 green with price above it",
+        "Stage 2 uptrend (price > rising 50 SMA > 200 SMA)",
+        "Relative strength leader vs SPY"
+      ],
+      "caveats": [
+        "RSI bearish divergence"
+      ],
+      "status": "OPEN",
+      "current_price": 728.27,
+      "peak_price": 728.27,
+      "trough_price": 715.56,
+      "unrealized_pnl_usd": 143.6,
+      "unrealized_pnl_pct": 1.44,
+      "realized_pnl_usd": null,
+      "realized_pnl_pct": null,
+      "r_multiple": 0.31,
+      "exit_date": null,
+      "exit_price": null,
+      "exit_reason": null,
+      "history": [
+        {
+          "date": "2026-12-22",
+          "price": 718.05,
+          "high_since_entry": 720.06,
+          "low_since_entry": 717.58,
+          "status": "OPEN",
+          "pnl_usd": 1.25,
+          "pnl_pct": 0.01,
+          "r_multiple": 0.0
+        },
+        {
+          "date": "2026-12-23",
+          "price": 719.65,
+          "high_since_entry": 723.67,
+          "low_since_entry": 715.8224,
+          "status": "OPEN",
+          "pnl_usd": 23.54,
+          "pnl_pct": 0.24,
+          "r_multiple": 0.05
+        },
+        {
+          "date": "2026-12-24",
+          "price": 728.27,
+          "high_since_entry": 728.27,
+          "low_since_entry": 715.56,
+          "status": "OPEN",
+          "pnl_usd": 143.6,
+          "pnl_pct": 1.44,
+          "r_multiple": 0.31
+        }
+      ],
+      "setup_codes": [
+        "E9_HULL_FLIP_UP"
+      ],
+      "signal_codes": [
+        "D6_RSI_BULL_HALF",
+        "D8_EMA_STACK_BULL",
+        "D15_WEEKLY_ICHIMOKU_BULL",
+        "D18_RSI_ABOVE_SMA21",
+        "D21_HULL55_GREEN_ABOVE",
+        "D22_STAGE2_UPTREND",
+        "D25_RELATIVE_STRENGTH_LEADER"
+      ],
+      "warning_codes": [
+        "RSI_BEAR_DIV"
+      ],
+      "pt2_price": 908.22,
+      "trend_daily": "DOWNTREND",
+      "trend_weekly": "CONSOLIDATION_BULL",
+      "scan_generated_at": "2026-12-22T20:34:30.158477+00:00",
+      "last_bar_date": "2026-12-24",
+      "entry_day_check": "Entry-day high/low rebuilt from 1m bars after the entry time."
+    },
+    {
+      "id": "PT-003",
+      "ticker": "GE",
+      "batch": "Batch 1 - Dec 22, 2026",
+      "entry_date": "2026-12-22",
+      "entry_time_ct": "14:34",
+      "entry_price": 347.42,
+      "shares": 28.7836,
+      "position_size_usd": 10000.0,
+      "stop_price": 337.14,
+      "stop_pct": 2.96,
+      "pt1_price": 384.88,
+      "rr_target": 3.64,
+      "risk_usd": 295.9,
+      "reward_to_pt1_usd": 1078.23,
+      "score": 6,
+      "tier": "High-Confluence",
+      "setups": [
+        "Trend pullback",
+        "Hull 55 flip up"
+      ],
+      "key_signals": [
+        "RSI above 50 (bullish half)",
+        "Bullish EMA stack (price above a rising 21 EMA)",
+        "Weekly Ichimoku bullish",
+        "RSI above its 21 SMA",
+        "Hull 55 green with price above it",
+        "Relative strength leader vs SPY"
+      ],
+      "caveats": [
+        "RSI bearish divergence"
+      ],
+      "status": "OPEN",
+      "current_price": 360.12,
+      "peak_price": 361.61,
+      "trough_price": 347.28,
+      "unrealized_pnl_usd": 365.55,
+      "unrealized_pnl_pct": 3.66,
+      "realized_pnl_usd": null,
+      "realized_pnl_pct": null,
+      "r_multiple": 1.24,
+      "exit_date": null,
+      "exit_price": null,
+      "exit_reason": null,
+      "history": [
+        {
+          "date": "2026-12-22",
+          "price": 347.91,
+          "high_since_entry": 348.21,
+          "low_since_entry": 347.28,
+          "status": "OPEN",
+          "pnl_usd": 14.1,
+          "pnl_pct": 0.14,
+          "r_multiple": 0.05
+        },
+        {
+          "date": "2026-12-23",
+          "price": 356.04,
+          "high_since_entry": 356.47,
+          "low_since_entry": 347.42,
+          "status": "OPEN",
+          "pnl_usd": 248.11,
+          "pnl_pct": 2.48,
+          "r_multiple": 0.84
+        },
+        {
+          "date": "2026-12-24",
+          "price": 360.12,
+          "high_since_entry": 361.61,
+          "low_since_entry": 347.28,
+          "status": "OPEN",
+          "pnl_usd": 365.55,
+          "pnl_pct": 3.66,
+          "r_multiple": 1.24
+        }
+      ],
+      "setup_codes": [
+        "E3_TREND_PULLBACK",
+        "E9_HULL_FLIP_UP"
+      ],
+      "signal_codes": [
+        "D6_RSI_BULL_HALF",
+        "D8_EMA_STACK_BULL",
+        "D15_WEEKLY_ICHIMOKU_BULL",
+        "D18_RSI_ABOVE_SMA21",
+        "D21_HULL55_GREEN_ABOVE",
+        "D25_RELATIVE_STRENGTH_LEADER"
+      ],
+      "warning_codes": [
+        "RSI_BEAR_DIV"
+      ],
+      "pt2_price": 423.37,
+      "trend_daily": "UPTREND",
+      "trend_weekly": "DOWNTREND",
+      "scan_generated_at": "2026-12-22T20:34:30.158477+00:00",
+      "last_bar_date": "2026-12-24",
+      "entry_day_check": "Entry-day high/low rebuilt from 1m bars after the entry time."
+    },
+    {
+      "id": "PT-004",
+      "ticker": "VZ",
+      "batch": "Batch 1 - Dec 22, 2026",
+      "entry_date": "2026-12-22",
+      "entry_time_ct": "14:34",
+      "entry_price": 50.44,
+      "shares": 198.2554,
+      "position_size_usd": 10000.0,
+      "stop_price": 48.77,
+      "stop_pct": 3.31,
+      "pt1_price": 58.0,
+      "rr_target": 4.53,
+      "risk_usd": 331.09,
+      "reward_to_pt1_usd": 1498.81,
+      "score": 6,
+      "tier": "High-Confluence",
+      "setups": [
+        "Trend pullback"
+      ],
+      "key_signals": [
+        "RSI in the 65-80 bull control zone",
+        "Bullish EMA stack (price above a rising 21 EMA)",
+        "Weekly Ichimoku bullish",
+        "RSI above its 21 SMA",
+        "Hull 55 green with price above it",
+        "Relative strength leader vs SPY"
+      ],
+      "caveats": [
+        "TD Sequential sell 13 (upside exhaustion warning)"
+      ],
+      "status": "OPEN",
+      "current_price": 51.29,
+      "peak_price": 51.42,
+      "trough_price": 50.4,
+      "unrealized_pnl_usd": 168.52,
+      "unrealized_pnl_pct": 1.69,
+      "realized_pnl_usd": null,
+      "realized_pnl_pct": null,
+      "r_multiple": 0.51,
+      "exit_date": null,
+      "exit_price": null,
+      "exit_reason": null,
+      "history": [
+        {
+          "date": "2026-12-22",
+          "price": 50.41,
+          "high_since_entry": 50.56,
+          "low_since_entry": 50.4,
+          "status": "OPEN",
+          "pnl_usd": -5.95,
+          "pnl_pct": -0.06,
+          "r_multiple": -0.02
+        },
+        {
+          "date": "2026-12-23",
+          "price": 50.84,
+          "high_since_entry": 51.05,
+          "low_since_entry": 50.44,
+          "status": "OPEN",
+          "pnl_usd": 79.3,
+          "pnl_pct": 0.79,
+          "r_multiple": 0.24
+        },
+        {
+          "date": "2026-12-24",
+          "price": 51.29,
+          "high_since_entry": 51.42,
+          "low_since_entry": 50.4,
+          "status": "OPEN",
+          "pnl_usd": 168.52,
+          "pnl_pct": 1.69,
+          "r_multiple": 0.51
+        }
+      ],
+      "setup_codes": [
+        "E3_TREND_PULLBACK"
+      ],
+      "signal_codes": [
+        "D6_RSI_BULL_CONTROL_ZONE",
+        "D8_EMA_STACK_BULL",
+        "D15_WEEKLY_ICHIMOKU_BULL",
+        "D18_RSI_ABOVE_SMA21",
+        "D21_HULL55_GREEN_ABOVE",
+        "D25_RELATIVE_STRENGTH_LEADER"
+      ],
+      "warning_codes": [
+        "TD_SELL_13_EXHAUSTION"
+      ],
+      "pt2_price": 63.8,
+      "trend_daily": "UPTREND",
+      "trend_weekly": "SIDEWAYS",
+      "scan_generated_at": "2026-12-22T20:34:30.158477+00:00",
+      "last_bar_date": "2026-12-24",
+      "entry_day_check": "Entry-day high/low rebuilt from 1m bars after the entry time."
+    },
+    {
+      "id": "PT-005",
+      "ticker": "PG",
+      "batch": "Batch 1 - Dec 22, 2026",
+      "entry_date": "2026-12-22",
+      "entry_time_ct": "14:34",
+      "entry_price": 174.24,
+      "shares": 57.3921,
+      "position_size_usd": 10000.0,
+      "stop_price": 167.99,
+      "stop_pct": 3.59,
+      "pt1_price": 193.01,
+      "rr_target": 3.0,
+      "risk_usd": 358.7,
+      "reward_to_pt1_usd": 1077.25,
+      "score": 6,
+      "tier": "High-Confluence",
+      "setups": [
+        "Trend pullback"
+      ],
+      "key_signals": [
+        "RSI above 50 (bullish half)",
+        "Bullish EMA stack (price above a rising 21 EMA)",
+        "DMI/ADX strong and rising with +DI on top",
+        "Weekly Ichimoku bullish",
+        "Stage 2 uptrend (price > rising 50 SMA > 200 SMA)",
+        "Pullback to the 21 EMA"
+      ],
+      "caveats": [
+        "Sitting mid-range between support and resistance (no man's land)",
+        "Price below a red Hull 55"
+      ],
+      "status": "OPEN",
+      "current_price": 176.49,
+      "peak_price": 176.49,
+      "trough_price": 173.89,
+      "unrealized_pnl_usd": 129.13,
+      "unrealized_pnl_pct": 1.29,
+      "realized_pnl_usd": null,
+      "realized_pnl_pct": null,
+      "r_multiple": 0.36,
+      "exit_date": null,
+      "exit_price": null,
+      "exit_reason": null,
+      "history": [
+        {
+          "date": "2026-12-22",
+          "price": 173.94,
+          "high_since_entry": 174.32,
+          "low_since_entry": 173.89,
+          "status": "OPEN",
+          "pnl_usd": -17.22,
+          "pnl_pct": -0.17,
+          "r_multiple": -0.05
+        },
+        {
+          "date": "2026-12-23",
+          "price": 175.13,
+          "high_since_entry": 175.655,
+          "low_since_entry": 174.24,
+          "status": "OPEN",
+          "pnl_usd": 51.08,
+          "pnl_pct": 0.51,
+          "r_multiple": 0.14
+        },
+        {
+          "date": "2026-12-24",
+          "price": 176.49,
+          "high_since_entry": 176.49,
+          "low_since_entry": 173.89,
+          "status": "OPEN",
+          "pnl_usd": 129.13,
+          "pnl_pct": 1.29,
+          "r_multiple": 0.36
+        }
+      ],
+      "setup_codes": [
+        "E3_TREND_PULLBACK"
+      ],
+      "signal_codes": [
+        "D6_RSI_BULL_HALF",
+        "D8_EMA_STACK_BULL",
+        "D9_DMI_STRONG_RISING",
+        "D15_WEEKLY_ICHIMOKU_BULL",
+        "D22_STAGE2_UPTREND",
+        "D24_21EMA_PULLBACK"
+      ],
+      "warning_codes": [
+        "NO_MANS_LAND",
+        "BELOW_RED_HULL55"
+      ],
+      "pt2_price": 199.27,
+      "trend_daily": "UPTREND",
+      "trend_weekly": "UPTREND",
+      "scan_generated_at": "2026-12-22T20:34:30.158477+00:00",
+      "last_bar_date": "2026-12-24",
+      "entry_day_check": "Entry-day high/low rebuilt from 1m bars after the entry time."
+    },
+    {
+      "id": "PT-006",
+      "ticker": "T",
+      "batch": "Batch 1 - Dec 22, 2026",
+      "entry_date": "2026-12-22",
+      "entry_time_ct": "14:34",
+      "entry_price": 23.93,
+      "shares": 417.8855,
+      "position_size_usd": 10000.0,
+      "stop_price": 23.61,
+      "stop_pct": 1.34,
+      "pt1_price": 25.04,
+      "rr_target": 3.47,
+      "risk_usd": 133.72,
+      "reward_to_pt1_usd": 463.85,
+      "score": 5,
+      "tier": "High-Confluence",
+      "setups": [
+        "Trend pullback"
+      ],
+      "key_signals": [
+        "Price holding a Fib support level / golden pocket",
+        "RSI in the 65-80 bull control zone",
+        "Bullish EMA stack (price above a rising 21 EMA)",
+        "RSI above its 21 SMA",
+        "Hull 55 green with price above it"
+      ],
+      "caveats": [],
+      "status": "OPEN",
+      "current_price": 24.44,
+      "peak_price": 24.475,
+      "trough_price": 23.92,
+      "unrealized_pnl_usd": 213.12,
+      "unrealized_pnl_pct": 2.13,
+      "realized_pnl_usd": null,
+      "realized_pnl_pct": null,
+      "r_multiple": 1.59,
+      "exit_date": null,
+      "exit_price": null,
+      "exit_reason": null,
+      "history": [
+        {
+          "date": "2026-12-22",
+          "price": 23.95,
+          "high_since_entry": 23.995,
+          "low_since_entry": 23.92,
+          "status": "OPEN",
+          "pnl_usd": 8.36,
+          "pnl_pct": 0.08,
+          "r_multiple": 0.06
+        },
+        {
+          "date": "2026-12-23",
+          "price": 24.185,
+          "high_since_entry": 24.28,
+          "low_since_entry": 23.93,
+          "status": "OPEN",
+          "pnl_usd": 106.56,
+          "pnl_pct": 1.07,
+          "r_multiple": 0.8
+        },
+        {
+          "date": "2026-12-24",
+          "price": 24.44,
+          "high_since_entry": 24.475,
+          "low_since_entry": 23.92,
+          "status": "OPEN",
+          "pnl_usd": 213.12,
+          "pnl_pct": 2.13,
+          "r_multiple": 1.59
+        }
+      ],
+      "setup_codes": [
+        "E3_TREND_PULLBACK"
+      ],
+      "signal_codes": [
+        "D2_FIB_SUPPORT",
+        "D6_RSI_BULL_CONTROL_ZONE",
+        "D8_EMA_STACK_BULL",
+        "D18_RSI_ABOVE_SMA21",
+        "D21_HULL55_GREEN_ABOVE"
+      ],
+      "warning_codes": [],
+      "pt2_price": 26.8,
+      "trend_daily": "UPTREND",
+      "trend_weekly": "CONSOLIDATION_BULL",
+      "scan_generated_at": "2026-12-22T20:34:30.158477+00:00",
+      "last_bar_date": "2026-12-24",
+      "entry_day_check": "Entry-day high/low rebuilt from 1m bars after the entry time."
+    },
+    {
+      "id": "PT-007",
+      "ticker": "SNOW",
+      "batch": "Batch 1 - Dec 22, 2026",
+      "entry_date": "2026-12-22",
+      "entry_time_ct": "14:34",
+      "entry_price": 292.96,
+      "shares": 34.1344,
+      "position_size_usd": 10000.0,
+      "stop_price": 290.23,
+      "stop_pct": 0.93,
+      "pt1_price": 306.66,
+      "rr_target": 5.02,
+      "risk_usd": 93.19,
+      "reward_to_pt1_usd": 467.64,
+      "score": 9,
+      "tier": "High-Confluence",
+      "setups": [
+        "Fib 236 continuation",
+        "Macro support reversal"
+      ],
+      "key_signals": [
+        "Candle body closed above the Fib 236 (continuation)",
+        "Price holding a Fib support level / golden pocket",
+        "RSI bullish divergence (price lower low, RSI higher low)",
+        "RSI above 50 (bullish half)",
+        "Bullish EMA stack (price above a rising 21 EMA)",
+        "Reversal candle at support (Hammer)",
+        "Weekly Ichimoku bullish",
+        "RSI above its 21 SMA",
+        "Hull 55 green with price above it"
+      ],
+      "caveats": [
+        "PT1 is a 7-touch resistance at $306.66"
+      ],
+      "status": "OPEN",
+      "current_price": 298.45,
+      "peak_price": 298.87,
+      "trough_price": 292.18,
+      "unrealized_pnl_usd": 187.4,
+      "unrealized_pnl_pct": 1.87,
+      "realized_pnl_usd": null,
+      "realized_pnl_pct": null,
+      "r_multiple": 2.01,
+      "exit_date": null,
+      "exit_price": null,
+      "exit_reason": null,
+      "history": [
+        {
+          "date": "2026-12-22",
+          "price": 294.59,
+          "high_since_entry": 295.215,
+          "low_since_entry": 292.77,
+          "status": "OPEN",
+          "pnl_usd": 55.64,
+          "pnl_pct": 0.56,
+          "r_multiple": 0.6
+        },
+        {
+          "date": "2026-12-23",
+          "price": 293.165,
+          "high_since_entry": 297.51,
+          "low_since_entry": 292.3,
+          "status": "OPEN",
+          "pnl_usd": 7.0,
+          "pnl_pct": 0.07,
+          "r_multiple": 0.08
+        },
+        {
+          "date": "2026-12-24",
+          "price": 298.45,
+          "high_since_entry": 298.87,
+          "low_since_entry": 292.18,
+          "status": "OPEN",
+          "pnl_usd": 187.4,
+          "pnl_pct": 1.87,
+          "r_multiple": 2.01
+        }
+      ],
+      "setup_codes": [
+        "E1_236_CONTINUATION",
+        "E2_SUPPORT_REVERSAL"
+      ],
+      "signal_codes": [
+        "D1_FIB_236_BREAK",
+        "D2_FIB_SUPPORT",
+        "D4_RSI_BULL_DIV",
+        "D6_RSI_BULL_HALF",
+        "D8_EMA_STACK_BULL",
+        "D13_REVERSAL_CANDLE(Hammer)",
+        "D15_WEEKLY_ICHIMOKU_BULL",
+        "D18_RSI_ABOVE_SMA21",
+        "D21_HULL55_GREEN_ABOVE"
+      ],
+      "warning_codes": [],
+      "pt2_price": 318.06,
+      "trend_daily": "CONSOLIDATION_BULL",
+      "trend_weekly": "SIDEWAYS",
+      "scan_generated_at": "2026-12-22T21:14:17.522503+00:00",
+      "last_bar_date": "2026-12-24",
+      "entry_day_check": "Entry-day high/low rebuilt from 1m bars after the entry time.",
+      "scan_price_1514": 294.69,
+      "entry_price_source": "Close of the Yahoo 1-minute bar starting 2:34 PM CT on Dec 22, 2026"
+    },
+    {
+      "id": "PT-008",
+      "ticker": "V",
+      "batch": "Batch 1 - Dec 22, 2026",
+      "entry_date": "2026-12-22",
+      "entry_time_ct": "14:34",
+      "entry_price": 438.14,
+      "shares": 22.8238,
+      "position_size_usd": 10000.0,
+      "stop_price": 408.43,
+      "stop_pct": 6.78,
+      "pt1_price": 529.51,
+      "rr_target": 3.08,
+      "risk_usd": 678.1,
+      "reward_to_pt1_usd": 2085.41,
+      "score": 7,
+      "tier": "High-Confluence",
+      "setups": [
+        "Trend pullback"
+      ],
+      "key_signals": [
+        "RSI above 50 (bullish half)",
+        "Bullish EMA stack (price above a rising 21 EMA)",
+        "Weekly Ichimoku bullish",
+        "RSI above its 21 SMA",
+        "Stage 2 uptrend (price > rising 50 SMA > 200 SMA)",
+        "Pullback to the 21 EMA",
+        "Relative strength leader vs SPY"
+      ],
+      "caveats": [
+        "Sitting mid-range between support and resistance (no man's land)",
+        "Hull 55 is red (price is still above it at $431.71)",
+        "Support $398.06 is 9.3% below entry"
+      ],
+      "status": "OPEN",
+      "current_price": 447.41,
+      "peak_price": 447.5,
+      "trough_price": 438.08,
+      "unrealized_pnl_usd": 211.58,
+      "unrealized_pnl_pct": 2.12,
+      "realized_pnl_usd": null,
+      "realized_pnl_pct": null,
+      "r_multiple": 0.31,
+      "exit_date": null,
+      "exit_price": null,
+      "exit_reason": null,
+      "history": [
+        {
+          "date": "2026-12-22",
+          "price": 438.72,
+          "high_since_entry": 439.2,
+          "low_since_entry": 438.08,
+          "status": "OPEN",
+          "pnl_usd": 13.24,
+          "pnl_pct": 0.13,
+          "r_multiple": 0.02
+        },
+        {
+          "date": "2026-12-23",
+          "price": 440.47,
+          "high_since_entry": 441.78,
+          "low_since_entry": 438.14,
+          "status": "OPEN",
+          "pnl_usd": 53.18,
+          "pnl_pct": 0.53,
+          "r_multiple": 0.08
+        },
+        {
+          "date": "2026-12-24",
+          "price": 447.41,
+          "high_since_entry": 447.5,
+          "low_since_entry": 438.08,
+          "status": "OPEN",
+          "pnl_usd": 211.58,
+          "pnl_pct": 2.12,
+          "r_multiple": 0.31
+        }
+      ],
+      "setup_codes": [
+        "E3_TREND_PULLBACK"
+      ],
+      "signal_codes": [
+        "D6_RSI_BULL_HALF",
+        "D8_EMA_STACK_BULL",
+        "D15_WEEKLY_ICHIMOKU_BULL",
+        "D18_RSI_ABOVE_SMA21",
+        "D22_STAGE2_UPTREND",
+        "D24_21EMA_PULLBACK",
+        "D25_RELATIVE_STRENGTH_LEADER"
+      ],
+      "warning_codes": [
+        "NO_MANS_LAND"
+      ],
+      "pt2_price": 559.78,
+      "trend_daily": "UPTREND",
+      "trend_weekly": "UPTREND",
+      "scan_generated_at": "2026-12-22T21:14:17.522503+00:00",
+      "last_bar_date": "2026-12-24",
+      "entry_day_check": "Entry-day high/low rebuilt from 1m bars after the entry time.",
+      "scan_price_1514": 438.7,
+      "entry_price_source": "Close of the Yahoo 1-minute bar starting 2:34 PM CT on Dec 22, 2026"
+    }
+  ],
+  "summary": {
+    "total_trades": 8,
+    "open": 7,
+    "closed": 1,
+    "wins": 0,
+    "losses": 1,
+    "win_rate_pct": 0.0,
+    "total_realized_pnl_usd": -197.04,
+    "total_unrealized_pnl_usd": 1418.9,
+    "total_pnl_usd": 1221.86,
+    "capital_deployed_usd": 80000.0,
+    "avg_r_multiple": 0.67,
+    "avg_r_multiple_closed": -1.0,
+    "best_setup_type": {
+      "setup": "Macro support reversal",
+      "trades": 1,
+      "avg_r": -1.0
+    },
+    "worst_setup_type": {
+      "setup": "Macro support reversal",
+      "trades": 1,
+      "avg_r": -1.0
+    },
+    "setup_stats_closed": {
+      "Macro support reversal": {
+        "trades": 1,
+        "avg_r": -1.0
+      },
+      "Hull 55 flip up": {
+        "trades": 1,
+        "avg_r": -1.0
+      }
+    },
+    "setup_stats_all": {
+      "Macro support reversal": {
+        "trades": 2,
+        "avg_r": 0.5
+      },
+      "Hull 55 flip up": {
+        "trades": 3,
+        "avg_r": 0.18
+      },
+      "Trend pullback": {
+        "trades": 5,
+        "avg_r": 0.8
+      },
+      "Fib 236 continuation": {
+        "trades": 1,
+        "avg_r": 2.01
+      }
+    },
+    "best_worst_note": null
+  }
+}
